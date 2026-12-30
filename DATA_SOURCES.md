@@ -11,4 +11,4 @@ This repository contains programs, the source of the paper, and numerical result
 | MobileNetV3-small, trained on ImageNet | features and starting weights | [torchvision](https://docs.pytorch.org/vision/stable/models/generated/torchvision.models.mobilenet_v3_small.html) |
 | CLIP ViT-B/32 | direction from land to water | [source and license](https://github.com/openai/CLIP), [model card](https://huggingface.co/openai/clip-vit-base-patch32) |
 
-No license has been chosen for this repository yet.
+The programs of this repository are available under the [MIT license](LICENSE). It does not cover the data sets, networks and photographs named above.

@@ -7,6 +7,7 @@ authors:
     given-names: El Mustapha
     affiliation: Institute of Science Tokyo
 repository-code: "https://github.com/E-zClap/fisher-glass-learning"
+license: MIT
 preferred-citation:
   type: article
   title: "Fisher-Glass Learning: Classification Bounds and Subpopulation Audits"

@@ -42,3 +42,5 @@ The data sets and the pretrained networks are not part of this repository. [`DAT
   year      = {2026}
 }
 ```
+
+The programs are available under the [MIT license](LICENSE). It does not cover the text and the figures of the paper, the NeurIPS style file, the two photographs, or the data sets and pretrained networks of others.
