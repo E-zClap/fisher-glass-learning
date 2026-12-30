@@ -1,0 +1,59 @@
+\paragraph{Do simpler summaries of the information say the same?}
+The certificate removes the nuisance and then looks at the weakest group. To see what each of the two steps contributes, we compare four summaries of the information in the validation data. They are the average raw information $A$, the average remaining information $P$, the inverse of the average inverse information $H$, and the certificate $C$. For four groups with equal weights, let $F_g=\widehat F_g^{\rid}$ and $L_g=(F_g+\varepsilon)^{-1}$. Then
+\[
+\begin{aligned}
+A&=\tfrac14\sum_g\widehat J_{TT,g}, &
+P&=\tfrac14\sum_g F_g,\\
+H&=\left(\tfrac14\sum_g L_g\right)^{-1}, &
+C&=\left[\CVaR_{0.95,\pi}(L_g)\right]^{-1},\qquad \pi_g=\tfrac14,
+\end{aligned}
+\]
+so that $H$ is the harmonic mean of $F_g+\varepsilon$. All of them use the second moments of $z$ and $b$, a ridge of $10^{-3}$ for the nuisance and, in $H$ and $C$, a stabilization of $\varepsilon=10^{-8}$. We calculated them after the experiment, for the networks of the main runs (seeds 22--26) and of the first runs (17--21), and compared them with the results for exchanged backgrounds. The comparison concerns finished networks and not different aims of training. The networks trained with the Fisher-Glass penalty are those that were selected within each set of runs, including the cases named in the caption in which the limit on the accuracy could not be met (Appendix~\ref{app:extended-training}).
+
+\begin{table}[htbp]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\caption{Four summaries of the information and their relation to the results with exchanged backgrounds. (a) and (b): means with nominal 95\% intervals, $1.96s/\sqrt5$. Changes are paired within a seed, and falls in accuracy are given in percentage points with their sign. For the seeds 22 and 24 of the main runs and 20 of the first runs, no network with the penalty met the limit on the accuracy, and the one with the largest certificate was taken. (c): Spearman correlations over ten networks for each set of runs, five from each way of training, with average ranks for equal results. LL are landbirds on land and LW landbirds on water.}
+\label{tab:four-way-swap}
+\textit{(a) Summaries and their changes}\par\smallskip
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+Runs & Network & $A$: raw & $P$: remaining & $H$: harmonic & $C$: certificate\\
+\midrule
+Main & Ordinary & $1.142\pm0.012$ & $0.500\pm0.010$ & $0.442\pm0.011$ & $0.289\pm0.014$\\
+& Fisher-Glass & $0.730\pm0.086$ & $0.484\pm0.047$ & $0.435\pm0.043$ & $0.330\pm0.043$\\
+& Difference & $-0.412\pm0.079$ & $-0.016\pm0.046$ & $-0.007\pm0.041$ & $+0.041\pm0.046$\\
+First & Ordinary & $1.152\pm0.005$ & $0.489\pm0.011$ & $0.413\pm0.014$ & $0.255\pm0.018$\\
+& Fisher-Glass & $0.754\pm0.118$ & $0.519\pm0.065$ & $0.433\pm0.057$ & $0.303\pm0.082$\\
+& Difference & $-0.398\pm0.118$ & $+0.030\pm0.063$ & $+0.020\pm0.066$ & $+0.048\pm0.095$\\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\textit{(b) Groups selected in ordinary networks, and their fall in accuracy}\par\smallskip
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.34\linewidth}llrr@{}}
+\toprule
+Rule & Among & Selected in both sets & Main & First\\
+\midrule
+Smallest raw information & All four & LL 4/5; LW 1/5 & $+15.8\pm21.3$ & $+16.9\pm23.2$\\
+Smallest remaining information, largest inverse information, group that determines the certificate & All four & LW 5/5 & $-26.9\pm2.0$ & $-29.7\pm2.2$\\
+Largest inverse information & Qualified & LL 5/5 & $+26.7\pm1.8$ & $+29.2\pm2.8$\\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\textit{(c) Correlation of the ranks with the results}\par\smallskip
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{Main runs} & \multicolumn{2}{c}{First runs}\\
+Summary & $D_{\max}$ & $W_{\mathrm{opp}}$ & $D_{\max}$ & $W_{\mathrm{opp}}$\\
+\midrule
+$A$: average raw & $-0.10$ & $+0.26$ & $+0.26$ & $-0.13$\\
+$P$: average remaining & $-0.09$ & $+0.21$ & $-0.03$ & $-0.43$\\
+$H$: harmonic mean & $-0.15$ & $+0.21$ & $-0.12$ & $-0.40$\\
+$C$: certificate & $+0.15$ & $-0.24$ & $-0.03$ & $-0.48$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In panel (c), $D_{\max}=100\max_g(\operatorname{Acc}_{\mathrm{same},g}-\operatorname{Acc}_{\mathrm{opposite},g})$ is the largest fall in accuracy of any group and $W_{\mathrm{opp}}=\min_g\operatorname{Acc}_{\mathrm{opposite},g}$ the lowest accuracy in front of the opposite type, both over all four groups. Equal results are recognized from the numbers of correct images. The networks from ordinary training with the seeds 22 and 25, for example, both have a fall of exactly $348/642$, although the calculated differences are not equal in their last digits. A negative fall means that the accuracy is higher in front of the opposite type. The group with the largest inverse information contributes on average $38.3\%$ of the sum over the groups in the main runs and $40.6\%$ in the first runs. The two sets of runs had used different rules for the selection, the share in the main runs and the amount in the first ones. Here, the summaries and correlations use all four groups in both cases.
+
+The four summaries describe the networks differently, and how they are related to the results changes between the two sets of runs. With four groups of equal weight and $\alpha=0.95$, $C=\min_gF_g+\varepsilon$, so that the group that determines the certificate is also the one with the least remaining and the largest inverse information. In these networks, it is the group of landbirds on water, whose accuracy rises in front of the opposite background. The selection in the main text instead uses the share, among the groups that appear to be safe. The comparison therefore does not show that the certificate of a network predicts its largest fall better than the simpler summaries, and all intervals for the changes of $P$, $H$ and $C$ contain zero. The values for each network and seed, the numbers of correct images and the code are in the repository.

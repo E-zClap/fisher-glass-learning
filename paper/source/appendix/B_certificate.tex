@@ -1,0 +1,200 @@
+Section~\ref{sec:computing-auditing} describes how the remaining information of a trained classifier is estimated and bounded from below. This appendix gives the general form of the calculation, the effect of the ridge, the lower bound with its proof, and the search for groups. The bounds hold for a classifier, for numbers $z$ and $b$ with their scales, and for groups that were fixed independently of the evaluation data.
+
+\subsection{The Information of a Trained Classifier}
+\label{app:operational-matrices}
+
+\paragraph{General form.}
+Let $\ell_w(x)$ be the logits of a classifier with $K$ labels, divided by a temperature that is fitted on separate data. Two maps $\Phi_T(x)\in\mathbb R^{K\times d_T}$ and $\Phi_N(x)\in\mathbb R^{K\times d_N}$ say how the logits change with the task parameters and with the nuisance parameters,
+\begin{equation}
+\ell_{\theta,\mu}(x)=\ell_w(x)+\Phi_T(x)\theta+\Phi_N(x)\mu,
+\qquad D=(\Phi_T\ \Phi_N),\quad d=d_T+d_N.
+\label{eq:operational-perturbations}
+\end{equation}
+Let $p=\operatorname{softmax}(\ell_w)$ and $H=\diag(p)-pp^\top$, and let $v$ contain the standardized numbers that describe task and nuisance. One of two matrices is then averaged over the distribution $P_g$ of the examples in group $g$,
+\begin{equation}
+M^{\mathrm{pred}}=D^\top HD\quad\text{or}\quad M^{\mathrm{feat}}=vv^\top,\qquad J_g=\E_{P_g}[M].
+\label{eq:appB-matrix-targets}
+\end{equation}
+In the main text, there are two labels and one number each for task and nuisance, so that $v=(z,b)^\top$ and $M^{\mathrm{pred}}=p(1-p)vv^\top$, where $p$ is the predicted probability of the label 1. The weighted form $M^{\mathrm{pred}}$ is the Fisher information of the classifier's own predictions. It assumes that the labels are distributed as the classifier predicts, and what remains is then exactly the efficient information of this model. The unweighted form $M^{\mathrm{feat}}$ describes how $z$ and $b$ are arranged in the group, and it contains their averages as well as their variation. We use the unweighted form for groups that are known in advance. The search for groups uses the weighted form and mixes the matrix of a group with that of its whole class, which receives a share of $\eta=0.10$.
+
+\paragraph{Other models.}
+The calculation is not restricted to image classifiers. The task numbers say which decision is audited, and the nuisance numbers say which variation should leave this decision unchanged. For a language model, the task could be the difference between the logits of two answers, and the nuisance a controlled change in the wording of the prompt. For a diffusion model, one could compare the scores of the denoising step under two conditions. The numbers can come from logits, from probes, from inner representations or from low-rank changes of the weights. With $d=d_T+d_N$ numbers in total, the matrix of a group takes $O(d^2)$ memory and its eigenvalues take $O(d^3)$ operations, so that the full parameter space of a network is never needed. We have not yet tried these extensions.
+
+\paragraph{How a new nuisance can be admitted.}
+For a new nuisance, we propose four checks before the audit. The nuisance has to matter in the data, changing it has to preserve the task, its numbers have to agree between different parts of the data, and its block $J_{NN}$ has to be well conditioned. One should draw conclusions about the remaining information only if all four are passed. In the present experiments, the nuisances were fixed in advance, and the general procedure still has to be tested.
+
+\subsection{What the Ridge Changes}
+\label{app:ridge-unregularized}
+
+The ridge makes the calculation stable, but it also makes the information look larger. By how much? For $J=\begin{psmallmatrix}A&B\\B^\top&C\end{psmallmatrix}\succeq0$ with $A=J_{TT}$, $B=J_{TN}$, $C=J_{NN}\succ0$ and $\lambda_{\rid}>0$, the remaining information without and with the ridge is
+\begin{equation}
+S_0(J)=A-BC^{-1}B^\top,\qquad
+S_{\rid}(J)=A-B(C+\lambda_{\rid}I)^{-1}B^\top.
+\label{eq:appB-schur-operators}
+\end{equation}
+Both are positive semidefinite. Since the two inverses commute, their difference is
+\begin{equation}
+\begin{aligned}
+\Delta_{\rid}(J)&:=S_{\rid}(J)-S_0(J)
+=\lambda_{\rid}BC^{-1}(C+\lambda_{\rid}I)^{-1}B^\top\succeq0,\\
+\lVert\Delta_{\rid}(J)\rVert_{\op}
+&\le\frac{\lambda_{\rid}M^2}{\kappa(\kappa+\lambda_{\rid})}
+\quad\text{if }C\succeq\kappa I,\ \kappa>0,\ \lVert B\rVert_{\op}\le M.
+\end{aligned}
+\label{eq:ridge-exact-gap}
+\end{equation}
+The gap is small as long as the nuisance is clearly present, that is, as long as $C$ is not too small compared with the ridge. This condition is essential. For the scalar blocks $A=1$, $B=\sqrt c$ and $C=c>0$, nothing remains without the ridge, $S_0=0$, whereas $S_{\rid}=\lambda_{\rid}/(c+\lambda_{\rid})$ goes to one as $c/\lambda_{\rid}\downarrow0$. A small ridge alone therefore does not guarantee a small error.
+
+\subsection{A Lower Bound for All Groups at Once}
+\label{app:lower-audit}
+
+\begin{appendixproposition}[Lower bound for the certificate]
+\label{prop:appB-lower-certificate}
+Fix $G$ groups and weights $\pi_g>0$ that sum to one. Within each group, let $M_{gi}$ be i.i.d.\ with mean $J_g$ and $0\preceq M_{gi}\preceq R_gI_d$ for a given finite $R_g$, and let $\widehat J_g=n_g^{-1}\sum_iM_{gi}$. For $0<\delta<1$, set
+\begin{equation}
+\begin{aligned}
+u_\delta&=\log(2dG/\delta),\qquad
+ t_g=R_g\left(\sqrt{2u_\delta/n_g}+2u_\delta/(3n_g)\right),\\
+\mathcal E_\delta&=\bigcap_g\{\lVert\widehat J_g-J_g\rVert_{\op}\le t_g\},
+\qquad \Pr(\mathcal E_\delta)\ge1-\delta.
+\end{aligned}
+\label{eq:appB-matrix-event}
+\end{equation}
+Assume that each $C_g\succ0$, and define
+\begin{equation}
+\begin{aligned}
+\overline M_g&=\lVert\widehat B_g\rVert_{\op}+t_g,
+&\underline\kappa_g&=\lambda_{\min}(\widehat C_g)-t_g,\\
+h_{\rid}(t,M)&=t+(2Mt+t^2)/\lambda_{\rid}+M^2t/\lambda_{\rid}^2,
+&a_g&=h_{\rid}(t_g,\overline M_g),\\
+d_g&=\frac{\lambda_{\rid}\overline M_g^2}
+{\underline\kappa_g(\underline\kappa_g+\lambda_{\rid})}
+&&\text{when all }\underline\kappa_g>0.
+\end{aligned}
+\label{eq:appB-allowances}
+\end{equation}
+Report the lower bound of Equation~\eqref{eq:lower-certificate} with the weights $\pi$ only if all $\underline\kappa_g$ are positive, and otherwise report that this check has failed. Then the probability that it exceeds the true certificate without ridge is at most $\delta$. On the event $\mathcal E_\delta$, a reported value $\underline I_{\alpha,\pi}\ge\rho>\varepsilon$ also implies $\sum_{g:\lambda_{\min}(S_0(J_g))\ge\rho-\varepsilon}\pi_g\ge\alpha$.
+\end{appendixproposition}
+
+\begin{proof}
+For $X_{gi}=M_{gi}-J_g$, we have $\lVert X_{gi}\rVert_{\op}\le R_g$ and $\E[X_{gi}^2]=\E[M_{gi}^2]-J_g^2\preceq R_g^2I$. The matrix Bernstein inequality~\citep[Theorem~1.4]{tropp2012user} with the given $t_g$ fails with probability at most $\delta/G$ for each group. The union bound covers all groups and allows their estimates to depend on each other. On this event, Weyl's inequality for the blocks gives $\lVert B_g\rVert_{\op}\le\overline M_g$ and $C_g\succeq\underline\kappa_gI$, so that~\eqref{eq:ridge-exact-gap} bounds the effect of the ridge by $d_g$.
+
+For the error of the averages, write $Q=(C+\lambda_{\rid}I)^{-1}$, $\widehat Q=(\widehat C+\lambda_{\rid}I)^{-1}$ and $\Delta B=\widehat B-B$. Since $C$ and $\widehat C$ are positive semidefinite, $\lVert Q\rVert,\lVert\widehat Q\rVert\le\lambda_{\rid}^{-1}$, and the resolvent identity gives $\lVert\widehat Q-Q\rVert\le t/\lambda_{\rid}^2$. The difference of the quadratic terms is $\Delta B\widehat Q\widehat B^\top+B\widehat Q\Delta B^\top+B(\widehat Q-Q)B^\top$. If $\lVert B\rVert\le M$, the three parts are at most $t(M+t)/\lambda_{\rid}$, $Mt/\lambda_{\rid}$ and $M^2t/\lambda_{\rid}^2$. Together with the error $t$ of the task block, this is $h_{\rid}(t,M)$ and therefore $a_g$.
+
+With $\lambda_g^0=\lambda_{\min}(S_0(J_g))$, Weyl's inequality now yields
+\begin{equation}
+\lambda_g^0\ge\lambda_{\min}(S_{\rid}(J_g))-d_g
+\ge\lambda_{\min}(S_{\rid}(\widehat J_g))-a_g-d_g.
+\label{eq:appB-weyl}
+\end{equation}
+Since $S_0(J_g)\succeq0$, setting negative values to zero keeps $\underline\lambda_g\le\lambda_g^0$. The conditional value at risk is monotone, so that taking the inverse gives
+\begin{equation}
+\underline I_{\alpha,\pi}\le
+I^0_{\alpha,\pi}:=\left[\CVaR_{\alpha,g\sim\pi}
+((\lambda_g^0+\varepsilon)^{-1})\right]^{-1}.
+\label{eq:appB-certificate-guarantee}
+\end{equation}
+The statement about the share of the groups is Proposition~\ref{prop:information-coverage}.
+\end{proof}
+
+Two numbers should be kept apart. The confidence $1-\delta$ is a probability over the examples that are drawn for the evaluation, while $\alpha$ is a share of the groups with their fixed weights $\pi$.
+
+\subsection{The Audits in Practice}
+\label{app:implemented-audit}
+
+Algorithm~\ref{alg:fisher-glass-audit} lists the steps of an audit.
+
+\begin{algorithm}[htbp]
+\caption{Fisher-Glass audit of a trained classifier}
+\label{alg:fisher-glass-audit}
+\begin{algorithmic}[1]
+\State \textbf{Declare} the task, the nuisance, the numbers $z$ and $b$ that describe them, and the weights of the groups.
+\State \textbf{Fix the groups.} Use known groups, or search for a group on one part of the data and freeze it.
+\State \textbf{Measure on new data.} For each group, check its size and the presence of the nuisance, estimate the remaining information, and subtract the allowances.
+\State \textbf{Report} for each group the raw information, the remaining information and its lower bound, and for the population the certificate.
+\end{algorithmic}
+\end{algorithm}
+
+The allowances of the proposition hold for every distribution that satisfies its assumptions and are therefore cautious. In our audits, we used a second method that is based on the normal distribution, and we call its confidence of 95\% \emph{nominal}, because it is not proven for finite samples. For every group, we drew $10^5$ random versions of the averages in $\widehat J_g$ from a normal distribution with their estimated mean and covariance, while the scales of $z$ and $b$ were kept fixed. From these draws, we took lower values $L_g^{\rid}$ and $L_g^0$ of the information with and without the ridge, an upper value $U_g^\Delta$ of the gap that the ridge causes, and a lower value for the strength of the nuisance. Each of them is a quantile with a tail of $0.05/(3G)$ for $G$ groups. With $\widehat F_g^0=S_0(\widehat J_g)$, which is a single number here, the lower value of the information is
+\begin{equation}
+\underline\lambda_g^{\mathrm{nom}}
+=\min\{[L_g^{\rid}-U_g^\Delta]_+,L_g^0,\widehat F_g^0\}.
+\label{eq:appB-wald-lower}
+\end{equation}
+Nothing is certified if the lower value for the strength of the nuisance is practically zero (at most $10^{-12}$).
+
+In all 75 audits, the nuisance was strong enough, and the lower bound was positive and close to the estimate (Table~\ref{tab:appB-conditioning}). The ridge hardly mattered. When we repeated training and audit on fixed features with ridges of $10^{-4}$, $10^{-3}$ and $10^{-2}$, the largest gaps in a group were $0.00014$, $0.0014$ and $0.014$, so that the gap grows roughly in proportion to the ridge. The audits of trained models use models that were trained again, because the original runs had not kept the data that an audit of their checkpoints needs.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Summary of 75 audits with a ridge of $10^{-3}$ on data that were not used for training. The columns give the weakest nuisance and the largest gap that the ridge causes in any group, the smallest certificate without the ridge, and the smallest nominal lower bound. All entries are extreme values over the runs.}
+\label{tab:appB-conditioning}
+\begin{tabular}{@{}lrcccc@{}}
+\toprule
+Audited classifiers & Audits & \shortstack{Weakest\\nuisance, $J_{NN}$} & \shortstack{Largest gap\\in a group} & \shortstack{Smallest\\certificate} & \shortstack{Smallest\\lower bound}\\
+\midrule
+CivilComments, known groups & 5 & 1.456 & 0.00116 & 0.4970 & 0.4618\\
+Waterbirds, known groups & 5 & 0.211 & 0.00125 & 0.1639 & 0.1504\\
+Training on fixed features & 30 & 0.227 & 0.00144 & 0.1972 & 0.1814\\
+Training of all layers & 35 & 0.349 & 0.00252 & 0.2185 & 0.2004\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Finding Groups That Nobody Has Named}
+\label{app:hidden-slice-discovery}
+
+\paragraph{How a group is described.}
+A group is described by weights, which say to what degree each example belongs to it. The weights come from a function with few parameters, so that the same function can later be applied to new examples. Let $\psi(x)$ be the standardized features of an image, which are 576 numbers from a network that is kept fixed. For a class $c$ with $n_c$ examples, the function is $h(x)=\sigma(a_c^\top\psi(x)+b_c)$ with $\sigma(t)=(1+e^{-t})^{-1}$, and each example receives the weight $q_i=h(x_i)/\sum_jh(x_j)$. During the search, $b_c$ is set such that the average of $h$ over the class is $0.10$, the share of the class that the group should have. Afterwards it stays fixed like the other parameters. Without limits, the search could choose a handful of unusual examples. No example may therefore have more than twice the average weight in a group of the intended size, and the effective number of examples, $(\sum_iq_i^2)^{-1}$, has to be at least 80\% of this size. Weights that violate a limit are projected onto the allowed ones and, if necessary, mixed with equal weights. The result is called $\widetilde q$.
+
+\paragraph{What the search looks for.}
+Let $M_i=p_i(1-p_i)v_iv_i^\top$ be the matrix of an example and $\widehat J_{\mathrm{pool},c}$ its average over the class. The search looks for the class and the parameters $\phi=(a_c,b_c)$ with the largest inverse information,
+\begin{equation}
+\begin{aligned}
+\widehat J_{\phi,c}^{(\eta)}&=(1-\eta)\sum_i\widetilde q_i(\phi)M_i+\eta\widehat J_{\mathrm{pool},c},\\
+(c^\star,\phi^\star)&\in\argmax_{c,\phi}
+\left\{\lambda_{\min}\!\left(S_{\rid}(\widehat J_{\phi,c}^{(\eta)})\right)+\varepsilon\right\}^{-1},
+\qquad 0\le\eta<1.
+\end{aligned}
+\label{eq:hidden-slice-discovery}
+\end{equation}
+The matrix of the class is mixed in with the share $\eta=0.10$, which keeps the estimate stable. In the calculation, a smooth penalty keeps the group at its intended size, and the search starts ten times from random parameters. For the group with a high loss, the same search maximizes the average loss instead. The nuisance number $b_i$ comes from CLIP. Five descriptions of water and five of land are turned into vectors, and $b_i$ is the position of the image on the direction from the average for land to that for water. No label of the background is used.
+
+\paragraph{From the search to the measurement on new data.}
+The classifier and all scales are fitted on 85\% of the official training data, and the temperature on the other 15\%. The search uses the official validation data. It is first carried out in five folds, to see how stable it is, and then repeated on all of them. After that, everything is frozen and applied to the test data, and the labels of the backgrounds are opened only when all results have been calculated. To say how much two groups overlap, we take the examples with the largest $h$ in each of them, as many as the group should have, and divide the number of common examples by the number of examples that are in at least one of the two.
+
+\paragraph{The error of the measurement.}
+\label{app:heldout-ratio}
+For a known group, the number of examples is known as well. Here, the size of the group has to be estimated from the same data as its information, so that the estimate is a ratio of two averages. Let $P_c$ be the distribution of the selected class and $n=n_c$ the number of its examples in the evaluation data. For the frozen function $h$ and the matrix $M$, let
+\begin{equation}
+J_h=\frac{A}{p},\ \ A=\E_{P_c}[hM],\ \ p=\E_{P_c}[h]>0;
+\quad \widehat J_h=\frac{\widehat A}{\widehat p},\ \
+(\widehat A,\widehat p)=\frac1n\sum_{i=1}^n(h_iM_i,h_i).
+\label{eq:hidden-slice-population-target}
+\end{equation}
+
+\begin{appendixproposition}[Error for a group with frozen weights]
+\label{prop:frozen-gate-ratio}
+For i.i.d.\ observations from $P_c$, assume $0\le h\le1$ and $0\preceq M\preceq M_{\max}I_d$, with a finite $M_{\max}$ that does not depend on the evaluation data. For $0<\delta<1$, let
+\[
+u=\log(4d/\delta),\qquad
+r_A=M_{\max}\left(\sqrt{2u/n}+2u/(3n)\right),\qquad
+r_p=\sqrt{\log(4/\delta)/(2n)}.
+\]
+With probability at least $1-\delta$, both $\lVert\widehat A-A\rVert_{\op}\le r_A$ and $|\widehat p-p|\le r_p$ hold. If $\underline p=\widehat p-r_p>0$ on this event, then
+\begin{equation}
+\lVert\widehat J_h-J_h\rVert_{\op}
+\le r_J:=\frac{r_A+\lVert\widehat J_h\rVert_{\op}r_p}{\widehat p-r_p}.
+\label{eq:frozen-gate-ratio-radius}
+\end{equation}
+\end{appendixproposition}
+\begin{proof}
+The matrices $h_iM_i-A$ have norm at most $M_{\max}$ and a variance bounded by $M_{\max}^2I_d$. The matrix Bernstein inequality~\citep[Theorem~1.4]{tropp2012user} bounds the error of the numerator, and Hoeffding's inequality that of the denominator, each with a probability of failure of at most $\delta/2$. The statement follows from the union bound and
+\[
+\widehat J_h-J_h=
+\frac{(\widehat A-A)-\widehat J_h(\widehat p-p)}{p},
+\qquad p\ge\widehat p-r_p>0 .
+\]
+\end{proof}
+
+Two steps of the calculation add further errors. The limits can change the weights from $q_i$ to $\widetilde q_i$, which changes the matrix by at most $M_{\max}\sum_i|\widetilde q_i-q_i|$. The matrix $\widehat J_{\mathrm{pool},c}$ of the whole class, which is mixed in, is estimated as well, and the matrix Bernstein inequality bounds its error by some $r_{\mathrm{pool}}$. If the probability of failure is divided between the two estimates, the total error is at most $(1-\eta)(r_J+M_{\max}\sum_i|\widetilde q_i-q_i|)+\eta\,r_{\mathrm{pool}}$. Appendix~\ref{app:lower-audit} turns this error of the matrix into a lower bound for the information. The intervals in Appendix~\ref{app:discovery-results} are less cautious. They are Student-$t$ intervals over five seeds and show how much the results change between training runs on the same data set.

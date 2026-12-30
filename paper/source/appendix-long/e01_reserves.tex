@@ -1,0 +1,41 @@
+\subsection{A Small Share of Suitable Examples Guarantees a Minimum}
+\label{app:information-reserves}
+\label{sec:information-floors}
+
+This section proves the statement of Section~\ref{sec:collapse-geometry} about the additional source. The classifier, the numbers $z$ and $b$ and their scales are fixed. Let $J_e,J_0\succeq0$ be the matrices of a group and of the additional source, both with a positive definite block for the nuisance. The additional source is informative, which means that $F_0^0:=S_0(J_0)\succeq\rho_0I$ with $\rho_0>0$. Each example comes from the additional source with the probability $r\in(0,1]$, which does not depend on the parameters, and we know for each example where it comes from. Then
+\begin{equation}
+\begin{aligned}
+J_e^{\res}&=(1-r)J_e+rJ_0,\\
+S_0(J_e^{\res})&\succeq(1-r)S_0(J_e)+rS_0(J_0)\succeq r\rho_0I.
+\end{aligned}
+\label{eq:reserve-information-floor}
+\end{equation}
+At least $r\rho_0$ thus remains in the group, even if nothing remained before. The same holds whenever matrices of this kind are mixed with fixed shares. It says nothing about a mixture in which the origin of the examples is unknown.
+
+\begin{proof}
+The remaining information is a minimum over all ways to imitate the task by the nuisance, and the minimum of a sum is never smaller than the sum of the minima. In formulas, for $J=\begin{psmallmatrix}A&B\\B^\top&C\end{psmallmatrix}$ with $C\succ0$, completing the square gives
+\begin{equation}
+u^\top S_0(J)u=\min_v q_J(u,v),\qquad
+q_J(u,v)=\begin{pmatrix}u\\-v\end{pmatrix}^{\!\top}J\begin{pmatrix}u\\-v\end{pmatrix},
+\quad v_* = C^{-1}B^\top u.
+\label{eq:reserve-schur-variational}
+\end{equation}
+Since $q_J$ is linear in $J$,
+\begin{equation}
+\begin{aligned}
+\min_v\{(1-r)q_{J_e}(u,v)+rq_{J_0}(u,v)\}
+&\ge(1-r)\min_vq_{J_e}(u,v)+r\min_vq_{J_0}(u,v)\\
+&\ge r\rho_0\lVert u\rVert^2.
+\end{aligned}
+\label{eq:reserve-schur-concavity}
+\end{equation}
+The last step uses $S_0(J_e)\succeq0$ and the information of the additional source. Since this holds for every $u$, it proves~\eqref{eq:reserve-information-floor}.
+\end{proof}
+
+For any distribution of the groups, any $0<\alpha<1$ and any $\varepsilon\ge0$, the monotonicity of $\CVaR$ then gives a lower bound for the certificate,
+\begin{equation}
+L_e^{\res,(\varepsilon)}\le(r\rho_0+\varepsilon)^{-1},
+\qquad I_\alpha^{\FG,\res}(\varepsilon)\ge r\rho_0+\varepsilon\ge r\rho_0.
+\label{eq:reserve-certificate-bound}
+\end{equation}
+If $m$ examples from the additional source are added to $n$ examples of the group, the share is $r=m/(n+m)$. If $\rho_0$ is not known but estimated, its positive lower bound from Appendix~\ref{app:lower-audit} gives the same guarantee with the confidence of this bound. The statement holds for a fixed classifier, so that a new audit is needed after further training. The simulation in Appendix~\ref{app:synthetic-checks} uses $r=.05$ and $\rho_0=.25$, for which the guaranteed value is $.0125$.

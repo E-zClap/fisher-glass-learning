@@ -1,0 +1,65 @@
+\paragraph{Does the choice depend on how the information is calculated?}
+It does. The remaining share in the main text is calculated from the second moments of $v=(z,b)^\top$, which contain the averages of $z$ and $b$ in a group as well as their variation. After the experiment, we therefore repeated the selection with other forms of the matrix. The networks, the temperatures, the numbers $z$ and $b$ with their scales, the two groups that qualify and the results with exchanged backgrounds stay the same, and nothing is fitted again. With $\langle\cdot\rangle_g$ for the average over the $n_g$ examples of a group,
+\[
+J_g=\langle vv^\top\rangle_g=\Sigma_g+\mu_g\mu_g^\top,\quad
+\Sigma_g=\langle(v-\mu_g)(v-\mu_g)^\top\rangle_g,\quad \mu_g=\langle v\rangle_g.
+\]
+Using $\Sigma_g$ in place of $J_g$ removes the averages and leaves the scales unchanged. The other form contains the factor $p(1-p)$. In the model $\operatorname{logit}p_{\theta,\xi}(x)=f_w(x)/\widehat T+\theta z(x)+\xi b(x)$, the score at zero is $(Y-p)v$, and its mean is zero for every input even if $\mu_g\ne0$. Its Fisher information, and the remaining share for any of these matrices, are
+\[
+I_g=\langle p(1-p)vv^\top\rangle_g,\qquad
+r_\rho(A)=1-\frac{A_{zb}^2}{A_{zz}(A_{bb}+\rho)},\quad\rho=10^{-3}.
+\]
+The parameters act on the calibrated network, and only the declared nuisance is removed. Finally, the factor can be divided by its average in the group, $K_g=I_g/\bar q_g$ with $\bar q_g=\langle p(1-p)\rangle_g$. Since $r_\rho(K_g)=r_{\bar q_g\rho}(I_g)$, this leaves the share without a ridge unchanged but alters how strongly the ridge acts, so that Table~\ref{tab:d-matrix-sensitivity} lists it separately.
+\begin{table}[htbp]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\caption{Which group is selected by which rule, for every seed separately. (a) Rules among the two groups that qualify and among all four groups, with the fall in accuracy for the selected group in percentage points. (b) Four ways to calculate the share, for the two groups that qualify. Means over the seeds with nominal 95\% intervals. LL are landbirds on land and WW waterbirds on water.}
+\label{tab:d-selection-comparison}
+\label{tab:d-matrix-sensitivity}
+\textit{(a) Rules}\par\smallskip
+\begin{tabular}{@{}p{.39\linewidth}p{.13\linewidth}p{.30\linewidth}r@{}}
+\toprule
+Rule & Among & Selected group, seeds & Fall \\
+\midrule
+Smallest raw information & Qualified & Landbirds on land, 5/5 & 26.7 \\
+Smallest amount of remaining information & Qualified & Landbirds on land, 5/5 & 26.7 \\
+Smallest remaining share & Qualified & Waterbirds on water, 5/5 & 52.6 \\
+Lowest accuracy or highest loss & Qualified & Waterbirds on water, 5/5 & 52.6 \\
+Smallest share with normalized weights & Qualified & Waterbirds on water, 5/5 & 52.6 \\
+Highest loss or lowest accuracy & All four & Waterbirds on land, 5/5 & $-51.7$ \\
+Group that determines the certificate & All four & Landbirds on water, 5/5 & $-26.9$ \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\textit{(b) Ways to calculate the share}\par\smallskip
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Matrix & Share, LL & Share, WW & Selected, seeds & Fall \\
+\midrule
+$J_g$, as in the main text & $0.590\pm0.027$ & $0.248\pm0.015$ & WW, 5/5 & $52.6\pm1.4$ \\
+$\Sigma_g$, without the averages & $0.779\pm0.028$ & $0.855\pm0.032$ & LL, 5/5 & $26.7\pm1.8$ \\
+$I_g$, with $p(1-p)$ & $0.987\pm0.014$ & $0.273\pm0.016$ & WW, 5/5 & $52.6\pm1.4$ \\
+$K_g$, normalized & $0.987\pm0.014$ & $0.269\pm0.016$ & WW, 5/5 & $52.6\pm1.4$ \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\end{table}
+
+With the factor $p(1-p)$, the waterbirds on water are selected as before. When the averages are removed, however, the landbirds on land are selected for all five seeds. The averages of the group thus contribute to the original choice. For the waterbirds on water and seed 22, for example, $\mu_z^2=2.094$, whereas $\Sigma_{zz}=0.0636$. This fits what the averages stand for. The outputs for these images lie close together and far above the average of the training data, and all of the images show water. Whether this common position is counted as something that the background explains, or removed beforehand, is a decision about the question that the audit asks. Table~\ref{tab:d-matrix-per-seed} shows the shares for every seed, and the averages, covariances, weights and matrices are in the repository.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Remaining share for every seed, for landbirds on land (LL) and waterbirds on water (WW). The group with the smaller value is selected.}
+\label{tab:d-matrix-per-seed}
+\begin{tabular}{@{}rccc@{}}
+\toprule
+Seed & As in the main text, $J_g$ & Without the averages, $\Sigma_g$ & With $p(1-p)$, $I_g$ \\
+\midrule
+22 & 0.5570 / 0.2291 & 0.7430 / 0.8542 & 0.9817 / 0.2587 \\
+23 & 0.6048 / 0.2494 & 0.8098 / 0.8481 & 0.9920 / 0.2729 \\
+24 & 0.6356 / 0.2755 & 0.8132 / 0.8359 & 0.9620 / 0.3032 \\
+25 & 0.5803 / 0.2392 & 0.7514 / 0.9156 & 0.9998 / 0.2571 \\
+26 & 0.5716 / 0.2460 & 0.7779 / 0.8189 & 0.9998 / 0.2732 \\
+\bottomrule
+\end{tabular}
+\end{table}

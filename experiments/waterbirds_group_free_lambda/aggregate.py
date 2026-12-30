@@ -1193,7 +1193,7 @@ def _higher_is_better_status(summary: Mapping[str, Any]) -> str:
     return "inconclusive"
 
 
-def _rebuttal(aggregate: Mapping[str, Any]) -> str:
+def _interpretation(aggregate: Mapping[str, Any]) -> str:
     rows = {row["key"]: row for row in aggregate["policies"]}
     n_seeds = len(aggregate["seeds"])
     group_counts = rows["group_free"]["lambda_counts"]
@@ -1212,21 +1212,12 @@ def _rebuttal(aggregate: Mapping[str, Any]) -> str:
     certificate_difference = _difference(
         aggregate, "group_free", "matched_erm_lambda_0", "test_hidden_certificate"
     )
-    accuracy_difference = _difference(
-        aggregate, "group_free", "matched_erm_lambda_0", "test_accuracy"
-    )
     continuation_worst = _difference(
         aggregate,
         "matched_erm_lambda_0",
         "frozen_erm_reference",
         "test_worst_group_accuracy",
     )
-    total_worst = _difference(
-        aggregate, "group_free", "frozen_erm_reference", "test_worst_group_accuracy"
-    )
-    fixed = rows["fixed_0.03"]
-    group_free = rows["group_free"]
-    comparator = rows["group_supervised_val_comparator"]
     seed_word = "seed" if n_seeds == 1 else "seeds"
     if zero_count == n_seeds:
         action = (
@@ -1291,81 +1282,13 @@ def _rebuttal(aggregate: Mapping[str, Any]) -> str:
     )
     return (
         warning
-        + "Table 4 and this deployment question concern two different uses of lambda_FG. In Table 4, "
-        "standalone Fisher-Glass obtains 56.3% worst-group accuracy and Group DRO obtains 67.3%. That table is "
-        "a controlled known-group comparison: Group DRO directly optimizes the worst labeled group, while the "
-        "standalone Fisher-Glass coefficient was selected by certificate among candidates within two points "
-        "of the best validation worst-group accuracy. That group-supervised rule selected 0.03 in all five "
-        "seeds, but it does not provide a group-free tuning rule. The certificate moves in the complementary "
-        "direction "
-        "(0.399 for standalone Fisher-Glass versus 0.233 for Group DRO), and the combined row reaches 69.4% "
-        "worst-group accuracy with a 0.614 certificate. Thus Table 4 supports complementarity, not replacement.\n\n"
-        "To examine the practical question, we added a separate Waterbirds matched-control sensitivity: a single repair stage "
-        "against a train-only slice discovered from the ERM head, followed by fresh Appendix-B cross-fitted "
-        "slice rediscovery for validation. We predeclared lambda in {0, 0.01, 0.03, 0.1, 0.3}. The selector "
-        "first keeps "
-        "candidates whose ordinary validation NLL is within one per-example standard error of the minimum. "
-        "Within that risk set, it chooses the largest Bonferroni-adjusted cross-fit hidden-certificate lower "
-        "score, breaking exact ties toward the smaller coefficient. The two-point accuracy checks and paired "
-        "fold comparison are reported as diagnostics and do not change the choice. The nuisance input is a "
-        "frozen CLIP water-versus-land text direction: it uses no Waterbirds background or group annotation, "
-        "although it does encode that semantic nuisance hypothesis. Group metadata remains sealed throughout "
-        "fitting, validation, and blind test certification. Every lambda candidate, including lambda=0, now receives "
-        "the same optimizer continuation and checkpoint rule; the pre-continuation ERM is retained separately. "
-        "Because this matched control was designed after the v1 Waterbirds group/test outcomes had been inspected, "
-        "the v2 run is a post-hoc sensitivity analysis rather than an independent held-out confirmation.\n\n"
         + action
-        + f" It made the same choice as ordinary validation-risk minimization in "
-        f"{risk_agreement}/{n_seeds} {seed_word}."
-        + " Relative to the matched lambda=0 continuation, its paired test average-accuracy change was "
-        + _difference_sentence(accuracy_difference)
-        + ". Its worst-group change was "
-        + _difference_sentence(
-            worst_difference,
-        )
-        + ". Its hidden-certificate change was "
-        + _difference_sentence(
-            certificate_difference,
-            scale=1.0,
-            unit="",
-        )
-        + ". "
+        + f" It made the same choice as the lowest validation loss in {risk_agreement}/{n_seeds} {seed_word}. "
         + outcome
         + " "
         + certificate_outcome
-        + " The matched lambda=0 continuation itself changed worst-group accuracy relative to the frozen ERM by "
-        + _difference_sentence(continuation_worst)
-        + "; the total group-free-minus-frozen-ERM change was "
-        + _difference_sentence(total_worst)
-        + ". "
+        + " "
         + continuation_guidance
-        + " Across seeds, the group-free rule obtained test average accuracy "
-        + _fmt(group_free["metrics"]["test_accuracy"])
-        + "%, worst-group accuracy "
-        + _fmt(group_free["metrics"]["test_worst_group_accuracy"])
-        + "%, and hidden certificate "
-        + _fmt(group_free["metrics"]["test_hidden_certificate"], scale=1.0, digits=3)
-        + ". For context, fixed lambda=0.03 on the hidden-slice penalty scale obtained worst-group accuracy "
-        + _fmt(fixed["metrics"]["test_worst_group_accuracy"])
-        + "%, while the group-supervised validation comparator obtained "
-        + _fmt(comparator["metrics"]["test_worst_group_accuracy"])
-        + "%. That comparator uses validation group annotations, is not an upper bound, and is not a deployable "
-        "selector.\n\n"
-        "The fixed 0.03 row is only a numerical reference on this experiment's dimensionless hidden-slice "
-        "penalty scale; it is not numerically identical to the known-group Fisher-Glass objective in Table 4. "
-        "All candidate heads, lambda decisions, and validation gates were hashed before any test array was "
-        "deserialized or evaluated; preflight had only verified the opaque test-artifact hash and manifest "
-        "attestation. Group metadata was unsealed only after blind test predictions and certificates were frozen. "
-        "The practical recommendation is correspondingly conservative. A different prospective policy could "
-        "predeclare a certificate requirement and choose the smallest lambda meeting it under an ordinary-risk "
-        "budget, but that target-based policy was not evaluated in this audit, and the certificate should not be "
-        "treated as a surrogate for unseen "
-        "worst-group accuracy. Without a certificate target or group-labeled audit data, lambda=0 is the conservative "
-        "choice within the matched continuation family; the frozen ERM remains the separate reference for the effect "
-        "of continuation itself. These results neither replace the Table-4 group-supervised selection nor claim that "
-        "standalone Fisher-Glass closes the Group DRO gap. "
-        "Across-seed intervals describe training/partition-seed variability on this dataset, not population "
-        "sampling uncertainty.\n"
     )
 
 
@@ -1409,7 +1332,7 @@ def _latex(aggregate: Mapping[str, Any]) -> str:
 
 def _report(aggregate: Mapping[str, Any]) -> str:
     banner = (
-        "> **NON-REPORTABLE INCOMPLETE PROTOCOL. These values must not enter a paper or rebuttal.**\n\n"
+        "> **NON-REPORTABLE INCOMPLETE PROTOCOL. These values must not be reported.**\n\n"
         if not aggregate.get("reportable_five_seed_protocol_complete")
         else ""
     )
@@ -1487,7 +1410,7 @@ def _report(aggregate: Mapping[str, Any]) -> str:
             "",
             "## Interpretation",
             "",
-            _rebuttal(aggregate).strip(),
+            _interpretation(aggregate).strip(),
             "",
             "## Provenance",
             "",
@@ -1587,7 +1510,6 @@ def main() -> None:
     _atomic_write_csv(args.out_dir / "frontier.csv", frontier_rows, list(frontier_rows[0]))
     _atomic_write_text(args.out_dir / "waterbirds_group_free_lambda_table.tex", _latex(aggregate))
     _atomic_write_text(args.out_dir / "report.md", _report(aggregate))
-    _atomic_write_text(args.out_dir / "rebuttal_lambda_fg.txt", _rebuttal(aggregate))
     print(f"wrote validated aggregate and reports to {args.out_dir}", flush=True)
     if not complete:
         print(

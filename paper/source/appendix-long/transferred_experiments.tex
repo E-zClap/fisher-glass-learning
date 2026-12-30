@@ -1,0 +1,318 @@
+This appendix describes the experiments of Sections~\ref{sec:collapse-geometry} and~\ref{sec:experiments} and gives all their results.
+
+\subsection{What Is Reported, and with Which Uncertainty}
+\label{app:experimental-conventions}
+
+Table~\ref{tab:d-experiment-overview} lists the experiments and the quantity that each of them reports. The matrices behind these quantities are defined in Appendix~\ref{app:operational-matrices}. All audits of real data use a ridge of $10^{-3}$ and a stabilization of $10^{-8}$, and the simulations use $\varepsilon=10^{-12}$. All certificates use $\alpha=0.95$. For known groups, $z$ and $b$ are standardized with the moments of the training data, unless stated otherwise. We also report the average loss of the worst groups (Loss-CVaR). It averages the mean losses of those groups whose loss is at least the empirical 95th percentile, with equal weight for every group, and in the simulations the groups are the simulated ones. When this quantity is used for training, as one of the methods for comparison, it averages the largest $\lceil0.1n\rceil$ losses of single examples instead.
+
+\begin{table}[htbp]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\caption{The experiments, what they report, and their seeds.}
+\label{tab:d-experiment-overview}
+\begin{tabular}{@{}p{.26\linewidth}p{.61\linewidth}c@{}}
+\toprule
+Experiment & Classifier and reported quantity & Seeds \\
+\midrule
+Exchanged backgrounds & MobileNetV3-small, all layers trained; remaining share without the background & 22--26 \\
+Simulations & Task $z=b+\delta_e v$ and nuisance $b$; exact moments, tail of the inverse information, certificate & 11--15 \\
+Search in Waterbirds & MobileNetV3-small with fixed features, direction from CLIP; remaining information with $p(1-p)$ and a share of the class & 17--21 \\
+Groups in CivilComments & Logistic regression on word frequencies; certificate & 13--17 \\
+Groups in Waterbirds & MobileNetV3-small with fixed features and logistic regression; certificate & 17--21 \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\end{table}
+
+\paragraph{Uncertainty.}
+Repeated runs with different seeds show how much a result depends on the training, on the division of the data or on a random comparison. They all use the same public data sets and are not independent data sets. In the audit of the known groups in Waterbirds (Appendix~\ref{app:predefined-diagnostics}), the classifier does not change at all once the features are fixed, and only the random comparisons and the additional source differ between the seeds. The intervals for the exchanged backgrounds are taken over the training seeds. The 23,176 composed images come from 5,794 birds, each with two backgrounds for each of the two types. Changes in accuracy are given in percentage points, and information is given in its original units. Nominal 95\% intervals are $\pm1.96s/\sqrt5$, where $s$ is the standard deviation over the five seeds. For the groups that the search finds, we use the Student-$t$ distribution instead. The intervals in brackets for a single group come from resampling the examples, with the group itself kept fixed (Appendix~\ref{app:heldout-ratio}).
+
+\subsection{Exchanging the Backgrounds}
+\label{app:prospective-intervention}
+
+\paragraph{Training and selection of the group.}
+We trained MobileNetV3-small networks~\citep{russakovsky2015imagenet,howard2019searching}, which start from weights for ImageNet, on Waterbirds~\citep{sagawa2019distributionally}. All layers were trained for 50 epochs with a batch size of 32 and a learning rate of $10^{-4}$ (bf16 on an H100), with the seeds 22--26. The validation data served to calibrate the network with a temperature and to train the classifier of the background, a logistic regression on the pooled features of the network with equal total weight for both backgrounds. To avoid that it is evaluated on its own training examples, it was trained in five folds with the same proportions of the four groups in each fold (at most 3,000 iterations). Its features are standardized on the validation data. The nuisance numbers of the validation data come from the folds and are standardized with their own moments. Those of the test data come from the classifier that was trained on all validation data and are standardized with the moments of the test data. The outputs of the network are standardized with the moments of the training data. The test data are never used to select the group. The rule is
+\begin{equation}
+\begin{aligned}
+\mathcal G_{\mathrm{eligible}}=\{g:\;&\operatorname{Acc}_{v}(g)\ge\operatorname{Acc}_{v},\quad
+\operatorname{NLL}_{v}(g)\le\operatorname{median}_{h}\operatorname{NLL}_{v}(h)\},\\
+g^\star&\in\underset{g\in\mathcal G_{\mathrm{eligible}}}{\arg\min}
+\lambda_{\min}(\widehat F_g^{\rid})/\widehat J_{TT,g}.
+\end{aligned}
+\label{eq:d-prospective-selection}
+\end{equation}
+where $v$ stands for the validation data and the loss (NLL) is that of the uncalibrated network. The calibration~\citep{guo2017calibration} minimizes the loss on the validation data over 400 temperatures in $[0.05,20]$ with equal ratios and takes the smaller one if two are equally good. The network, the temperature, the classifier of the background, the selected group and all constants were frozen before the exchanged images were evaluated, and a program stops the evaluation if the network has changed. Table~\ref{tab:d-validation-performance} shows the four groups. Landbirds on land (LL) and waterbirds on water (WW) qualify, and WW is selected for all five seeds.
+
+\begin{table}[htbp]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\caption{The four groups in the validation data. Means over the seeds 22--26 with nominal 95\% intervals; $n$ is the number of images. Accuracies and shares are given as fractions.}
+\label{tab:d-validation-performance}
+\label{tab:d-validation-information}
+\textit{(a) Accuracy, loss, and whether the group qualifies}\par\smallskip
+\begin{tabular}{@{}lrccc@{}}
+\toprule
+Group & $n$ & Accuracy & Loss & Qualifies \\
+\midrule
+Landbirds on land & 467 & $0.990\pm0.005$ & $0.038\pm0.016$ & Yes \\
+Landbirds on water & 466 & $0.703\pm0.019$ & $1.670\pm0.156$ & No \\
+Waterbirds on land & 133 & $0.389\pm0.021$ & $7.717\pm0.800$ & No \\
+Waterbirds on water & 133 & $0.920\pm0.013$ & $0.638\pm0.038$ & Yes \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\textit{(b) Information}\par\smallskip
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Group & Raw information & Remaining information & Remaining share \\
+\midrule
+Landbirds on land & $0.737\pm0.046$ & $0.436\pm0.045$ & $0.590\pm0.027$ \\
+Landbirds on water & $0.794\pm0.032$ & $0.289\pm0.014$ & $0.365\pm0.026$ \\
+Waterbirds on land & $0.973\pm0.033$ & $0.764\pm0.031$ & $0.786\pm0.036$ \\
+Waterbirds on water & $2.063\pm0.054$ & $0.511\pm0.021$ & $0.248\pm0.015$ \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\end{table}
+
+\paragraph{How the backgrounds were exchanged.}
+Waterbirds combines birds from CUB~\citep{wah2011cub} with backgrounds from Places~\citep{zhou2018places}. The birds are cut out with soft masks. For each new background, we kept all pixels outside of the bird that it had contained, after widening its mask with an ellipse of $5\times5$ pixels, and filled the covered region with the method of Telea~\mbox{\citep{telea2004image}} with a radius of 5 pixels. The bird was then placed onto the background of another training image, either of the same type or of the opposite one. Only images whose bird covers at most a share of $0.08$ were used. A fixed sequence tries four of them and takes the first in which at most $0.03$ of the visible area was filled, or otherwise the one with the least filled area. Images with a background of the same type go through exactly the same steps, so that they show the effect of the procedure itself.
+
+For both types, the bird, its mask, its label and the set of birds are the same. The opaque pixels of the bird are unchanged before the image is stored as JPEG (quality 95, no chroma subsampling), while the soft edges mix with the new background. With two backgrounds for each type, this gives 23,176 images. The filled part of the visible area is $4.13\%$ on average, $8.45\%$ at the 95th percentile and $20.37\%$ at most, and the averages for the two types are $4.13\%$ and $4.12\%$. The accuracy is first averaged over the two backgrounds of each bird and then over the birds.
+
+\paragraph{Results for all groups.}
+Table~\ref{tab:d-intervention-outcomes} shows the results. Even birds that a network had recognized with confidence were affected. Within each group, we call the half of the correctly classified birds with the higher calibrated probability of the true label the confident half, including those at the median. Among the waterbirds on water, $56.4\%$ of all correctly classified birds were misclassified in front of land, and $3.3\%$ in front of other water. In the confident half, these shares were $41.8\%$ and $0.7\%$. A fixed threshold of $p\ge0.9$ would not have selected any bird of this group.
+
+\begin{table}[htbp]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\caption{Results on test images. (a) Accuracy in percent on the original images and with exchanged backgrounds, and the fall from the same to the opposite type in percentage points with nominal 95\% intervals. (b) Share of the originally correct images that are misclassified in front of the opposite type, in percent. All values are means over the seeds.}
+\label{tab:d-intervention-outcomes}
+\label{tab:d-confident-flips}
+\textit{(a) Accuracy with exchanged backgrounds}\par\smallskip
+\begin{tabular}{@{}lrcccc@{}}
+\toprule
+Group & Birds & Original & Same type & Opposite type & Fall \\
+\midrule
+Landbirds on land & 2,255 & 98.9 & 99.3 & 72.6 & $26.7\pm1.8$ \\
+Landbirds on water & 2,255 & 71.3 & 72.3 & 99.2 & $-26.9\pm2.0$ \\
+Waterbirds on land & 642 & 42.3 & 40.6 & 92.3 & $-51.7\pm2.0$ \\
+\textbf{Waterbirds on water} & 642 & \textbf{92.0} & \textbf{93.2} & \textbf{40.6} & $\mathbf{52.6\pm1.4}$ \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\textit{(b) Misclassified in front of the opposite type}\par\smallskip
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Group & \shortstack{All originally\\correct} & \shortstack{Confident\\half} & \shortstack{Images in the\\confident half} \\
+\midrule
+Landbirds on land & 26.8 & 14.8 & 1,122 \\
+Landbirds on water & 0.2 & 0.1 & 805 \\
+Waterbirds on land & 1.1 & 0.3 & 136 \\
+Waterbirds on water & 56.4 & 41.8 & 299 \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\end{table}
+
+\paragraph{Would other rules have selected another group?}
+Within each seed, only LL and WW qualify. Among these two, the lowest validation accuracy and the highest uncalibrated loss lead to the same choice as the smallest remaining share, for all five seeds. Comparisons among all four groups answer another question. There, landbirds on water determine the certificate of the network (Table~\ref{tab:d-selection-comparison}).
+\input{appendix-long/prospective_reanalysis.tex}
+
+\paragraph{How the rule was developed.}
+We first tried a rule with the amount of information on the seeds 17--21. The rule with the share was then fixed for the newly trained seeds 22--26, on the same data set. The results in this paper come from the documented repetition of this experiment. Appendix~\ref{app:extended-training} compares networks that were trained with the Fisher-Glass penalty in the same test.
+
+\input{appendix-long/four_way_comparison.tex}
+
+\paragraph{Predicting which birds will be misclassified.}
+Can the audit also say something about single birds? For every bird that a network had classified correctly, we predicted whether it would be misclassified in front of each of its two backgrounds of the opposite type. The prediction uses only the original image. The starting point are four numbers that describe how certain the network is, namely the uncalibrated loss, the calibrated probability of the true label, the absolute value of the output and the standardized output $z$. We then add two numbers from the audit, the part $\beta_gb$ of the output that the background explains and the size $|z-\beta_gb|$ of the rest, where $\beta_g=\widehat J_{TN,g}/(\widehat J_{NN,g}+10^{-3})$ is fixed on the validation data. Both predictions are logistic regressions on the same five folds, which are formed by species of CUB, so that a species and the two images of a bird are never in both parts (\texttt{GroupKFold} without shuffling). The regressions have an intercept and an $\ell_2$ penalty with $C=1$ and are solved with L-BFGS (tolerance $10^{-4}$, at most 5,000 iterations, seed 0), without class weights and without tuning. All columns, including those that indicate the group, are standardized with the mean and the standard deviation of the training folds, and standard deviations below $10^{-9}$ are replaced by one.
+
+For every seed, the predictions of all folds are collected. We then calculate the average precision (AUPRC), the area under the receiver operating characteristic curve (AUROC) and the mean log-likelihood. Let $N_s$ be the number of composed images for seed $s$, two for each bird, let $y^{\mathrm{flip}}_{si}$ be 1 if the image is misclassified and 0 otherwise, and let $q^A_{si}$ and $q^B_{si}$ be the predicted probabilities with and without the two numbers of the audit, limited to $[10^{-12},1-10^{-12}]$. The gain in log-likelihood is
+\begin{equation}
+G_s=\frac1{N_s}\sum_{i=1}^{N_s}\!\left[\operatorname{LL}(y^{\mathrm{flip}}_{si},q^A_{si})-\operatorname{LL}(y^{\mathrm{flip}}_{si},q^B_{si})\right],\quad
+\operatorname{LL}(y,q)=y\log q+(1-y)\log(1-q).
+\label{eq:d-flip-loglik-gain}
+\end{equation}
+in nats per composed image. Table~\ref{tab:d-flip-prediction} gives the averages over the seeds. Within the selected group, the two numbers improve the prediction for all five seeds, and nominal 95\% intervals, calculated as $1.96$ standard errors of the paired differences, are $[0.0211,0.0302]$ around a gain of $0.0257$ in average precision. The gains are $0.0150$ in AUROC and $0.0128$ nats in log-likelihood. The prediction over all groups improves as well. If it also receives columns that indicate the group, the average precision decreases slightly. The test shows what the two numbers add together. It does not separate the contribution of the rest from that of the background, and it does not test the certificate as a predictor for single birds. All inputs, repeated fits and paired results are in the repository.
+
+\begin{table}[htbp]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\caption{Predicting misclassified birds, with and without the two numbers of the audit. Means over the seeds; in parentheses the number of seeds with an improvement.}
+\label{tab:d-flip-prediction}
+\begin{tabular}{@{}p{.24\linewidth}rrccc@{}}
+\toprule
+Prediction & Images & \shortstack{Share\\misclassified} & \shortstack{Log-likelihood\\gain} & $\Delta$AUPRC & $\Delta$AUROC \\
+\midrule
+All groups, no group columns & 9,398 & 0.199 & $+0.016$ & $+0.035$ (5/5) & $+0.096$ (5/5) \\
+All groups, with group columns & 9,398 & 0.199 & $+0.001$ & $-0.007$ (0/5) & $+0.003$ (5/5) \\
+Selected group & 1,181 & 0.564 & $+0.013$ & $+0.026$ (5/5) & $+0.015$ (5/5) \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\end{table}
+
+
+\FloatBarrier
+\subsection{Simulated Classifiers and Populations}
+\label{app:synthetic-checks}
+
+These simulations check the small model of Section~\ref{sec:geometry}, the law of Theorem~\ref{thm:inverse-information-geometry} and the effect of an additional source.
+
+\paragraph{The small model.}
+For each group, we draw $U_e\sim\mathrm{Uniform}(0,1)$ and set $\delta_e=0.35U_e^{1/\gamma}$. For each observation, the background $b$ and the object $v$ are drawn from independent standard normal distributions. The label is $Y=\mathbf1\{z>0\}$ with $z=b+\delta_ev$, and the classifier has the logit $4b$ and thus sees only the background. This gives
+\begin{equation}
+\Pr(\delta_e<t)=(t/0.35)^\gamma\ (0\le t\le0.35),\qquad J_{TT,e}=1+\delta_e^2,\quad F_e^0=\delta_e^2.
+\label{eq:d-synthetic-generator}
+\end{equation}
+The information is calculated exactly from the moments of $z$ and $b$, and accuracy and loss are measured with 256 observations per group. The main simulation has $\gamma=1$, for which $\delta_e$ is spread uniformly, 300,000 groups, and the seeds 11--15. The classifier is right in 94.54\% of all cases, while the certificate is $(1.22\pm0.53)\times10^{-8}$ (Table~\ref{tab:d-synthetic-summary}).
+
+\paragraph{The exponents.}
+The exponent is estimated as minus the slope of the logarithm of the share of groups above a value against the logarithm of this value, over the largest 5\% of the inverse information. The empirical $\CVaR$ averages the values that are at least the empirical $\alpha$-quantile. Table~\ref{tab:d-synthetic-summary}b compares the slopes with the theory. If the density of $\delta_e$ near zero is varied through $\gamma$, the theory predicts $\gamma/2$. For $K$ independent sources with the information $K^{-1}\sum_j\delta_{e,j}^2$, it predicts $K/2$ at $\gamma=1$, while the weights of the sources only change the constant (Appendix~\ref{app:theory-tails}). Figure~\ref{fig:geometry-tails}a was drawn from one newly simulated population of the same kind for each number of sources, together with the leading term of the law. It is an illustration, and the exponents of the table come from the original runs.
+
+\paragraph{The additional source.}
+An additional source with $\delta_0=0.5$ has the information $\delta_0^2=0.25$. If it provides a share of $0.05$ of the examples, each group has the information $0.95\delta_e^2+0.05(0.25)$, which is never below $0.0125$. The measured certificate is $0.01260\pm0.000001$ over five seeds (Figure~\ref{fig:geometry-tails}b, Appendix~\ref{app:information-reserves}).
+
+\begin{table}[htbp]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\caption{Simulations. Means over five seeds with nominal 95\% intervals, in which zeros come from rounding. The rows with different densities near zero are single runs.}
+\label{tab:d-synthetic-summary}
+\label{tab:d-structural-comparisons}
+\textit{(a) The small model}\par\smallskip
+\begin{tabular}{@{}lc@{}}
+\toprule
+Quantity & Estimate \\
+\midrule
+Mean accuracy & $94.54\pm0.00\%$ \\
+Accuracy at the fifth percentile of the groups & $88.67\pm0.00\%$ \\
+$\CVaR_{0.95}$ of the mean loss of the groups & $0.262\pm0.000$ \\
+$I_{0.95}^{\FG}$ & $(1.22\pm0.53)\times10^{-8}$ \\
+Exponent $\widehat\beta$ of the inverse information & $0.498\pm0.003$ \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\textit{(b) Exponents}\par\smallskip
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Population & Setting & Predicted $\beta$ & Measured $\beta$ \\
+\midrule
+Density near zero & $\gamma=1$ & 0.5 & 0.509 \\
+Density near zero & $\gamma=2$ & 1 & 0.985 \\
+Density near zero & $\gamma=4$ & 2 & 2.001 \\
+Independent sources & $K=1$ & 0.5 & $0.499\pm0.003$ \\
+Independent sources & $K=2$ & 1 & $1.000\pm0.009$ \\
+Independent sources & $K=3$ & 1.5 & $1.508\pm0.015$ \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\end{table}
+
+
+\FloatBarrier
+\subsection{The Group That the Search Found}
+\label{app:discovery-results}
+
+Appendix~\ref{app:hidden-slice-discovery} describes the procedure. The search receives the labels of the birds, the fixed features of MobileNet and the direction from CLIP, while the labels of the backgrounds and groups stay closed until the evaluation is finished. The results are those of the main runs with the seeds 17--21, in which the groups were found on all validation data and frozen before the test. The limits on size and weight can depend on the test data, but they did not change the weights of any of the five groups found with the CLIP direction. The information contains the share of the whole class, whereas accuracy, loss and composition are weighted averages without it.
+
+All groups are compared for the same classifiers, whose average accuracy is $76.3\pm0.7\%$ and whose accuracy in the worst group, determined afterwards, is $57.3\pm1.3\%$. The group found with the CLIP direction is classified correctly in $98.8\%$ of the cases, weighted with its weights. Table~\ref{tab:d-hidden-selectors} compares it with the other groups and with the whole class. It has less information left than the group with a high loss, a random group and the whole class. For the group from a random direction, and for the other two forms of the information in the comparison with the group with a high loss, the intervals of the difference contain zero. For these two forms, the groups were not searched again.
+
+\begin{table}[H]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\caption{The group found by the search and the groups for comparison. (a) Means over five seeds with 95\% Student-$t$ intervals. The information is calculated with $p(1-p)$ after calibration and with a share $\eta=0.10$ of the class. (b) Information of the group found with the CLIP direction minus that of the other group, with paired 95\% Student-$t$ intervals; negative values mean that less remains in the group that was found.}
+\label{tab:d-hidden-selectors}
+\label{tab:d-hidden-contrasts}
+\textit{(a) Groups on test data}\par\smallskip
+\begin{tabular}{@{}p{.53\linewidth}cc@{}}
+\toprule
+Group & \shortstack{Remaining\\information} & \shortstack{Uncalibrated\\loss} \\
+\midrule
+Least information, CLIP direction & $0.005\pm0.001$ & $0.031\pm0.017$ \\
+High loss, same size & $0.019\pm0.006$ & $5.779\pm0.496$ \\
+Random, same size & $0.013\pm0.001$ & $1.025\pm0.059$ \\
+Whole class, equal weights & $0.013\pm0.001$ & $1.027\pm0.049$ \\
+Least information, random direction & $0.006\pm0.001$ & $0.031\pm0.015$ \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\textit{(b) Differences}\par\smallskip
+\begin{tabular}{@{}llcc@{}}
+\toprule
+Form of the information & Compared with & Difference & 95\% interval \\
+\midrule
+With $p(1-p)$ & High loss & $-0.014$ & $[-0.020,-0.008]$ \\
+With $p(1-p)$ & Random group & $-0.008$ & $[-0.009,-0.007]$ \\
+With $p(1-p)$ & Whole class & $-0.008$ & $[-0.009,-0.007]$ \\
+With $p(1-p)$ & Random direction & $-0.0004$ & $[-0.0015,0.0007]$ \\
+Without $p(1-p)$, with averages & High loss & $-0.034$ & $[-0.106,0.039]$ \\
+Without $p(1-p)$, without averages & High loss & $-0.071$ & $[-0.166,0.024]$ \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\end{table}
+
+\paragraph{Which class was selected, and how much the groups overlap.}
+The CLIP direction, the random direction, the random group and the whole class lead to landbirds for all five seeds. The search for a high loss leads to landbirds for the seeds 17, 18 and 21 and to waterbirds for 19 and 20. For these two, the overlap with the group of least information is zero because the classes differ. For the other three, it is $0.00222$, $0.00111$ and $0$. The average, $0.000666$, which we report as $0.001$, therefore combines differences between and within the classes, with the definition of Appendix~\ref{app:discovery-crossfit}.
+
+\paragraph{Size, stability and sensitivity.}
+On the 15\% of the training data that were used for calibration, the values of $h$ from different folds, on examples of the class that they selected, have a correlation of $0.419\,[0.353,0.485]$ and an overlap of $0.258\,[0.225,0.291]$. The effective number of test examples is $414\,[383,445]$. The group contains a share of $0.083\,[0.077,0.089]$ of its class, where $0.10$ was intended. This refers to the landbirds, of which the test data contain 4,510, and not to all test images. In the validation in folds, which is separate from the final test, the information is between $0.004$ and $0.005$ for intended sizes of $0.05$, $0.10$ and $0.20$, compared with $0.012$ to $0.027$ for the group with a high loss, and between $0.004$ and $0.006$ if the share of the whole class is $0.05$, $0.10$ or $0.20$.
+
+\paragraph{What the group consists of.}
+After the evaluation, we opened the labels of the backgrounds. The group found with the CLIP direction consists of landbirds on land to $97.0\%$, and the one from a random direction to $94.4\%$. The group with a high loss consists of landbirds on water to $58.4\%$. For all five seeds, the group found by the search has less information left than the weakest of the four known groups of the same seed. The difference is $-0.0029$ on average, with a 95\% Student-$t$ interval of $[-0.0034,-0.0024]$. Both sides of this comparison use the same classifier, the CLIP direction as the nuisance, the form with $p(1-p)$, the share $\eta=0.10$ of the class and the ridge $10^{-3}$. A search that receives a classifier of the true backgrounds, which we ran only after the groups were frozen, gives an information of $0.003\pm0.000$, a loss of $0.009\pm0.004$ and $99.1\%$ landbirds on land (the width of zero comes from rounding). Attempts to repair the group by training are described in Appendix~\ref{app:extended-training}.
+
+\FloatBarrier
+\subsection{Audits of Known Groups}
+\label{app:predefined-diagnostics}
+
+\paragraph{Classifiers.}
+The task in CivilComments-WILDS~\citep{borkan2019nuanced,koh2021wilds} is to predict whether an online comment is toxic, where $y=0$ stands for comments that are not. The nuisance is whether a comment mentions any identity, which we take to be the case if at least one of the 24 original identity scores is at least $0.5$. The texts are described by the frequencies of single words and pairs of words (TF-IDF, 50,000 features, minimum document frequency 5, sublinear counts), fitted on the training data. Both the classifier and the predictor of the nuisance are logistic regressions with equal total weight for both classes, fitted with stochastic gradient descent ($\ell_2=10^{-5}$, 50 passes, tolerance $10^{-3}$). A group is a combination of an identity and a label and needs at least 100 examples. The slope of the tail is estimated from the 50\% of the groups with the largest inverse information, which requires eight groups and four points. One fixed classifier has the seed 13, and the averages are taken over the seeds 13--17.
+
+For Waterbirds, we used features of MobileNetV3-small that was trained on ImageNet and kept fixed (batches of 64 images), and logistic regressions for the birds and for the backgrounds (L-BFGS, at most 1,000 iterations, equal total weights). The four groups are reported directly, without a slope of the tail. Only the random comparisons and the additional source differ between the seeds 17--21. The outputs of the classifier, the predictions of the nuisance and its true labels are standardized with the moments of the training data. These original runs took about one minute for CivilComments and three minutes for the first extraction and fit of Waterbirds on a workstation with an i9-11900F and 32 GB of memory.
+
+\begin{table}[htbp]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\caption{Audits of known groups in the original runs, which are separate from those in Appendix~\ref{app:implemented-audit}. Means with nominal 95\% intervals. The zeros for Waterbirds arise because its classifier does not change between the seeds.}
+\label{tab:d-predefined-diagnostics}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Dataset & \shortstack{Average\\accuracy (\%)} & \shortstack{Worst-group\\accuracy (\%)} & \shortstack{Loss-\\$\CVaR_{0.95}$} & Certificate \\
+\midrule
+CivilComments & $86.10\pm0.22$ & $43.75\pm0.64$ & $0.998\pm0.012$ & $0.500\pm0.001$ \\
+Waterbirds & $77.11\pm0.00$ & $56.54\pm0.00$ & $1.741\pm0.000$ & $0.165\pm0.000$ \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\end{table}
+
+\paragraph{The weakest groups.}
+For the fixed classifier of CivilComments, the group with the least information consists of nontoxic comments that mention Muslims (accuracy $60.1\%$), and the group with the lowest accuracy of nontoxic comments that mention Black people ($44.0\%$). For Waterbirds, the group with the least information are landbirds on land (accuracy $97.3\%$), and the group with the lowest accuracy are waterbirds on land ($56.5\%$). The 95th percentile of the inverse information is $5.90$. These are amounts of information for fixed features, whereas Section~\ref{sec:experiments} compares the shares in networks of which all layers were trained.
+
+\paragraph{How the result depends on the nuisance.}
+An audit is only as good as its nuisance. For each data set, we fixed two descriptions of it in advance, the true labels of the nuisance, standardized, and the predictor that was fitted to them on the training data, without folds. Their relevance rests on these labels alone. We did not set thresholds for their relevance on new data, for how well the additional source preserves the task, for the stability between folds or for the conditioning of the nuisance block. With a ridge of $10^{-3}$, the smaller of the two certificates is $0.499$ for CivilComments and $0.165$ for Waterbirds. The additional sources, which contain comments with an identity and equally many of both labels, or equally many birds from all four groups, are part of the construction and not a test of the nuisance. The comparison of certificates with and without the ridge, and the stability of the search, are reported in other sections.
+
+\begin{table}[htbp]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\caption{Certificate of the same two classifiers for different descriptions of the nuisance, from one run for each data set. The accuracy of the worst group is $44.0\%$ for CivilComments and $56.5\%$ for Waterbirds in all rows.}
+\label{tab:d-nuisance-sensitivity}
+\begin{tabular}{@{}lccp{.27\linewidth}@{}}
+\toprule
+Nuisance & CivilComments & Waterbirds & Purpose \\
+\midrule
+True labels & 0.587 & 0.266 & Fixed in advance \\
+Learned predictor & 0.499 & 0.165 & Fixed in advance, smallest \\
+Random & 0.588 & 0.482 & Control \\
+No projection & 0.588 & 0.482 & Control \\
+Too much projection & 0.001 & 0.012 & Control, removes the task \\
+Loss on test data & 0.060 & 0.177 & Control \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\end{table}
+
+The other rows of Table~\ref{tab:d-nuisance-sensitivity} are controls. The random nuisance is drawn from a standard normal distribution, and in the row without projection the nuisance is zero. In the row with too much projection, the nuisance is the standardized output itself plus normal noise with standard deviation $0.01$, which removes the information about the task on purpose. The last row uses the loss on the test data as the nuisance, with the original groups. The random nuisance, the one with too much projection and the loss are standardized on the evaluated data and are not learned predictors. For CivilComments, the true labels of the nuisance and a random nuisance give nearly the same certificate, $0.587$ and $0.588$. For Waterbirds, the learned predictor and a random nuisance give very different ones, $0.165$ and $0.482$. The certificate thus depends on which nuisance is declared, and by how much differs between data sets.
+
+The matrices with full precision, the overlaps and the records of the single runs are in the repository (Appendix~\ref{sec:artifact-availability}).
+\FloatBarrier

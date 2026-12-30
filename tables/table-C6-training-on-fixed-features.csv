@@ -1,0 +1,7 @@
+method,average accuracy,half width,accuracy of the worst group,half width ,largest loss of a group,half width  ,certificate,half width   
+Ordinary,0.772,0.0,0.557,0.002,1.968,0.004,0.198,0.0
+JTT,0.774,0.001,0.541,0.002,2.167,0.004,0.234,0.001
+Loss-CVaR,0.782,0.001,0.521,0.003,2.427,0.041,0.233,0.002
+Group DRO,0.809,0.003,0.673,0.003,1.143,0.021,0.233,0.003
+Ordinary + Fisher-Glass,0.804,0.002,0.563,0.003,1.866,0.025,0.399,0.006
+Group DRO + Fisher-Glass,0.806,0.009,0.694,0.013,0.855,0.082,0.614,0.059

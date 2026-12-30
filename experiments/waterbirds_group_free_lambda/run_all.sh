@@ -71,7 +71,7 @@ Usage: bash experiments/waterbirds_group_free_lambda/run_all.sh [--smoke]
 
 The default is the complete five-seed sensitivity protocol. Environment variables above
 may override paths/runtime settings. --smoke checks plumbing with one seed,
-two folds, and tiny optimizers; its numbers must not enter a paper or rebuttal.
+two folds, and tiny optimizers; its numbers must not be reported.
 EOF
 }
 
@@ -198,6 +198,6 @@ echo
 if [[ "${SMOKE}" -eq 1 ]]; then
   echo "SMOKE CHECK COMPLETE. Every output in ${OUT_DIR} is NON-REPORTABLE."
 else
-  echo "Complete. Review ${OUT_DIR}/report.md and ${OUT_DIR}/rebuttal_lambda_fg.txt."
+  echo "Complete. See ${OUT_DIR}/report.md."
   echo "Machine-readable tables: ${OUT_DIR}/main_table.csv and ${OUT_DIR}/frontier.csv."
 fi

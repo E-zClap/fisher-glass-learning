@@ -1,0 +1,153 @@
+\documentclass{article}
+
+% Compile from this directory; the NeurIPS style is copied here unchanged.
+% Match the numeric citation style used in the companion manuscript.
+\PassOptionsToPackage{numbers,sort&compress}{natbib}
+\usepackage[main, preprint]{neurips_2026}
+
+% Identify the accepted venue on the public arXiv copy.
+\makeatletter
+\renewcommand{\@noticestring}{Accepted at the 40th Conference on Neural Information Processing Systems (NeurIPS 2026).}
+\makeatother
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{courier}
+\usepackage{url}
+% Web addresses break only after a slash, dot, hyphen or similar sign, never inside a word or after "https:".
+\def\UrlBreaks{\do\/\do\.\do\-\do\_\do\?\do\=\do\&\do\)}
+\def\UrlBigBreaks{}
+\def\UrlOrds{\do\:\do\*\do\~\do\'\do\"}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{amsfonts}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{mathtools}
+\usepackage{nicefrac}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{placeins}
+\usepackage{needspace}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{hyperref}
+\providecommand*{\theHalgorithm}{\arabic{algorithm}}
+
+\hypersetup{
+  pdftitle={Fisher-Glass Learning: Classification Bounds and Subpopulation Audits},
+  pdfauthor={El Mustapha Mansouri},
+  colorlinks=true,
+  citecolor=blue!50!black,
+  linkcolor=blue!50!black,
+  urlcolor=blue!50!black
+}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Pbb}{\mathbb{P}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\CVaR}{\operatorname{CVaR}}
+\newcommand{\VaR}{\operatorname{VaR}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\argmax}{\operatorname*{arg\,max}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\FG}{\mathrm{FG}}
+\newcommand{\res}{\mathrm{res}}
+\newcommand{\port}{\mathrm{port}}
+\newcommand{\rid}{\mathrm{rid}}
+\newcommand{\eff}{\mathrm{eff}}
+\newcommand{\TTI}{\mathrm{TTI}}
+\newcommand{\loss}{\ell}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\simiid}{\stackrel{\mathrm{i.i.d.}}{\sim}}
+\newcommand{\pospart}[1]{\left(#1\right)_{+}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{appendixproposition}{Proposition}[section]
+\newtheorem{lemma}{Lemma}
+\newtheorem{definition}{Definition}
+\newtheorem*{assumption}{Assumption}
+
+\title{Fisher-Glass Learning: Classification Bounds and Subpopulation Audits}
+
+\author{%
+  El Mustapha Mansouri \\
+  School of Engineering, Institute of Science Tokyo \\
+  Yokohama, Kanagawa 226-8501, Japan \\
+  \texttt{mansouri.e.2224@m.isct.ac.jp}
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\input{sections/00_abstract.tex}
+\end{abstract}
+
+\input{sections/01_introduction.tex}
+\input{sections/02_remaining.tex}
+\input{sections/03_learning.tex}
+\input{sections/04_population.tex}
+\input{sections/05_audit.tex}
+\input{sections/06_classifiers.tex}
+\input{sections/07_training.tex}
+\input{sections/08_related.tex}
+\input{sections/09_discussion.tex}
+
+\FloatBarrier
+\label{end:main}
+
+\begin{ack}
+This work received no funding. The author declares no competing interests.
+\end{ack}
+
+\bibliographystyle{unsrtnat}
+\begingroup
+\small\raggedright
+\renewcommand{\ttdefault}{cmtt}
+\setlength{\bibsep}{4pt plus 0.5pt minus 0.5pt}
+\interlinepenalty=10000
+\bibliography{references_core,references_camera_ready}
+\endgroup
+
+\clearpage
+\appendix
+% Let short appendix pages end naturally instead of stretching float/text gaps.
+\raggedbottom
+% Keep appendix float pages aligned to the text area's upper edge.
+\makeatletter
+\setlength{\@fptop}{0pt}
+\makeatother
+\numberwithin{equation}{section}
+\numberwithin{figure}{section}
+\numberwithin{table}{section}
+\renewcommand{\theHfigure}{supp.\thesection.\arabic{figure}}
+\renewcommand{\theHtable}{supp.\thesection.\arabic{table}}
+
+\section{Proofs}
+\label{app:core-proofs}
+\input{appendix/A_proofs.tex}
+\FloatBarrier
+
+\section{From Data to a Certificate}
+\label{app:estimation-certification}
+\input{appendix/B_certificate.tex}
+\FloatBarrier
+
+\section{Experiments}
+\label{app:experimental-details}
+\input{appendix/C_experiments.tex}
+\FloatBarrier
+
+\section{Data and Code}
+\label{sec:artifact-availability}
+\input{appendix/D_data.tex}
+\FloatBarrier
+
+\end{document}

@@ -40,12 +40,11 @@ def write_csv(path, rows):
 
 
 def verify_hashes():
-    manifest = read(ROOT / 'ARTIFACT_MANIFEST.json')
-    for entry in manifest['files']:
-        data = (ROOT / entry['path']).read_bytes()
-        if hashlib.sha256(data).hexdigest() != entry['published_sha256']:
-            raise AssertionError('Published SHA256 mismatch: ' + entry['path'])
-    return len(manifest['files'])
+    entries = [line.split('  ', 1) for line in (ROOT / 'SHA256SUMS').read_text(encoding='utf-8').splitlines()]
+    for digest, name in entries:
+        if hashlib.sha256((ROOT / name).read_bytes()).hexdigest() != digest:
+            raise AssertionError('SHA256 mismatch: ' + name)
+    return len(entries)
 
 
 def normal_summary(values):

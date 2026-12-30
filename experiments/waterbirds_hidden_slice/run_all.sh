@@ -245,12 +245,6 @@ run_stage aggregate.py \
   --seeds "${SEED_ARGS[@]}" \
   --confidence "${AGGREGATE_CONFIDENCE}"
 
-run_stage make_report.py \
-  --out-dir "${OUT_DIR}" \
-  --report "${OUT_DIR}/waterbirds_hidden_slice_report.md" \
-  --latex "${OUT_DIR}/waterbirds_hidden_slice_table.tex" \
-  --rebuttal "${OUT_DIR}/rebuttal_w3.txt"
-
 if [[ "${SMOKE}" -eq 0 ]]; then
   run_stage make_figure.py \
     --data-dir "${DATA_DIR}" \
@@ -266,7 +260,7 @@ fi
 echo
 if [[ "${SMOKE}" -eq 0 ]]; then
   echo "Done. Review ${OUT_DIR}/aggregate.json, ${OUT_DIR}/main_table.csv,"
-  echo "${OUT_DIR}/waterbirds_hidden_slice_report.md, ${OUT_DIR}/rebuttal_w3.txt, and the figure files."
+  echo "and the figure files."
 else
   echo "Smoke check done. Outputs under ${OUT_DIR} are diagnostic-only; no paper figure was created."
 fi

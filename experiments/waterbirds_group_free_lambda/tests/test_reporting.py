@@ -15,7 +15,7 @@ import numpy as np
 
 from experiments.waterbirds_group_free_lambda.aggregate import (
     _load_seed,
-    _rebuttal,
+    _interpretation,
     _reportable_protocol_deviations,
     _summary,
     _validate_cross_seed_provenance,
@@ -186,7 +186,7 @@ class OutcomeWordingTests(unittest.TestCase):
         }
 
     def test_negative_result_is_not_rendered_as_success(self) -> None:
-        text = _rebuttal(
+        text = _interpretation(
             self._aggregate(
                 {"mean": -0.10, "low": -0.15, "high": -0.05},
                 {"mean": 0.01, "low": -0.01, "high": 0.03},
@@ -197,7 +197,7 @@ class OutcomeWordingTests(unittest.TestCase):
         self.assertNotIn("provide a concrete way to choose lambda", text)
 
     def test_favorable_result_remains_labeled_post_hoc(self) -> None:
-        text = _rebuttal(
+        text = _interpretation(
             self._aggregate(
                 {"mean": 0.05, "low": 0.01, "high": 0.09},
                 {"mean": 0.02, "low": 0.01, "high": 0.03},
@@ -1172,19 +1172,13 @@ class HashChainTests(unittest.TestCase):
                 "frontier.csv",
                 "waterbirds_group_free_lambda_table.tex",
                 "report.md",
-                "rebuttal_lambda_fg.txt",
             )
             for name in expected:
                 self.assertTrue((root / name).is_file(), name)
             self.assertIn("NON-REPORTABLE", (root / "report.md").read_text(encoding="utf-8"))
-            self.assertIn(
-                "NON-REPORTABLE", (root / "rebuttal_lambda_fg.txt").read_text(encoding="utf-8")
-            )
             report_text = (root / "report.md").read_text(encoding="utf-8")
-            rebuttal_text = (root / "rebuttal_lambda_fg.txt").read_text(encoding="utf-8")
             self.assertIn("Matched ERM continuation", report_text)
             self.assertNotIn("No-op (lambda=0)", report_text)
-            self.assertNotIn("selected the exact no-op", rebuttal_text)
             self.assertIn(
                 "NON-REPORTABLE",
                 (root / "waterbirds_group_free_lambda_table.tex").read_text(encoding="utf-8"),

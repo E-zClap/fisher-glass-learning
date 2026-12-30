@@ -1,0 +1,12 @@
+among,rule,selected group,seeds
+qualified,smallest remaining share,Waterbirds on water,5
+qualified,lowest accuracy,Waterbirds on water,5
+qualified,highest loss,Waterbirds on water,5
+qualified,smallest raw information,Landbirds on land,5
+qualified,smallest remaining information,Landbirds on land,5
+all four,smallest remaining share,Waterbirds on water,5
+all four,lowest accuracy,Waterbirds on land,5
+all four,highest loss,Waterbirds on land,5
+all four,smallest raw information,Landbirds on land,4
+all four,smallest remaining information,Landbirds on water,5
+all four,smallest raw information,Landbirds on water,1

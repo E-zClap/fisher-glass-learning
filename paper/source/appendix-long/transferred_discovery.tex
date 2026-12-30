@@ -1,0 +1,143 @@
+When the groups are not known, a search has to find them. This appendix describes how the search of Section~\ref{sec:computing-auditing} works, how the group that it finds is measured on new data, and which error this measurement has. The results are reported in Appendix~\ref{app:discovery-results}. The prompts, the version of the model and the details of the calculation are in the repository (Appendix~\ref{sec:artifact-availability}).
+
+\subsection{How a Group Is Described}
+\label{app:gate-support}
+
+A group is described by weights, which say to what degree each example belongs to it. The weights come from a function with few parameters, so that the same function can later be applied to new examples. Let $\psi(x)$ be the standardized features of an image, which are 576 numbers from a network that is kept fixed. For the class $c$, the function is
+\[
+\begin{aligned}
+h_{\phi,c}(x)&=\sigma(a_c^\top\psi(x)+b_c),\qquad
+q_i^0=\frac{h_{\phi,c}(x_i)}{\sum_{j\in\mathcal D_c}h_{\phi,c}(x_j)},\quad
+\sigma(t)=(1+e^{-t})^{-1},\\
+m_{\mathrm{nom}}&=\tau_{\mathrm{slice}}n_c,\qquad
+m_{\mathrm{ESS}}=\min\{n_c,\max\{1,0.8m_{\mathrm{nom}}\}\},\qquad
+b_{\max}=\min\{1,2/m_{\mathrm{nom}}\}.
+\end{aligned}
+\]
+Here $\phi=(a_c,b_c)$ are the parameters, $\mathcal D_c$ contains the $n_c$ examples with the label $c$ in the data set at hand, and $\tau_{\mathrm{slice}}=0.10$ is the share of the class that the group should have. During the search, $b_c$ is set such that the average of $h_{\phi,c}$ equals this share. For the evaluation, $b_c$ is frozen like all other parameters and not adjusted again.
+
+\paragraph{Limits on size and weight.}
+Without limits, the search could choose a handful of unusual examples. Two limits prevent this. No example may have more than the weight $b_{\max}$, which is twice the average weight in a group of the intended size, and the effective number of examples has to be at least $m_{\mathrm{ESS}}$. If the largest weight in $q^0$ exceeds $b_{\max}$, the weights are projected onto the set of allowed weights, with the Euclidean distance, and otherwise they stay as they are. The result is called $q^{\mathrm{cap}}$. In both cases, it is then mixed with equal weights $u_i=1/n_c$, $\widetilde q=u+t(q^{\mathrm{cap}}-u)$, where $t\in[0,1]$ is the largest value for which $\sum_i\widetilde q_i^2\le1/m_{\mathrm{ESS}}$. The final weights therefore satisfy $\widetilde q\ge0$, $\sum_i\widetilde q_i=1$, $\max_i\widetilde q_i\le b_{\max}$ and $n_{\eff}=(\sum_i\widetilde q_i^2)^{-1}\ge m_{\mathrm{ESS}}$. They do not ensure that the nuisance is present strongly enough. Since every data set has its own $n_c$, the weights $\widetilde q$ depend on the data set. The size of a group is reported as the average of $h_{\phi,c}$ over the selected class, and the effective number of examples is calculated from $\widetilde q$.
+
+\paragraph{What is reported, and the groups for comparison.}
+\label{app:reported-slice-metrics}
+For the group with the least information and for the group with the highest loss, we report the accuracy, the average loss of the uncalibrated classifier (its negative log-likelihood), and the composition of the group, which is determined only afterwards. All of these are averages with the weights $\widetilde q$, without mixing in the rest of the class. The predicted label is 1 when the logit is above zero and 0 otherwise. The loss of the calibrated classifier is stored separately. For the random group, $k=\lceil\tau_{\mathrm{slice}}n_c\rceil$ examples are drawn from the class that the search for the least information has selected and receive equal weights. The constant group contains the whole class with the weights $1/n_c$. Two further controls use the unweighted form of the information or the form without the averages. They evaluate the groups that were found before and do not search again.
+
+\subsection{What the Search Maximizes}
+\label{app:discovery-objective}
+
+The search looks for the class and the weights with the largest inverse information. With the matrix $M_i$ of an example and the average $\widehat J_{\mathrm{pool},c}=n_c^{-1}\sum_{i\in\mathcal D_c}M_i$ over its class, the ideal problem is
+\begin{equation}
+\begin{aligned}
+\widehat J_{\phi,c}^{(\eta)}&=(1-\eta)\sum_i\widetilde q_i(\phi)M_i+\eta\widehat J_{\mathrm{pool},c},\\
+(c^\star,\phi^\star)&\in\argmax_{c,\phi}
+\left\{\lambda_{\min}\!\left(S_{\rid}(\widehat J_{\phi,c}^{(\eta)})\right)+\varepsilon\right\}^{-1},
+\qquad 0\le\eta<1.
+\end{aligned}
+\label{eq:hidden-slice-discovery}
+\end{equation}
+The matrix of the class is mixed in with the share $\eta$, which keeps the estimate stable. Table~\ref{tab:c-discovery-settings} lists the settings.
+
+\begin{table}[H]
+\centering\small
+\caption{Settings of the search. All of them, including the values for the tests of sensitivity, were fixed before the labels of the backgrounds were opened.}
+\label{tab:c-discovery-settings}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.27\linewidth}>{\raggedright\arraybackslash}p{.68\linewidth}@{}}
+\toprule
+Component & Specification\\
+\midrule
+Features and nuisance & Features for the function $h$: MobileNetV3-small, trained on ImageNet and kept fixed. Nuisance: position of the image on the direction from land to water in CLIP ViT-B/32.\\
+Classifier and calibration & Linear classifier with two labels: 1,200 AdamW steps, each on all data used for fitting, learning rate $0.01$, weight decay $10^{-4}$. The temperature minimizes the loss on the calibration data over 400 values in $[0.05,20]$ with equal ratios.\\
+Search & Ten restarts with 1,000 AdamW steps, learning rate $0.03$, weight decay $10^{-4}$. The initial weights are normally distributed with standard deviation $0.02$.\\
+Information & $M_i=p_i(1-p_i)v_iv_i^\top$ for one task number and one nuisance number; $\eta=0.10$, $\lambda_{\rid}=10^{-3}$, $\varepsilon=10^{-8}$.\\
+Repetitions and sensitivity & Seeds 17--21, five validation folds. Size of the group and share $\eta$ of the class: $0.05$, $0.10$ and $0.20$ each, with $0.10$ in the main text.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In the calculation, the problem is replaced by a smooth one. With $\widehat F^{\rid}=S_{\rid}(\widehat J_{\phi,c}^{(\eta)})$, the search, the choice among its steps and restarts and the choice of the class use $-\log(\widehat F^{\rid}+\varepsilon)-10(\bar h/\tau_{\mathrm{slice}}-1)^2$, where $\bar h=n_c^{-1}\sum_i h_{\phi,c}(x_i)$. The second term keeps the group at its intended size. During the search, the parameter $b_c$ is adjusted before every evaluation, and only finite solutions of the right size are kept, among them the constant group as a baseline. The search for a group with a high loss uses the same function, size and limits, and only replaces the first term by the weighted average loss of the uncalibrated classifier.
+
+The information is calculated for $v_i=(z_i,b_i)^\top$. Here $z_i$ is the logit $f_w(x_i)$, standardized with the moments of the data on which the classifier was fitted, $b_i$ is the standardized nuisance number from CLIP, and $p_i=\sigma(f_w(x_i)/T)$ is the calibrated probability. The calibration thus changes only the factor $p_i(1-p_i)$. The matrices of the group and of its class are mixed first, and the nuisance is removed afterwards. The control with the unweighted form omits $p_i(1-p_i)$ but keeps the weights of the examples. The control without the averages calculates the covariances of the group and of the class separately, mixes them with $1-\eta$ and $\eta$, and then removes the nuisance. For the nuisance number, five descriptions of water and five of land are turned into vectors by CLIP. These are normalized, averaged for each of the two concepts and normalized again, and so is the difference between water and land. The product of this direction with the normalized vector of an image is the nuisance number. No label of the background or of the group is used.
+
+\subsection{From the Search to the Measurement on New Data}
+\label{app:discovery-crossfit}
+
+Table~\ref{tab:c-discovery-sequence} shows which part of the data is used for which step. Labels of the birds and the official division of the data are used throughout. The labels of the backgrounds and groups stay closed until the evaluation is finished for all seeds.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Steps of the search and of the measurement, in this order.}
+\label{tab:c-discovery-sequence}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.18\linewidth}>{\raggedright\arraybackslash}p{.50\linewidth}>{\raggedright\arraybackslash}p{.27\linewidth}@{}}
+\toprule
+Step & What is fitted or calculated & What is kept\\
+\midrule
+Training and calibration & The official training data are divided 85/15 within each label. The classifier and the scales are fitted on 85\%, the temperature on 15\%. The CLIP numbers are standardized first on the official training data and then on the 85\%. & Classifier, numbers $z$ and $b$, direction of the nuisance, temperature.\\
+Validation in folds & The validation data are divided into five folds with equal shares of the labels, the same for all methods. The search uses four folds and is evaluated on the fifth. Its stability is measured on the 15\% of the training data. & Only the assessment of the procedure. The groups of the folds are not combined.\\
+All validation data & The search is repeated with the same settings, and the best class, function and restart are chosen. & Function $h$ with its parameters, selected class, limits.\\
+Test data & The frozen function is applied. The limits, the matrix of the class and all results are calculated before the labels of the backgrounds are opened. & Results, which are interpreted afterwards.\\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{\linewidth}\normalsize
+On the test data, the limits did not change the weights of any of the five groups with the least information. For the group with a high loss and seed 19, they raised the effective number of examples from $94.48$ to $102.72$. In other samples, for example when the examples are resampled, the limits can become active.
+\end{minipage}
+\end{table}
+
+To compare two groups, we take the $k=\max\{1,\lceil\tau_{\mathrm{slice}}n_c\rceil\}$ examples with the largest values of $h_{\phi,c}$ in each of them and divide the number of common examples by the number of examples that are in at least one of the two (the Jaccard overlap). Two groups from different classes have no overlap. In none of the ten groups did two examples have the same value at the threshold. The stability of the search is measured in the same way on the 15\% of the training data that were used for calibration. We average the overlaps between folds that selected the same class, and weight the classes by the number of folds, as far as at least two folds selected them. Neither comparison depends on the limits on size and weight.
+
+\subsection{The Error of the Measurement}
+\label{app:heldout-ratio}
+
+For a known group, the number of examples is known as well. For a group that is described by weights, its size has to be estimated from the same data as its information, so that the estimate is a ratio of two averages. We therefore need a bound for this ratio. Everything that was fitted before is kept fixed. Let $P_c$ be the distribution of the selected class and $n=n_c$ the number of its examples in the evaluation data. For the frozen function $h$ and the matrix $M$,
+\begin{equation}
+J_h=\frac{A}{p},\ \ A=\E_{P_c}[hM],\ \ p=\E_{P_c}[h]>0;
+\quad \widehat J_h=\frac{\widehat A}{\widehat p},\ \
+(\widehat A,\widehat p)=\frac1n\sum_{i=1}^n(h_iM_i,h_i).
+\label{eq:hidden-slice-population-target}
+\end{equation}
+
+\begin{appendixproposition}[Error for a group with frozen weights]
+\label{prop:frozen-gate-ratio}
+For i.i.d.\ observations from $P_c$, assume $0\le h\le1$ and $0\preceq M\preceq M_{\max}I_d$, with a finite $M_{\max}$ that does not depend on the evaluation data. For $0<\delta<1$, let
+\[
+u=\log(4d/\delta),\qquad
+r_A=M_{\max}\left(\sqrt{2u/n}+2u/(3n)\right),\qquad
+r_p=\sqrt{\log(4/\delta)/(2n)}.
+\]
+With probability at least $1-\delta$, both $\lVert\widehat A-A\rVert_{\op}\le r_A$ and $|\widehat p-p|\le r_p$ hold. If $\underline p=\widehat p-r_p>0$ on this event, then
+\begin{equation}
+\lVert\widehat J_h-J_h\rVert_{\op}
+\le r_J:=\frac{r_A+\lVert\widehat J_h\rVert_{\op}r_p}{\widehat p-r_p}.
+\label{eq:frozen-gate-ratio-radius}
+\end{equation}
+\end{appendixproposition}
+\begin{proof}
+The matrices $h_iM_i-A$ have norm at most $M_{\max}$ and a variance bounded by $M_{\max}^2I_d$. The matrix Bernstein inequality~\citep[Theorem~1.4]{tropp2012user} bounds the error of the numerator, and Hoeffding's inequality that of the denominator, each with a probability of failure of at most $\delta/2$. The statement follows from the union bound and
+\[
+\widehat J_h-J_h=
+\frac{(\widehat A-A)-\widehat J_h(\widehat p-p)}{p},
+\qquad p\ge\widehat p-r_p>0 .
+\]
+The random size of the group is thus controlled explicitly.
+\end{proof}
+
+\paragraph{Mixing and limits.}
+Two steps of the calculation still have to be added, the mixing with the whole class and the limits on size and weight. Set $J_{\mathrm{pool},c}=\E_{P_c}[M]$ and $J_h^{(\eta)}=(1-\eta)J_h+\eta J_{\mathrm{pool},c}$, and divide the probability of failure into $\delta_{\mathrm{ratio}}+\delta_{\mathrm{pool}}=\delta$, of which the first is used in Proposition~\ref{prop:frozen-gate-ratio}. For the average $\widehat J_{\mathrm{pool},c}=n^{-1}\sum_iM_i$, the matrix Bernstein inequality gives
+\[
+r_{\mathrm{pool}}=M_{\max}\left[\sqrt{\frac{2\log(2d/\delta_{\mathrm{pool}})}n}
++\frac{2\log(2d/\delta_{\mathrm{pool}})}{3n}\right].
+\]
+With $\widetilde J_h=\sum_i\widetilde q_iM_i$, the triangle inequality gives
+$\lVert\widetilde J_h-\widehat J_h\rVert_{\op}\le M_{\max}\sum_i|\widetilde q_i-q_i^0|=:r_{\mathrm{proj}}$.
+On the joint event, and if $\underline p>0$, the total error is therefore at most
+\begin{equation}
+\lVert(1-\eta)\widetilde J_h+\eta\widehat J_{\mathrm{pool},c}-J_h^{(\eta)}\rVert_{\op}
+\le(1-\eta)(r_J+r_{\mathrm{proj}})+\eta r_{\mathrm{pool}}.
+\label{eq:gate-projection-allowance}
+\end{equation}
+The union bound allows the two estimates to depend on each other, and $r_{\mathrm{proj}}$ covers the limits, which depend on the sample. If the matrix of the class is fixed on the fitting data instead, it belongs to the quantity that is estimated and has no error. Appendix~\ref{app:lower-audit} turns the error of the matrix into a lower bound for the information, provided that the size of the group and the strength of the nuisance are bounded from below by positive values. The quantity that is estimated always contains the mixing. If the averages are removed with values from the evaluation data, the error of these averages has to be controlled as well.
+
+\paragraph{The intervals in our tables.}
+In practice, we report intervals that are less cautious than these bounds. For the information of a single group, we resample the examples of the class 2,000 times. The value of $h$, the numbers $z$ and $b$, the logit and the label of an example stay together, and the weights with their limits and the matrix of the class are calculated anew each time, while the function $h$, the scales and the temperature stay frozen. The 95\% interval lies between the 2.5th and the 97.5th percentile of the information in the weighted form, with $\eta=0.10$, $\lambda_{\rid}=10^{-3}$ and linear interpolation between neighboring values. The constant $\varepsilon$ enters only when the inverse is taken. For a comparison between two groups, we take the difference $\Delta_s=T_s^{\mathrm{gate}}-T_s^{\mathrm{control}}$ of a quantity $T$ for each of the five seeds and report $\overline\Delta\pm t_{0.975,4}s_\Delta/\sqrt5$, where $s_\Delta$ is the standard deviation of the sample. For a single group, the same formula is used with its five values. The first kind of interval holds for fixed fitted quantities, and the second reflects how much the results change between training runs on the same data set. Neither of them replaces the bounds above.

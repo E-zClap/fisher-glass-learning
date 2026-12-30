@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Please cite the paper when using this code or its results."
+title: "Fisher-Glass Learning: Classification Bounds and Subpopulation Audits"
+type: software
+authors:
+  - family-names: Mansouri
+    given-names: El Mustapha
+    affiliation: Institute of Science Tokyo
+repository-code: "https://github.com/E-zClap/fisher-glass-learning"
+preferred-citation:
+  type: article
+  title: "Fisher-Glass Learning: Classification Bounds and Subpopulation Audits"
+  authors:
+    - family-names: Mansouri
+      given-names: El Mustapha
+  journal: "arXiv preprint arXiv:2611.12702"
+  year: 2026
+  doi: "10.48550/arXiv.2611.12702"
+  url: "https://arxiv.org/abs/2611.12702"

@@ -1,0 +1,77 @@
+\subsection{Choosing Examples in Feature Space}
+\label{app:feature-acquisition}
+
+This section tests whether the score helps to choose examples. Since real images with exchanged backgrounds would first have to be produced, we shifted the features of existing images instead.
+
+\paragraph{Candidates.}
+We used the fixed features of MobileNetV3-small, standardized on the training data. Let $\bar v_{y,b}$ be the average feature vector of the training images with the label $y$ and the background $b\in\{0,1\}$. Each image of the official validation data becomes a candidate whose features are shifted from its own background towards the other one,
+\begin{equation}
+v^{\mathrm{cf}}=v+\gamma_{\mathrm{cf}}(\bar v_{y,1-b}-\bar v_{y,b}),
+\qquad y^{\mathrm{cf}}=y,\quad b^{\mathrm{cf}}=1-b .
+\label{eq:feature-counterfactual}
+\end{equation}
+The label stays the same by definition, but the shift does not guarantee that the features still belong to a possible image. For the shift with full strength, the averages for each label are used for every candidate. A logistic regression for the background, with equal total weight for both backgrounds, is fitted and standardized on the training data, stays fixed and is also applied to the shifted features. The test data are used only for the final evaluation.
+
+\paragraph{How many examples are added, and how the classifier is trained.}
+The number of examples that are added is $b_{\mathrm{acq}}=.01,.02,.05$ of the training data, $k=\min\{\max(1,\operatorname{round}(b_{\mathrm{acq}}n_{\mathrm{train}})),n_{\mathrm{cand}}\}$. This gives $48$, $96$ and $240$ of the 1,199 candidates for the 4,795 original training examples. The numbers follow from the formula, because the records of the examples that were selected in the original runs could not be recovered. The selected features and labels are added to the training data, and a logistic regression with equal total weight for both classes is trained from the beginning, without the Fisher-Glass penalty and without special weights for the new examples. It and the regression for the background use L-BFGS with at most 1,000 iterations and the standard settings of the library ($C=1$, tolerance $10^{-4}$, with intercept). The class weights are calculated again for the enlarged training data. The new outputs are standardized with its moments, while the scale of the nuisance stays fixed. The validation examples that were added are no longer an independent sample. The seeds are 17--21, and the version of scikit-learn in the original runs was not recorded.
+
+\paragraph{The score that was used.}
+Let $(z,q)$ be the output of the classifier and the number for the background, both standardized on the original training data. From the second moments of the original validation groups, without the factor $p(1-p)$, we calculate $\beta_g=J_{TN,g}/(J_{NN,g}+.001)$, $\lambda_g=J_{TT,g}-J_{TN,g}^2/(J_{NN,g}+.001)$, which is set to zero if it is negative, and $L_g=(\lambda_g+\varepsilon)^{-1}$ with $\varepsilon=10^{-8}$. The worst groups are $T=\{g:L_g\ge\operatorname{quantile}_{.95}(L_1,\ldots,L_4)\}$, including those at the threshold. The candidates are ranked by
+\begin{equation}
+\widetilde G_\alpha(a)=
+\frac{\sum_{g\in T}(\lambda_g+\varepsilon)^{-2}(z_a^{\mathrm{cf}}-\beta_gq_a^{\mathrm{cf}})^2}
+{\max\{\sum_{g\in T}(\lambda_g+\varepsilon)^{-2},10^{-12}\}},
+\qquad
+\widetilde{\TTI}_\alpha(a)=\widetilde G_\alpha(a)\loss_w(v_a^{\mathrm{cf}},y_a).
+\label{eq:implemented-acquisition-score}
+\end{equation}
+The score contains the square of the part of the output that the nuisance does not explain. It is the simplest contribution of an example at a fixed scale, and it differs from the derivative of Appendix~\ref{app:tail-transverse-influence} in several ways. Every candidate is compared with all worst groups, whether it belongs to them or not, and if there is only one worst group, its weight cancels. The score does not contain how the examples are distributed over the groups, how many examples a group has, what its information was before, or which example is replaced. Groups at the threshold are also treated differently.
+
+For comparison, examples are chosen by their loss $\loss_w$ alone, by $\widetilde G_\alpha$ alone, and by two other combinations. The rank product orders the examples by each of the two scores, spreads the ranks evenly from 0 to 1 and multiplies them, where equal values receive different ranks. The product with the uncertainty multiplies $\widetilde G_\alpha$ by $p(1-p)$. Before any example is added, the average accuracy is $78.2\%$, the accuracy of the worst group $52.5\%$ and the certificate $.209$, and the weakest group are landbirds on land. This is another classifier than the one in Appendix~\ref{app:predefined-diagnostics}.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Adding examples chosen by different rules, means over the seeds 17--21. $\Delta a$ is the gain in accuracy of the worst group in percentage points and $\Delta I$ the gain in the certificate. (a) The product of score and loss compared with the loss alone, for all strengths of the shift and numbers of examples. (b) Other rules at full strength.}
+\label{tab:acquisition-strength}\label{tab:acquisition-budget}\label{tab:acquisition-products}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+\multicolumn{6}{l}{(a) Product of score and loss, and loss alone}\\
+ & & \multicolumn{2}{c}{Score $\times$ loss, $\widetilde{\TTI}_\alpha$} & \multicolumn{2}{c}{Loss alone}\\
+\cmidrule(lr){3-4}\cmidrule(l){5-6}
+$\gamma_{\mathrm{cf}}$ & Examples & $\Delta a$ & $\Delta I$ & $\Delta a$ & $\Delta I$\\
+\midrule
+0.25 & $1\%$ & $+4.05$ & $+0.0308$ & $+5.76$ & $+0.0411$\\
+ & $2\%$ & $+7.17$ & $+0.0366$ & $+7.63$ & $+0.0477$\\
+ & $5\%$ & $+8.88$ & $+0.0521$ & $+10.12$ & $+0.0590$\\
+0.5 & $1\%$ & $+6.39$ & $+0.0205$ & $+4.36$ & $+0.0328$\\
+ & $2\%$ & $+5.61$ & $+0.0300$ & $+4.83$ & $+0.0446$\\
+ & $5\%$ & $+6.54$ & $+0.0417$ & $+8.57$ & $+0.0437$\\
+1 & $1\%$ & $+4.52$ & $+0.0317$ & $+3.27$ & $+0.0603$\\
+ & $2\%$ & $+6.85$ & $+0.0452$ & $+5.76$ & $+0.0581$\\
+ & $5\%$ & $+7.94$ & $+0.0606$ & $+7.01$ & $+0.0630$\\
+1.5 & $1\%$ & $+7.48$ & $+0.0662$ & $+7.63$ & $+0.1018$\\
+ & $2\%$ & $+8.72$ & $+0.0826$ & $+9.81$ & $+0.1006$\\
+ & $5\%$ & $+9.97$ & $+0.1159$ & $+12.31$ & $+0.1137$\\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+\multicolumn{7}{l}{(b) Other rules at $\gamma_{\mathrm{cf}}=1$}\\
+ & \multicolumn{2}{c}{Score alone} & \multicolumn{2}{c}{Rank product} & \multicolumn{2}{c}{Score $\times p(1-p)$}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-7}
+Examples & $\Delta a$ & $\Delta I$ & $\Delta a$ & $\Delta I$ & $\Delta a$ & $\Delta I$\\
+\midrule
+$1\%$ & $+0.62$ & $+0.0045$ & $+5.45$ & $+0.0287$ & $+1.56$ & $+0.0012$\\
+$2\%$ & $+2.80$ & $+0.0098$ & $+6.54$ & $+0.0326$ & $+1.71$ & $+0.0073$\\
+$5\%$ & $+3.58$ & $+0.0340$ & $+6.07$ & $+0.0516$ & $+3.12$ & $+0.0230$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Results.}
+All rules raise both the accuracy of the worst group and the certificate (Table~\ref{tab:acquisition-strength}). Which rule is best depends on how far the features are shifted. At full strength, $\gamma_{\mathrm{cf}}=1$, the product of score and loss gives a higher accuracy in the worst group than the loss alone for every number of examples, for example $4.52$ instead of $3.27$ percentage points for $1\%$, while the loss alone raises the certificate more. The loss alone gives the higher accuracy for all numbers of examples at the strengths $.25$ and $1.5$, and for $5\%$ at $.5$. For $1\%$ at full strength, the rank product is better still, with $5.45$ instead of $4.52$ points, and the score alone gives smaller gains than its product with the loss. The examples that raise the information most are thus not always the ones that raise the accuracy most, as in the experiments with the penalty.
+
+Table~\ref{tab:acquisition-strength} is taken from the reports of the original runs. The results for single seeds, the selected examples and the exact versions are missing, so that no intervals can be given. The repository contains the averages, with the scores and losses of the selected candidates, and the code to repeat the runs. Five seeds on the same division of the data are not five independent data sets.
+\FloatBarrier

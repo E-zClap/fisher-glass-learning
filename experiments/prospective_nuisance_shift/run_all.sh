@@ -16,9 +16,8 @@
 #   6. score the frozen models on the frozen images         (evaluate_shift.py)
 #   7. unpaired natural-image cross-check                   (natural_shift_fallback.py)
 #   8. figures                                              (make_figure.py)
-#   9. markdown report + filled rebuttal paragraph          (make_report.py)
 #
-# Steps 3-9 are resumable: rerunning skips completed training runs.
+# Steps 3-8 are resumable: rerunning skips completed training runs.
 
 set -euo pipefail
 
@@ -142,25 +141,25 @@ echo "=============================================================="
 
 # ---- 0. data --------------------------------------------------------------- #
 if [[ "${SKIP_DOWNLOAD}" -eq 0 ]]; then
-  echo "### [0/9] downloading data"
+  echo "### [0/8] downloading data"
   bash "${HERE}/download_data.sh"
 else
-  echo "### [0/9] skipping download"
+  echo "### [0/8] skipping download"
 fi
 
 # ---- 1. preflight ---------------------------------------------------------- #
 echo
-echo "### [1/9] preflight: versions, imports, data layout, compositor"
+echo "### [1/8] preflight: versions, imports, data layout, compositor"
 ${PYTHON} -u "${HERE}/preflight.py" --out-dir "${OUT_DIR}"
 
 # ---- 2. matte statistics --------------------------------------------------- #
 echo
-echo "### [2/9] caching CUB matte statistics"
+echo "### [2/8] caching CUB matte statistics"
 ${PYTHON} -u "${HERE}/mask_stats.py" --cache "${OUT_DIR}/matte_stats.npz"
 
 # ---- 3. training ----------------------------------------------------------- #
 echo
-echo "### [3/9] end-to-end training"
+echo "### [3/8] end-to-end training"
 ${PYTHON} -u "${HERE}/train_end_to_end.py" \
   --out-dir "${OUT_DIR}" \
   --arch "${ARCH}" \
@@ -176,7 +175,7 @@ ${PYTHON} -u "${HERE}/train_end_to_end.py" \
 
 # ---- 4. selection, then freeze --------------------------------------------- #
 echo
-echo "### [4/9] validation-only selection (freezes checkpoint, temperature, probe, slice)"
+echo "### [4/8] validation-only selection (freezes checkpoint, temperature, probe, slice)"
 ${PYTHON} -u "${HERE}/select_slice.py" \
   --out-dir "${OUT_DIR}" \
   --selection-statistic "${SELECTION_STATISTIC}" \
@@ -188,7 +187,7 @@ ${PYTHON} -u "${HERE}/select_slice.py" \
 # manifest can be reused verbatim across seeds and architectures.
 echo
 if [[ -n "${REUSE_IMAGES}" ]]; then
-  echo "### [5/9] reusing existing intervention images: ${REUSE_IMAGES}"
+  echo "### [5/8] reusing existing intervention images: ${REUSE_IMAGES}"
   if [[ ! -f "${REUSE_IMAGES}" ]]; then
     echo "ERROR: manifest not found: ${REUSE_IMAGES}" >&2
     exit 1
@@ -197,7 +196,7 @@ if [[ -n "${REUSE_IMAGES}" ]]; then
   mkdir -p "${OUT_DIR}"
   cp "$(dirname "${REUSE_IMAGES}")/paired_generation.json" "${OUT_DIR}/paired_generation.json"
 else
-  echo "### [5/9] building paired background interventions"
+  echo "### [5/8] building paired background interventions"
   ${PYTHON} -u "${HERE}/build_paired_images.py" \
     --out-dir "${OUT_DIR}" \
     --groups ${IMAGE_GROUPS} \
@@ -209,7 +208,7 @@ fi
 
 # ---- 6. prospective evaluation --------------------------------------------- #
 echo
-echo "### [6/9] scoring the frozen models on the frozen images"
+echo "### [6/8] scoring the frozen models on the frozen images"
 ${PYTHON} -u "${HERE}/evaluate_shift.py" \
   --out-dir "${OUT_DIR}" \
   ${MANIFEST_ARG[@]+"${MANIFEST_ARG[@]}"} \
@@ -221,32 +220,26 @@ ${PYTHON} -u "${HERE}/evaluate_shift.py" \
 
 # ---- 7. natural-image cross-check + individual-level predictive validity ---- #
 echo
-echo "### [7/9] unpaired natural-image cross-check"
+echo "### [7/8] unpaired natural-image cross-check"
 ${PYTHON} -u "${HERE}/natural_shift_fallback.py" \
   --out-dir "${OUT_DIR}" \
   --confidence-threshold "${CONFIDENCE}" \
   --n-boot "${N_BOOT}"
 
 echo
-echo "### [7b/9] does the Fisher geometry predict individual flips beyond loss and confidence?"
+echo "### [7b/8] does the Fisher geometry predict individual flips beyond loss and confidence?"
 ${PYTHON} -u "${HERE}/predictive_validity.py" --out-dir "${OUT_DIR}"
 
 # ---- 8. figures ------------------------------------------------------------ #
 echo
-echo "### [8/9] figures"
+echo "### [8/8] figures"
 ${PYTHON} -u "${HERE}/make_figure.py" --out-dir "${OUT_DIR}" --stem "${FIGURE_STEM}"
-
-# ---- 9. report ------------------------------------------------------------- #
-echo
-echo "### [9/9] report"
-${PYTHON} -u "${HERE}/make_report.py" --out-dir "${OUT_DIR}" --report "${REPORT}"
 
 echo
 echo "=============================================================="
 echo " done."
 echo
-echo " Send these back:"
-echo "   ${REPORT}"
+echo " Results:"
 echo "   ${OUT_DIR}/frozen_selection.json"
 echo "   ${OUT_DIR}/shift_summary.json"
 echo "   ${OUT_DIR}/natural_shift_summary.json"
@@ -256,7 +249,7 @@ echo "   ${OUT_DIR}/previews/*.jpg      (visual check of the interventions)"
 echo
 echo " Small tarball with everything except the generated images:"
 echo "   tar czf prospective_shift_results.tar.gz \\"
-echo "     ${REPORT} tex/figures/${FIGURE_STEM}*.pdf ${OUT_DIR}/previews \\"
+echo "     tex/figures/${FIGURE_STEM}*.pdf ${OUT_DIR}/previews \\"
 echo "     ${OUT_DIR}/*.json ${OUT_DIR}/*.csv ${OUT_DIR}/runs/*/run.json \\"
 echo "     ${OUT_DIR}/runs/*/selection.json ${OUT_DIR}/runs/*/shift_results.json \\"
 echo "     ${OUT_DIR}/runs/*/natural_shift.json"

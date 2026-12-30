@@ -1,0 +1,70 @@
+\subsection{Which Examples Raise the Certificate Fastest}
+\label{app:tail-transverse-influence}
+\label{sec:targeted-interventions}
+
+If a small share of suitable examples helps, which examples are the most suitable? This section answers the question by calculating how the certificate reacts when a few examples are added. The classifier, the numbers $z$ and $b$, the calibration, the rules for the groups and the weights $\pi_g\ge0$, $\sum_g\pi_g=1$, are fixed. An action $a$, such as adding an example, moves the matrix of each group along a path $J_g(t,a)=J_g+tH_{g,a}+o(t)$ as $t\downarrow0$, on which it stays positive semidefinite. The matrix $H_{g,a}$ is symmetric and contains everything that the action changes in the group, that is, how the examples are distributed over the groups, the normalization, and the share of the class if there is one. The weights of the groups do not change.
+
+\paragraph{How the information of one group changes.}
+Write $J_g=\begin{psmallmatrix}A_g&B_g\\B_g^\top&C_g\end{psmallmatrix}$, and choose a fixed $\rho\ge0$ with $C_g+\rho I\succ0$, where $\rho=0$ gives the information without and $\rho=\lambda_{\rid}$ that with the ridge. Let $Q_g=(C_g+\rho I)^{-1}$ and $S_\rho(J_g)=A_g-B_gQ_gB_g^\top$, and let $\lambda_g$ be its smallest eigenvalue. Since $DQ_g[H_{NN}]=-Q_gH_{NN}Q_g$,
+\begin{equation}
+\begin{aligned}
+DS_\rho(J_g)[H]={}&H_{TT}-H_{TN}Q_gB_g^\top-B_gQ_gH_{TN}^\top\\
+&+B_gQ_gH_{NN}Q_gB_g^\top,\\
+p_g(u)&=\begin{pmatrix}u\\-Q_gB_g^\top u\end{pmatrix},
+\qquad u^\top DS_\rho(J_g)[H]u=p_g(u)^\top Hp_g(u).
+\end{aligned}
+\label{eq:influence-schur-differential}
+\end{equation}
+If the smallest eigenvalue is simple, with the unit eigenvector $u_g$, it changes at the rate
+\begin{equation}
+h_{g,a}:=D_a\lambda_g=p_g^\top H_{g,a}p_g,
+\qquad p_g=p_g(u_g).
+\label{eq:directional-schur-derivative}
+\end{equation}
+Let $s_a$ be the score vector of the new example and $M_{g,a}$ its contribution to the matrix of group $g$, and let $\eta_g\ge0$ say how much of the action goes to this group. It makes a difference whether the contribution is simply added or the average is formed again,
+\begin{equation}
+\begin{aligned}
+H_{g,a}=\eta_gs_as_a^\top
+&\ \Longrightarrow\ h_{g,a}=\eta_g(p_g^\top s_a)^2,\\
+J_g(t,a)=\frac{J_g+t\eta_gM_{g,a}}{1+t\eta_g}
+&\ \Longrightarrow\ H_{g,a}=\eta_g(M_{g,a}-J_g),\\
+&\hspace{13mm}h_{g,a}=\eta_g\!\left[p_g^\top M_{g,a}p_g-\lambda_g
++\rho\lVert Q_gB_g^\top u_g\rVert^2\right].
+\end{aligned}
+\label{eq:influence-ridge-normalized-gain}
+\end{equation}
+The last step uses $Q_gC_gQ_g=Q_g-\rho Q_g^2$, so that $p_g^\top J_gp_g=\lambda_g-\rho\lVert Q_gB_g^\top u_g\rVert^2$. The correction disappears for $\rho=0$. In the first case, a new example contributes, for each unit of $\eta_g$, the square $[u_g^\top(s_{T,a}-B_gQ_gs_{N,a})]^2$ of the part of its task score that the nuisance does not explain, which is exact for $\rho=0$. The most suitable examples are therefore those in which task and nuisance come apart most clearly in the weakest direction $u_g$. If an example replaces another one, the difference of their contributions counts. If one example is added to a group, $\eta_g$ contains whether it belongs to the group and how many examples the group already has. Neither can be left out if the change of the average is meant.
+
+\paragraph{How the certificate changes.}
+Fix $\varepsilon>0$ and $0<\alpha<1$, and let $L_g=(\lambda_g+\varepsilon)^{-1}$. In Appendix~\ref{app:theory-certificate}, the conditional value at risk of finitely many groups is a maximum over the weights
+$\mathcal W_{\alpha,\pi}=\{\omega\ge0:\sum_g\omega_g=1,\ \omega_g\le\pi_g/(1-\alpha)\}$.
+Let $\Omega_\alpha^\star(L)$ contain the weights that maximize $\sum_g\omega_gL_g$. If there is only one such weight $\omega_\alpha$ and all smallest eigenvalues are simple,
+\begin{equation}
+G_\alpha(a):=-D_a\CVaR_{\alpha,\pi}(L)
+=\sum_g\omega_{\alpha,g}\frac{h_{g,a}}{(\lambda_g+\varepsilon)^2},
+\qquad D_a I_{\alpha,\pi}=I_{\alpha,\pi}^{\,2}G_\alpha(a).
+\label{eq:tail-information-gain}
+\end{equation}
+Thus $G_\alpha(a)$ says how fast the average inverse information of the worst groups falls when the action $a$ begins. It follows from $D_aL_g=-h_{g,a}/(\lambda_g+\varepsilon)^2$. The weights $\omega_\alpha$ sum to one and are zero outside of the worst groups, where a group at the threshold may count only in part, and the factor $(\lambda_g+\varepsilon)^{-2}$ gives most weight to the weakest of them.
+
+If a smallest eigenvalue occurs several times, with the eigenspace $\mathcal E_g$, or if several weights reach the maximum, the derivative depends on the direction. The first formula below follows from the perturbation of symmetric matrices, and the second one from the fact that the right derivative of a maximum is the largest of the derivatives of its active parts,
+\begin{equation}
+\begin{aligned}
+h_{g,a}&=\min_{\substack{u\in\mathcal E_g\\\lVert u\rVert=1}}
+p_g(u)^\top H_{g,a}p_g(u),\\
+G_\alpha^+(a):=-D_a^+\CVaR_{\alpha,\pi}(L)
+&=\min_{\omega\in\Omega_\alpha^\star(L)}
+\sum_g\omega_g\frac{h_{g,a}}{(\lambda_g+\varepsilon)^2}.
+\end{aligned}
+\label{eq:influence-tied-cvar-gain}
+\end{equation}
+These formulas also hold if only one of the two cases occurs, and the relation to the certificate holds for right derivatives. If a maximizing weight is used that does not attain this minimum, the result is still a score, but not the derivative.
+
+\paragraph{Combination with the loss.}
+An example can raise the information and at the same time be one that the classifier already predicts well. We therefore also consider the product of the gain and the current loss of the example with the label $y_a$, which we call tail-transverse influence,
+\begin{equation}
+\TTI(a)=G_\alpha(a)\loss_w(x_a^{\mathrm{cf}},y_a),
+\qquad \loss_w(x,y)=-\log p_w(y\mid x),
+\label{eq:tail-transverse-influence}
+\end{equation}
+with $G_\alpha^+$ in the cases just described. It ranks examples for a fixed classifier. Adding a finite number of examples, training again or changing the normalization each require a new audit. The experiments in the next section use a simpler score $\widetilde G_\alpha$, which leaves out how the examples are distributed over the groups and what the average was before, and which is therefore not this derivative.

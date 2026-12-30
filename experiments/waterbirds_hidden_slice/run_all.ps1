@@ -251,14 +251,6 @@ $stageArgs = @(
 )
 Invoke-Stage "aggregate.py" $stageArgs
 
-$stageArgs = @(
-    "--out-dir", $OutDir,
-    "--report", (Join-Path $OutDir "waterbirds_hidden_slice_report.md"),
-    "--latex", (Join-Path $OutDir "waterbirds_hidden_slice_table.tex"),
-    "--rebuttal", (Join-Path $OutDir "rebuttal_w3.txt")
-)
-Invoke-Stage "make_report.py" $stageArgs
-
 if (-not $Smoke) {
     $stageArgs = @(
         "--data-dir", $DataDir,
@@ -276,7 +268,7 @@ if (-not $Smoke) {
 Write-Host ""
 if (-not $Smoke) {
     Write-Host "Done. Review $OutDir/aggregate.json, $OutDir/main_table.csv,"
-    Write-Host "$OutDir/waterbirds_hidden_slice_report.md, $OutDir/rebuttal_w3.txt, and the figure files."
+    Write-Host "and the figure files."
 } else {
     Write-Host "Smoke check done. Outputs under $OutDir are diagnostic-only; no paper figure was created."
 }

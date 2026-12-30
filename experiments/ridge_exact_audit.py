@@ -10,7 +10,7 @@ The confidence calculation is a Gaussian/Wald simulation for the three
 empirical moments ``E[z^2]``, ``E[z b]``, and ``E[b^2]``.  A Bonferroni
 correction is applied jointly over environments and the nuisance/ridge/gap
 bounds.  It is a first-order, conditional audit of a fixed fitted model and
-fixed evaluated environment set; it is not the manuscript's separate
+fixed evaluated environment set; it is not the paper's separate
 nonasymptotic population-environment theorem.
 """
 
@@ -580,8 +580,8 @@ def audit_scalar_environments(
     }
 
 
-def rebuttal_values(audit: dict[str, Any]) -> str:
-    """Format one explicitly named audit row for a rebuttal draft."""
+def summary_line(audit: dict[str, Any]) -> str:
+    """Format one explicitly named audit row as a line of text."""
 
     aggregate = audit["aggregate"]
     confidence = 100.0 * float(audit["sampling_audit"]["confidence"])
@@ -700,7 +700,7 @@ def main() -> None:
     )
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(audit, indent=2), encoding="utf-8")
-    print(rebuttal_values(audit))
+    print(summary_line(audit))
     print(f"wrote {args.output}")
 
 

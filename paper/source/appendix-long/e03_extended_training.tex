@@ -1,0 +1,122 @@
+\subsection{Training of All Layers, and Attempts to Repair a Group}
+\label{app:extended-training}
+
+This section reports four further experiments with the penalty. They show how strong it may be, that it does not by itself remove the dependence on the background, and what happens when it is used without group labels.
+
+\paragraph{How strong the penalty may be.}
+We trained all layers of MobileNetV3-small for 10 epochs with Group DRO and the penalty (batch size 128, 512 for the evaluation, AdamW with learning rate and weight decay $10^{-4}$, seeds 17--21, bf16 and TF32 on an H100) and evaluated the last epoch. The nuisance is the true label of the background, standardized on the training data, and in each batch the mean of the outputs is subtracted and the result is divided by their standard deviation, to which $10^{-6}$ is added. Groups with fewer than two examples in a batch are left out. The ridge is $10^{-3}$ and $\alpha=.95$. The remaining information is not allowed to fall below $10^{-8}$, and another $10^{-8}$ is added before the inverse is taken. Table~\ref{tab:e-frontier-performance} shows all strengths that we tried. On average, a weak penalty raises both the certificate and the accuracy in the worst group, while the results scatter widely between the seeds and the average accuracy falls. With $\lambda_{\FG}=10^{-4}$, the certificate rises from $.259$ to $.502$, and the 95th percentile of the inverse information falls from $3.68$ to $2.10$. A strong penalty raises the certificate at the expense of the accuracy, which in the worst group is only $22.7\%$ for $\lambda_{\FG}=10^{-2}$. The table is based on reports of the original runs, whereas the audits in Appendix~\ref{app:estimation-certification} use newly trained models.
+
+\begin{table}[H]
+\centering\small
+\caption{Training of all layers on Waterbirds with Group DRO and the penalty, for different strengths $\lambda_{\FG}$. Means over five seeds with the standard deviation of the sample, which is not a confidence interval. Group DRO without the penalty was run again for each strength. The first row comes from the runs for $\lambda_{\FG}=10^{-4}$ and is not a paired comparison for the other strengths.}
+\label{tab:e-frontier-performance}\label{tab:e-frontier-information}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Strength $\lambda_{\FG}$ & Average (\%) & Worst group (\%) & Loss-CVaR$_{.95}$\\
+\midrule
+Without penalty & $85.4$ & $53.2$ & $0.925$\\
+$5\times10^{-5}$ & $79.7\pm6.2$ & $56.6\pm5.8$ & $0.733\pm0.061$\\
+$10^{-4}$ & $79.5\pm10.2$ & $57.7\pm8.3$ & $0.733\pm0.110$\\
+$3\times10^{-4}$ & $69.9\pm9.7$ & $58.8\pm8.7$ & $0.653\pm0.064$\\
+$10^{-3}$ & $62.7\pm7.9$ & $49.9\pm1.8$ & $0.710\pm0.012$\\
+$3\times10^{-3}$ & $57.7\pm4.5$ & $48.6\pm6.6$ & $0.717\pm0.036$\\
+$10^{-2}$ & $47.9\pm16.5$ & $22.7\pm16.7$ & $1.031\pm0.416$\\
+\midrule
+Strength $\lambda_{\FG}$ & Certificate & Inverse, 95th perc. & \\
+\midrule
+Without penalty & $0.259$ & $3.68$ & \\
+$5\times10^{-5}$ & $0.393\pm0.059$ & $2.49\pm0.34$ & \\
+$10^{-4}$ & $0.502\pm0.166$ & $2.10\pm0.58$ & \\
+$3\times10^{-4}$ & $0.614\pm0.189$ & $1.71\pm0.46$ & \\
+$10^{-3}$ & $0.786\pm0.124$ & $1.29\pm0.20$ & \\
+$3\times10^{-3}$ & $0.817\pm0.068$ & $1.22\pm0.10$ & \\
+$10^{-2}$ & $0.809\pm0.076$ & $1.23\pm0.12$ & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Does the penalty remove the dependence on the background?}
+We trained networks with the penalty in the experiment with exchanged backgrounds (Appendix~\ref{app:prospective-intervention}), with the same network, the same 50 epochs and the same seeds 22--26. All layers are trained with AdamW, with learning rate and weight decay $10^{-4}$, and the penalty has the strengths $\{.003,.01,.03\}$. A classifier of the background is trained at the same time on the features, without changing them (AdamW, learning rate $.001$, default weight decay $.01$), and its outputs enter the penalty as fixed numbers. After one epoch without the penalty, we use $\alpha=.75$, a ridge of $.001$, a constant of $10^{-6}$ that is added to the standard deviation in a batch, and only groups with at least six examples in which the nuisance has a standard deviation of at least $.05$. The remaining information is not allowed to fall below $.05$ before the inverse is taken. This limit is not the same as the stabilization in the audits.
+
+Among the networks whose accuracy on all validation data is at least that of ordinary training minus $.01$, we took the one with the largest certificate on the validation data. If none qualified, we took the largest certificate among all strengths and recorded this. The strengths chosen in this way are $[.01,.03,.01,.003,.01]$, and none qualified for the seeds 22 and 24. All settings of the audit were frozen before the exchanged images were evaluated. The penalty raises the certificate on the validation data from $.289$ to $.330$. For the waterbirds on water, however, the accuracy falls by $52.9$ percentage points from the same to the opposite type of background, compared with $52.6$ after ordinary training, and $57.7\%$ instead of $56.4\%$ of the originally correct birds are misclassified in front of the opposite type. The networks still depend on the background.
+
+\paragraph{Repairing the group that the search found.}
+Can a classifier be repaired without any group label? For the group from Appendix~\ref{app:discovery-results}, we compared training that lowers its loss, training that raises its information, and both together, while the labels of the groups stayed closed. Each of them adds its penalty to ordinary training, may also keep the classifier as it is, and must keep the overall accuracy, the balanced accuracy and the accuracy of each class on the validation data within $.02$ of the original classifier. The strengths are $\{.1,.3,1\}$ for the loss, $\{.01,.03,.1\}$ for the information, and all pairs of the two for the combination. All start from the same classifier with a new AdamW optimizer ($\mathrm{lr}=.01$, weight decay $10^{-4}$, gradients limited to 10) and run for at most 1,200 steps. The uncalibrated loss on the calibration data is checked every 25 steps, and the training ends when it has not improved by $10^{-5}$ in 12 checks. The best state is kept, which may be the original one. For comparison, ordinary training is continued without a penalty. The temperature of the original classifier is used for the information throughout.
+
+The penalty for the information compares the group of the training data with its state at the beginning,
+\begin{equation}
+P_{\mathrm{FG}}(w)=\frac{\max\{F_{\mathrm{init}},\varepsilon\}}{F(w)+\varepsilon},
+\qquad \varepsilon=10^{-8},
+\label{eq:e-dimensionless-penalty}
+\end{equation}
+Here $F(w)$ is the remaining information of the group in the form with $p(1-p)$, with a share of $.1$ of the class and a ridge of $.001$, negative values are set to zero, and $F_{\mathrm{init}}$ is the value of the original classifier. Among the classifiers that keep the accuracy, the first method takes the one with the lowest loss of the group and the second the one with the most information. The third looks at all classifiers that cannot be improved in one of the two respects without becoming worse in the other, and takes the one whose smaller relative improvement is largest. If two are equal, it takes the larger average improvement, then the smaller sum of the strengths, each divided by its largest value, $\lambda_{\mathrm{loss}}+10\lambda_{\mathrm{Fisher}}$, and then the earlier one. Afterwards, the search is repeated with the same seeds for each repaired classifier, so that the group that is reported can change.
+
+\begin{table}[H]
+\centering\small
+\caption{Repairing the group that the search found, seeds 17--21. Means with 95\% Student-$t$ intervals. The column on the right of the upper part counts for how many seeds the original classifier was kept. The lower part describes the group that a new search finds for each repaired classifier. Group DRO knows the group labels.}
+\label{tab:e-repair-performance}\label{tab:e-repair-slices}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Training & Average (\%) & Worst group (\%) & Kept\\
+\midrule
+Ordinary, continued & $76.3\pm0.7$ & $57.3\pm1.3$ & ---\\
+Lower the loss & $76.3\pm0.6$ & $56.9\pm1.3$ & $3/5$\\
+Raise the information & $76.3\pm0.7$ & $57.3\pm1.3$ & $5/5$\\
+Both & $76.4\pm0.9$ & $56.7\pm1.6$ & $4/5$\\
+Group DRO, groups known & $80.0\pm0.3$ & $64.8\pm0.9$ & ---\\
+\midrule
+Training & Loss of the group & Information & Landbirds on land (\%)\\
+\midrule
+Ordinary, continued & $0.031\pm0.017$ & $0.005\pm0.001$ & $97.0$\\
+Lower the loss & $0.023\pm0.017$ & $0.005\pm0.002$ & $97.8$\\
+Raise the information & $0.031\pm0.017$ & $0.005\pm0.001$ & $97.0$\\
+Both & $0.031\pm0.017$ & $0.005\pm0.001$ & $97.2$\\
+Group DRO, groups known & $0.033\pm0.018$ & $0.005\pm0.002$ & $95.9$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+With the penalty for the information, the original classifier was kept for every seed (Table~\ref{tab:e-repair-performance}). Compared with continued ordinary training, the accuracy of the worst group changes by $-.4$, $.0$ and $-.6$ percentage points for the three methods, with intervals that contain zero. Group DRO, which knows the group labels, reaches an accuracy of $64.8\%$ in the worst group, while the information of the group that the search finds stays at $.005$. The last column gives the share of landbirds on land in this group.
+
+\paragraph{Choosing the strength without group labels.}
+We designed this analysis after we had seen the results of earlier runs for the groups and the test data. The strengths are $\{0,.01,.03,.1,.3\}$ for the penalty~\eqref{eq:e-dimensionless-penalty}, whose scale differs from that of the penalty with known groups. The training data are divided into $70/15/15\%$ for training, calibration and the search for the group, and the group that enters the penalty is found on the training data and frozen. All strengths start from the same classifier and use the seed, the optimizer, the 1,200 steps, the rule for the best state and the original temperature described above. The official validation data are used only after all classifiers are fixed, and the group labels stay closed until the test is finished.
+
+Let $\widehat R_\lambda$ be the mean calibrated loss on the validation data for the strength $\lambda$, $s_\lambda=\operatorname{sd}_i(\ell_{\lambda i})/\sqrt{1199}$ its standard error, and $\lambda_R=\arg\min_\lambda(\widehat R_\lambda,\lambda)$ the strength with the lowest loss, or the smallest of them if several are equal. Here $\ell_{\lambda i}$ is the loss of example $i$ and $\operatorname{sd}_i$ the standard deviation with the divisor $1198$. The search is repeated for each strength in five folds of the validation data with the same proportions of the labels, which gives the inverse information $V_{k,\lambda}$ on the fold $k$ that the search has not used and its standard deviation $s_{V,\lambda}$. The strength is then chosen by
+\begin{equation}
+\begin{aligned}
+\Lambda_{\mathrm{risk}}&=\{\lambda:\widehat R_\lambda\le\widehat R_{\lambda_R}+s_{\lambda_R}\},&
+U_\lambda^{\mathrm{adj}}&=\overline V_\lambda+t_{4,.99}s_{V,\lambda}/\sqrt5,\\
+\widehat\lambda_{\mathrm{hidden}}
+&=\min\arg\max_{\lambda\in\Lambda_{\mathrm{risk}}}(U_\lambda^{\mathrm{adj}})^{-1},&
+t_{4,.99}&=3.74695 .
+\end{aligned}
+\end{equation}
+Among all strengths whose loss is within one standard error of the lowest, this rule takes the one with the largest cautious estimate of the information. The standard error is that of the strength with the lowest loss in all cases. The factor $t_{4,.99}$ takes into account that five strengths are compared. Since the searches in the folds share training data, the result is a score for ranking and not a confidence bound. Limits on the accuracy and tests of the inverse information are reported but do not influence the choice. For comparison, we also choose the strength with the highest accuracy in the worst group of the validation data within the same set $\Lambda_{\mathrm{risk}}$, with the smaller one if several are equal.
+
+For all five seeds, training without a penalty returned to the original classifier, so that the two are listed together in Table~\ref{tab:e-groupfree-performance}. The rule without group labels chose the strength with the lowest loss for every seed, so that the information never changed the choice. Compared with training without a penalty, the average accuracy rises by $+2.1$ percentage points ($[+.2,+4.0]$) and the information by $+.006$ ($[+.001,+.010]$), but the accuracy of the worst group falls by $12.6$ points ($[-21.6,-3.7]$). The choice that knows the group labels opens them only after all other choices are fixed. It is not an upper limit for what is possible. The settings and the full tables are in the repository (Appendix~\ref{sec:artifact-availability}).
+
+\begin{table}[H]
+\centering\small
+\caption{Choosing the strength of the penalty with and without group labels, five seeds. Accuracies are measured on the test data. The information is that of the group that a search on the validation data finds, measured on the test data. Brackets are 95\% Student-$t$ intervals. Rules that chose the same classifiers for all seeds share a row. The strengths are given as $\lambda:\text{number of seeds}$.}
+\label{tab:e-groupfree-performance}\label{tab:e-groupfree-information}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Rule & Average accuracy (\%) & Worst group (\%)\\
+\midrule
+Original / no penalty & $75.5\ [74.3,76.6]$ & $55.7\ [53.3,58.2]$\\
+Always $\lambda=.03$ & $76.6\ [76.1,77.2]$ & $51.5\ [47.1,55.8]$\\
+Lowest loss / without group labels & $77.5\ [76.5,78.6]$ & $43.1\ [33.1,53.1]$\\
+With group labels & $77.7\ [76.6,78.8]$ & $44.2\ [34.2,54.3]$\\
+\midrule
+Rule & Strengths & Information of the group\\
+\midrule
+Original / no penalty & --- / $0:5$ & $0.007\ [0.005,0.009]$\\
+Always $\lambda=.03$ & $.03:5$ & $0.007\ [0.004,0.010]$\\
+Lowest loss / without group labels & $0:1,\ .3:4$ & $0.012\ [0.006,0.019]$\\
+With group labels & $0:1,\ .1:1,\ .3:3$ & $0.011\ [0.005,0.018]$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{How we would choose the strength.}
+If no group labels are available, we propose to fix in advance how much information is required and how much the loss on the validation data may rise, and then to take the smallest strength that satisfies both. If there is none, the requirement should be reported as not met. If neither a requirement for the information nor a data set with group labels exists, the penalty should not be used, $\lambda_{\FG}=0$. Whoever wants to raise the accuracy of the worst group needs group labels or a good substitute for them. This proposal still has to be tested. In the experiment above, the information was maximized among all classifiers with an acceptable loss instead.

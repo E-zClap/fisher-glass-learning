@@ -1,0 +1,56 @@
+\section{What Remains Sets How Many Examples Count}
+\label{sec:tail-identifiability}
+\label{sec:classification-difficulty}
+
+If little information about the task remains, the data can hardly tell certain possibilities apart. This does not always matter. As long as all of these possibilities call for the same answer, a classifier loses nothing by not knowing which of them is true. It makes avoidable errors only when they call for different answers. How many examples does it then take to avoid these errors? We first answer this for a family of problems in which everything can be calculated, and then give a general bound.
+
+\label{sec:classification-mechanism}
+In this family, an input $x$ is drawn uniformly from $[-1,1]$ and has the label 1 with probability
+\begin{equation}
+P_{\theta,\mu}(Y=1\mid x)=\tfrac12+\tfrac{x}{4}+\theta+\mu\,\mathbf1\{|x|>\delta\},
+\qquad 0<\delta\le\tfrac12,\quad |\theta|,|\mu|\le\delta/8 .
+\label{eq:boundary-region-family}
+\end{equation}
+The best answer is 1 wherever this probability is above one half, which is the case for $x\ge-4\theta$. The task parameter $\theta$ thus shifts the boundary between the two answers. The nuisance $\mu$ never changes the best answer, but it makes the boundary harder to find. Outside the central region $|x|\le\delta$, it changes the frequency of the labels in exactly the same way as $\theta$ does. Two problems with different boundaries can therefore look the same everywhere except in the central region (Figure~\ref{fig:learning}a). Only examples from this region can tell them apart, and it contains a share $\delta$ of all examples. The information reflects this. The raw information is $4\log3\approx4.4$ for every $\delta$, whereas what remains is
+\begin{equation}
+F_\delta=4\log\frac{2+\delta}{2-\delta}\approx4\delta .
+\label{eq:boundary-region-information}
+\end{equation}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig3_learning.pdf}
+\caption[The examples that count]{\input{figures/caption3.tex}}
+\label{fig:learning}
+\end{figure}
+
+We measure a classifier by its excess error, the probability of a wrong label minus the smallest value that any classifier can reach. Let $\mathfrak R_\delta(n)$ be the excess error that the best learning method can guarantee after $n$ examples, whatever the parameters are. We prove that, up to constant factors that do not depend on $n$ or $\delta$,
+\begin{equation}
+\mathfrak R_\delta(n)\asymp\min\bigl\{\delta^2,\,(n\delta)^{-1}\bigr\}
+\label{eq:boundary-region-minimax-rate}
+\end{equation}
+(Appendix~\ref{app:classification-mechanism}). At first, the error stays constant, because it is limited by the range in which the boundary can lie. Once there are enough examples, it falls with $n\delta$, the number of examples in the central region, and not with $n$. A simple method that uses only these examples reaches this rate. Figure~\ref{fig:learning}b shows its error for three data sets with the same raw information, in which 50\%, 10\% and 2\% of the examples lie in the central region. To reach the same small error, the last one needs 25 times as many examples as the first. If we count only the examples in the central region, however, the three curves become one (Figure~\ref{fig:learning}c).
+
+This is not a peculiarity of the family. The remaining information limits every learning problem in this way. Let $\mathcal E_P(g)$ be the excess error of a classifier $g$ under a distribution $P$, and let $\mathfrak R_e(n)$ be the excess error that the best learning method can guarantee for a given family of distributions after $n$ independent examples from group $e$.
+
+\Needspace*{9\baselineskip}
+\begin{theorem}[Examples that count]
+\label{thm:local-classification-difficulty}
+Let $\lambda_e>0$, and let $u_e$ be the direction of the task parameters about which the data say least. Suppose that there are constants $K_e,c_e,t_{0,e},q>0$ such that, for every $0<t\le t_{0,e}$, the family contains two distributions $P_{e,+t}$ and $P_{e,-t}$ whose task parameters are $+tu_e$ and $-tu_e$, whose nuisance parameters may differ, and which satisfy
+\begin{equation}
+\KL(P_{e,+t}\Vert P_{e,-t})\le K_et^2\lambda_e
+\qquad\text{and}\qquad
+\inf_g\bigl\{\mathcal E_{P_{e,+t}}(g)+\mathcal E_{P_{e,-t}}(g)\bigr\}\ge c_et^q .
+\label{eq:local-classification-assumptions}
+\end{equation}
+Then, for a universal constant $c_0>0$,
+\begin{equation}
+\mathfrak R_e(n)\ge c_0c_e
+\min\bigl\{t_{0,e}^q,\,(K_e\,n\lambda_e)^{-q/2}\bigr\}.
+\label{eq:local-classification-lower-bound}
+\end{equation}
+\end{theorem}
+
+The two distributions play the role of the two problems in Figure~\ref{fig:learning}a. The first condition says that they are hard to tell apart, since their Kullback--Leibler divergence is small. The second says that they call for different answers, so that no classifier does well under both. The exponent $q$ describes how fast the cost of a wrong choice grows with their distance, and it is 2 in the family above. In the resulting bound, the number of examples and the remaining information appear only as the product $n\lambda_e$. Halving what remains thus has the same effect as halving the number of examples, and no learning method that sees the same data can do better. The raw information plays no role (Appendix~\ref{app:theory-classification}).
+
+What a data set is worth therefore depends not on how many examples it contains, but on how many of them leave the nuisance no way to take the place of the task. In a collection of photographs, these would be the cows on beaches and the camels on pastures.

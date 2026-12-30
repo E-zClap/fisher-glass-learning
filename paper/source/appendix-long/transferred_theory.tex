@@ -1,0 +1,352 @@
+This appendix proves the results of Sections~\ref{sec:geometry} to~\ref{sec:collapse-geometry} in the order in which the main text uses them. All groups share the same normalization of the task coordinates and are drawn from the distribution $\Pi$.
+
+\subsection{What Remains After the Projection}
+\label{app:theory-projection}
+
+\paragraph{Assumptions.}
+Let $P_e=P_{0,0,e}$ be the distribution of group $e$ at the reference point. The model is differentiable in quadratic mean at this point, and its score vectors $s_{T,e}$ and $s_{N,e}$ have mean zero and finite second moments. For functions of an observation, we use the inner product $\langle f,g\rangle_e=\E_{P_e}[fg]$. The nuisance span $\mathcal T_{N,e}$ is the closed span of all admissible nuisance scores in $L^2(P_e)$, and $\Pi_{\mathcal T_{N,e}}$ is the orthogonal projection onto it, applied to each component. The part of the task score that no nuisance score can imitate, and its second moment, are
+\begin{equation*}
+s^{\eff}_{T,e}=s_{T,e}-\Pi_{\mathcal T_{N,e}}s_{T,e},
+\qquad
+F_e=\E_{P_e}[s^{\eff}_{T,e}(s^{\eff}_{T,e})^\top].
+\end{equation*}
+In statistics they are called the efficient score and the efficient information. In the main text, $F_e$ is the remaining information.
+
+\paragraph{The formula of the main text.}
+Suppose that the $d_N$ components of $s_{N,e}$ span $\mathcal T_{N,e}$ and that $J_{NN,e}\succ0$. With $\Gamma_e=J_{TN,e}J_{NN,e}^{-1}$,
+\begin{equation}
+\begin{aligned}
+\mathbb E_{P_e}[(s_{T,e}-\Gamma_es_{N,e})s_{N,e}^{\top}]&=J_{TN,e}-\Gamma_eJ_{NN,e}=0,\\
+F_e=\mathbb E_{P_e}[s_{T,e}^{\eff}(s_{T,e}^{\eff})^{\top}]&=J_{TT,e}-J_{TN,e}J_{NN,e}^{-1}J_{NT,e}.
+\end{aligned}
+\label{eq:app-efficient-schur}
+\end{equation}
+The first line says that the difference $s_{T,e}-\Gamma_es_{N,e}$ is orthogonal to every nuisance score. Since $\Gamma_es_{N,e}$ itself lies in the nuisance span, this difference is the efficient score, and the second line is Equation~\eqref{eq:efficient-score-information} \citep{bickel1993efficient,tsiatis2006semiparametric}. We can also read the remaining information as the smallest mean square that is left when the task score is approximated by nuisance scores,
+\begin{equation}
+u^{\top}F_eu=\min_{v\in\mathbb R^{d_N}}\mathbb E_{P_e}[(u^{\top}s_{T,e}-v^{\top}s_{N,e})^2],
+\qquad v^\star=J_{NN,e}^{-1}J_{NT,e}u.
+\label{eq:app-variational-schur}
+\end{equation}
+It follows that $F_e\succeq0$, and that $u^{\top}F_eu=0$ exactly when $u^{\top}s_{T,e}$ lies in the nuisance span. The definition by projection also covers nuisances with infinitely many parameters.
+
+\paragraph{Other coordinates.}
+How does the remaining information change when the parameters are described differently? Let $\widetilde s_T=Us_T$ and $\widetilde s_N=Vs_N$ with invertible matrices $U$ and $V$. The nuisance span stays the same, and
+\begin{equation}
+\widetilde s_T^{\eff}=Us_T^{\eff},\qquad \widetilde F=UFU^{\top};
+\qquad \frac{F}{J_{TT}}=1-\rho^2\quad\text{in the scalar case}.
+\label{eq:app-coordinate-congruence}
+\end{equation}
+Here $\rho=J_{TN}/\sqrt{J_{TT}J_{NN}}$, which requires $J_{TT},J_{NN}>0$. The remaining information thus does not depend on the description of the nuisance at all. A new description of the task keeps the rank of $F_e$ but in general changes its eigenvalues, which is why all groups have to use the same task coordinates. The remaining share of a single task parameter does not depend on either description. If a ridge $\lambda_{\rid}I$ is added to $J_{NN}$, this holds only if the ridge is transformed as well, into $\lambda_{\rid}VV^\top$ for $s_N\mapsto Vs_N$ (Appendix~\ref{app:estimation-certification}).
+
+\paragraph{The small model of Section~\ref{sec:geometry}.}
+Let $b_e$ and $r_e$ be orthogonal unit vectors with mean zero in $L^2(P_e)$, where $b_e$ spans the nuisance, and let the task score be $a_e=b_e+\delta_er_e$ with $\delta_e\ge0$. The projection of $a_e$ on $b_e$ has the coefficient $\langle a_e,b_e\rangle_e/\|b_e\|_e^2=1$, so that
+\begin{equation}
+a_e^{\eff}=\delta_er_e,\qquad F_e=\|\delta_er_e\|_e^2=\delta_e^2,
+\qquad J_{TT,e}=1+\delta_e^2,\qquad \frac{F_e}{J_{TT,e}}=\frac{\delta_e^2}{1+\delta_e^2}.
+\label{eq:app-tangency-identities}
+\end{equation}
+In the main text, $b_e$ is the background $b$, $r_e$ is the object $v$, and $a_e$ is $z$. That $z$ and $b$ can take the role of scores follows from the way in which a classifier is described in Appendix~\ref{app:operational-matrices}. If its prediction can be shifted along $z$ or along $b$, the two scores of an example are proportional to $z$ and to $b$, with the same factor, and in the unweighted form this factor is left out. The raw information then stays above one while the remaining information goes to zero. That a classifier can still be accurate is a separate fact, which requires that the nuisance alone predicts the label well, as it does in the simulation of Appendix~\ref{app:synthetic-checks}.
+
+\subsection{How Often Almost Nothing Remains}
+\label{app:theory-tails}
+
+This section gives the assumptions and the proof of Theorem~\ref{thm:inverse-information-geometry}. The idea is simple. Close to the points at which the information vanishes, $\lambda$ depends on the distance $r$, which is called $h$ in the theorem, like $r^{2m}$. The condition $\lambda<t$ therefore selects a thin tube with a radius of the order $t^{1/(2m)}$ around these points, and the probability of this tube is what we need.
+
+\paragraph{Assumptions.}
+Each group is described by coordinates $z\in\mathbb R^d$, on which its information $\lambda$ depends. The set $\mathcal Z=\{\lambda=0\}$ is a nonempty compact $C^2$ embedded manifold without boundary, of codimension $c\in\{1,\ldots,d\}$. The codimension is the number of conditions that have to be met at once. We write $U_r(\mathcal Z)=\{z:\operatorname{dist}(z,\mathcal Z)<r\}$ for the tube of radius $r$, $N_s\mathcal Z$ for the normal space at the point $s$, $S(N_s\mathcal Z)$ for its unit sphere, and $\operatorname{vol}_{\mathcal Z}$ for the volume on $\mathcal Z$. The information $\lambda\ge0$ is continuous on $\overline U_{r_\star}(\mathcal Z)$ and bounded away from zero outside. In the coordinates $z=s+r\omega$, uniformly over $s\in\mathcal Z$ and $\omega\in S(N_s\mathcal Z)$,
+\begin{equation}
+\lambda(s+r\omega)=a(s,\omega)r^{2m}(1+o(1)),\qquad
+p(s+r\omega)=b(s,\omega)r^\nu(1+o(1)),
+\label{eq:null-set-expansions}
+\end{equation}
+where $p$ is the Lebesgue density of the groups, $m>0$, $\nu>-c$, and the continuous functions $a$ and $b$ are bounded from below and above by positive constants. Let
+\begin{equation}
+\beta=\frac{c+\nu}{2m},\qquad
+C_{\mathcal Z}=\frac1{c+\nu}\int_{\mathcal Z}\int_{S(N_s\mathcal Z)}
+b(s,\omega)a(s,\omega)^{-\beta}\,d\sigma_s(\omega)\,d\operatorname{vol}_{\mathcal Z}(s).
+\label{eq:app-tail-constant}
+\end{equation}
+The measure $\sigma_s$ on the sphere is not normalized. For $c=1$, each of the two normal directions has mass one.
+
+\begin{proof}[Proof of Theorem~\ref{thm:inverse-information-geometry}]
+For any $0<r_0<r_\star$, continuity and absence of zeros on the compact annulus $r_0\le\operatorname{dist}(z,\mathcal Z)\le r_\star$ give a positive minimum of $\lambda$. Together with the bound outside the outer tube, this localizes $\{\lambda<t\}$ to $U_{r_0}(\mathcal Z)$ for all sufficiently small $t$.
+The tubular volume element is $dz=j(s,r\omega)r^{c-1}\,dr\,d\sigma_s\,d\operatorname{vol}_{\mathcal Z}$, where the coordinate Jacobian satisfies $j=1+O(r)$ uniformly. Thus, for any $0<\zeta<1$, uniformity permits $r_0$ small enough that
+\begin{equation}
+\begin{aligned}
+(1-\zeta)ar^{2m}&\le\lambda(s+r\omega)\le(1+\zeta)ar^{2m},\\
+(1-\zeta)br^\nu&\le p(s+r\omega)j(s,r\omega)\le(1+\zeta)br^\nu
+\end{aligned}
+\qquad(0<r<r_0).
+\label{eq:app-uniform-tube-bounds}
+\end{equation}
+For small $t$, all radial thresholds lie inside this tube. The event contains $r<(t/((1+\zeta)a))^{1/(2m)}$ and is contained in $r<(t/((1-\zeta)a))^{1/(2m)}$. Integrating uses $\int_0^{(t/a)^{1/(2m)}}br^{c+\nu-1}\,dr=ba^{-\beta}t^\beta/(c+\nu)$ and gives
+\begin{equation}
+(1-\zeta)(1+\zeta)^{-\beta}C_{\mathcal Z}
+\le\frac{\Pr(\lambda<t)}{t^\beta}
+\le(1+\zeta)(1-\zeta)^{-\beta}C_{\mathcal Z}.
+\label{eq:app-small-information-sandwich}
+\end{equation}
+Let $t\downarrow0$ and then $\zeta\downarrow0$. Compactness and the coefficient bounds ensure $0<C_{\mathcal Z}<\infty$, so $\Pr(\lambda<t)\sim C_{\mathcal Z}t^\beta$. Since $c\ge1$, $\mathcal Z$ has zero Lebesgue and environment measure; substituting $t=x^{-1}$ proves the inverse tail in the next display.
+\end{proof}
+
+\paragraph{When is the average of the inverse information finite?}
+The probability of the tail determines all moments. For every $p_0>0$,
+\begin{equation}
+\begin{aligned}
+\Pr(\lambda^{-1}>x)&\sim C_{\mathcal Z}x^{-\beta},\\
+\mathbb E[\lambda^{-p_0}]&=p_0\int_0^\infty x^{p_0-1}\Pr(\lambda^{-1}>x)\,dx<\infty
+\quad\Longleftrightarrow\quad p_0<\beta.
+\end{aligned}
+\label{eq:app-inverse-moments}
+\end{equation}
+The part of the integral with bounded $x$ is finite, and the rest converges exactly when $\int^\infty x^{p_0-\beta-1}\,dx$ does. In particular, the average of $1/\lambda$ is finite exactly for $\beta>1$, and at $\beta=1$ it diverges logarithmically.
+
+\paragraph{Several independent sources.}
+If $\lambda=\delta^2$ and $\Pr(\delta<t)\sim C_\delta t^\gamma$, the exponent is $\gamma/2$. Now let the information be a sum over $K$ sources, $\lambda_K=\sum_{k=1}^K w_k\delta_k^2$ with $w_k>0$, where the joint density $f$ of $\delta\in[0,\infty)^K$ is continuous and positive at the origin, approached from within the orthant. A change of variables gives \mbox{\citep{mansouri_arai_2026_fisher_glasses}}
+\begin{equation}
+\begin{aligned}
+\Pr(\lambda_K<t)
+&=\frac{t^{K/2}}{\sqrt{\prod_k w_k}}\int_{B_K^+}
+ f\bigl(\sqrt{t/w_1}u_1,\ldots,\sqrt{t/w_K}u_K\bigr)\,du\\
+&\sim\frac{f(0)v_K}{2^K\sqrt{\prod_k w_k}}\,t^{K/2}.
+\end{aligned}
+\label{eq:app-independent-branches}
+\end{equation}
+Here $B_K^+$ is the part of the unit ball with nonnegative coordinates, and $v_K$ is the volume of the full ball. For independent sources with densities $f_k$, $f(0)=\prod_k f_k(0+)$. Each additional source thus raises the exponent by $1/2$, and the average of the inverse information is finite for $K\ge3$. This calculation holds for information that adds up for one task parameter or along one fixed direction. For the smallest eigenvalue of a matrix, Theorem~\ref{thm:inverse-information-geometry} has to be applied to this eigenvalue itself.
+
+\subsection{The Bound on the Error, for One Group and for a Population}
+\label{app:theory-classification}
+
+\paragraph{Setting.}
+We fix a family of distributions $\mathcal P_e^{\mathrm{loc}}$ for group $e$ that does not depend on the sample size, and define
+\begin{equation}
+\mathfrak R_e(n)=\inf_{\widehat g_n}\sup_{P\in\mathcal P_e^{\mathrm{loc}}}
+\mathbb E_{S_n\sim P^{\otimes n}}[\mathcal E_P(\widehat g_n(S_n))],
+\label{eq:app-local-minimax}
+\end{equation}
+Here $\mathcal E_P(g)=R_P(g)-R_P^\star$ is the excess error, with $R_P(g)=P\{g(X)\ne Y\}$ and $R_P^\star=\inf_gR_P(g)$. A learning method is any measurable rule that turns $n$ independent observations from the group into a classifier. It may use randomness of its own, over which the expectation is taken as well. We assume $\lambda_e>0$ and let $u_e$ be a unit vector in the direction about which least information remains. For every $0<t\le t_{0,e}$, the family contains two distributions $P_{e,\pm t}$ with the task coordinates $\pm tu_e$ and possibly different nuisance coordinates, for which the two conditions in Equation~\eqref{eq:local-classification-assumptions} hold with constants $K_e,c_e,t_{0,e},q>0$ that do not depend on $t$.
+
+The proof turns learning into a test. A method that learns well under both possibilities would also tell us which of them is true. If the data cannot tell this reliably, the method must fail under one of the two.
+
+\begin{proof}[Proof of Theorem~\ref{thm:local-classification-difficulty}]
+Fix an admissible $t$ and abbreviate $P_\pm=P_{e,\pm t}$. For any learning rule, the decision-separation condition $\mathcal E_{P_+}(g)+\mathcal E_{P_-}(g)\ge c_et^q$ implies that choosing the alternative with smaller excess risk makes any testing error cost at least $c_et^q/2$ under the true alternative. Explicitly,
+\begin{equation}
+\begin{aligned}
+\psi_t(S_n)=+&\ \Longleftrightarrow\ 
+\mathcal E_{P_+}(\widehat g_n(S_n))\le\mathcal E_{P_-}(\widehat g_n(S_n)),\\
+\max_{\sigma\in\{+,-\}}\mathbb E_{P_\sigma^{\otimes n}}[\mathcal E_{P_\sigma}(\widehat g_n)]
+&\ge\frac{c_et^q}{4}\{P_+^{\otimes n}(\psi_t=-)+P_-^{\otimes n}(\psi_t=+)\}.
+\end{aligned}
+\label{eq:app-risk-to-testing}
+\end{equation}
+The standard exponential two-point testing inequality \citep[Lemma~2.6]{tsybakov2009introduction}, together with product additivity of KL and the assumed KL bound, gives
+\begin{equation}
+\begin{aligned}
+P_+^{\otimes n}(\psi_t=-)+P_-^{\otimes n}(\psi_t=+)
+&\ge\tfrac12\exp[-n\operatorname{KL}(P_+\Vert P_-)]
+\ge\tfrac12 e^{-nK_et^2\lambda_e},\\
+\mathfrak R_e(n)&\ge\frac{c_e}{8}t^q e^{-nK_et^2\lambda_e}.
+\end{aligned}
+\label{eq:app-testing-reduction}
+\end{equation}
+The second line takes the supremum over the fixed family containing both alternatives and then the infimum over learning rules. Choose
+\begin{equation}
+\begin{aligned}
+t_n&=\min\{t_{0,e},(nK_e\lambda_e)^{-1/2}\},\qquad nK_e\lambda_et_n^2\le1,\\
+\mathfrak R_e(n)&\ge c_0c_e\min\{t_{0,e}^{q},(nK_e\lambda_e)^{-q/2}\},
+\qquad c_0=\frac{e^{-1}}8.
+\end{aligned}
+\label{eq:app-local-risk-bound}
+\end{equation}
+Independent learner randomization has the same law under both alternatives and leaves their KL divergence unchanged, so the argument also covers randomized rules.
+\end{proof}
+
+\paragraph{Where the exponent $q=2$ comes from.}
+Suppose that the two possibilities share the distribution $Q_e$ of the inputs, and write $\eta_{\pm,t}(x)=P_{e,\pm t}(Y=1\mid X=x)$ for the probability of the label 1. The best answers $g_{\pm,t}^\star(x)=\mathbf1\{\eta_{\pm,t}(x)\ge1/2\}$ differ on a set $D_{e,t}$. The known identity for the excess error of a classifier with two labels \citep[Eq.~(1.1)]{audibert2007fast} gives
+\begin{equation}
+\begin{aligned}
+&\inf_g\{\mathcal E_{P_{e,+t}}(g)+\mathcal E_{P_{e,-t}}(g)\}\\
+&\qquad=\int_{D_{e,t}}\min\{|2\eta_{+,t}(x)-1|,|2\eta_{-,t}(x)-1|\}\,dQ_e(x).
+\end{aligned}
+\label{eq:app-boundary-separation}
+\end{equation}
+At every point of $D_{e,t}$, a classifier has to disagree with at least one of the two best answers, and it loses least by disagreeing with the one whose margin is smaller. This value is attained when all measurable classifiers are allowed, and it remains a lower bound for smaller classes. Suppose that for every $0<t\le t_{0,e}$ there is a measurable part of $D_{e,t}$ that contains a share of at least $c_{\mathrm{mass},e}t$ of the inputs and on which both margins are at least $c_{\mathrm{margin},e}t$, with positive constants that do not depend on $t$. Then the integral is at least $c_{\mathrm{mass},e}c_{\mathrm{margin},e}t^2$, so that the condition on the excess errors holds with $q=2$ and $c_e=c_{\mathrm{mass},e}c_{\mathrm{margin},e}$. The condition on the divergence has to be checked separately.
+
+\paragraph{From one group to the population.}
+Suppose that the assumptions hold for almost every group and that all quantities are measurable. Since $\CVaR_\alpha$ is monotone and scales with its argument,
+\begin{equation}
+\begin{aligned}
+\mathcal B_e(n)&=c_e\min\{t_{0,e}^{q},(nK_e\lambda_e)^{-q/2}\},\\
+\operatorname{CVaR}_{\alpha,e\sim\Pi}(\mathfrak R_e(n))
+&\ge c_0\operatorname{CVaR}_{\alpha,e\sim\Pi}(\mathcal B_e(n)).
+\end{aligned}
+\label{eq:app-tail-risk-aggregation}
+\end{equation}
+The constants $c_e$, $K_e$ and $t_{0,e}$ stay inside the $\CVaR$. For $q=2$ and $nK_e\lambda_e\ge t_{0,e}^{-2}$, the bound for one group is $\mathcal B_e(n)=c_e/(nK_e\lambda_e)$. If this holds for almost every group and $c_e/K_e\ge\kappa>0$, then $\mathcal B_e(n)\ge\kappa/\{n(\lambda_e+\varepsilon)\}$, and the certificate of Equation~\eqref{eq:fisher-glass-certificate} gives
+\begin{equation}
+\operatorname{CVaR}_{\alpha,e\sim\Pi}(\mathfrak R_e(n))\ge\frac{c_0\,\kappa}{n\,I_\alpha^{\FG}} .
+\label{eq:app-certificate-examples}
+\end{equation}
+This is the statement of Section~\ref{sec:collapse-geometry} that the certificate plays for the worst groups the role that $\lambda_e$ plays for a single one. Outside this range, the bound is limited by $t_{0,e}$.
+
+\subsection{A Family in Which the Bound Is Reached}
+\label{app:classification-mechanism}
+
+We now prove the claims of Section~\ref{sec:classification-mechanism}. Let $0<\delta\le1/2$ be known, and let $\mathcal P_\delta$ be the family of Equation~\eqref{eq:boundary-region-family} with $X\sim\operatorname{Unif}[-1,1]$ and $|\theta|,|\mu|\le\delta/8$. The smallest excess error that a method can guarantee is
+\[
+\mathfrak R_\delta(n)=\inf_{\widehat g_n}\sup_{|\theta|,|\mu|\le\delta/8}
+\mathbb E_{\theta,\mu}[R_{\theta,\mu}(\widehat g_n)-R_{\theta,\mu}^\star],
+\]
+where the infimum runs over all measurable, possibly randomized learning methods that see $n$ independent observations.
+
+\begin{appendixproposition}[Nuisance confounding near a classification boundary]
+\label{prop:boundary-region-minimax}
+At the reference parameter $(0,0)$, the raw and efficient task information satisfy
+\[
+J_{TT}=4\log3,
+\qquad F_\delta=4\log\frac{2+\delta}{2-\delta},
+\qquad 4\delta\le F_\delta\le\frac{64}{15}\delta.
+\]
+For every $n\ge1$,
+\begin{equation}
+\frac1{128e}\min\{\delta^2,(n\delta)^{-1}\}
+\le\mathfrak R_\delta(n)
+\le\min\left\{\frac{\delta^2}{32},
+\frac{1-(1-\delta)^{n+1}}{2(n+1)\delta}\right\}.
+\label{eq:boundary-region-finite-bounds}
+\end{equation}
+Consequently, the rate in Equation~\eqref{eq:boundary-region-minimax-rate} holds with constants independent of $n$ and $\delta$.
+\end{appendixproposition}
+
+\begin{proof}
+The proof has four steps. We first find the best answers, then calculate the information, check the two conditions of Theorem~\ref{thm:local-classification-difficulty}, and finally give a method that reaches the bound.
+
+\paragraph{The best answers.}
+Write $b_\delta(x)=\mathbf1\{|x|>\delta\}$ and $\eta_0(x)=1/2+x/4$. For all allowed parameters, $1/8\le\eta_{\theta,\mu}\le7/8$, so that the likelihood is regular in $(\theta,\mu)$ for every fixed $\delta>0$. In the central region $|x|\le\delta$, the probability crosses $1/2$ at $-4\theta\in[-\delta/2,\delta/2]$. Outside, $|\theta+\mu|\le\delta/4<|x|/4$, so that the best answer depends only on the sign of $x$. Hence
+\begin{equation}
+g_{\theta,\mu}^\star(x)=\mathbf1\{x\ge-4\theta\},
+\quad
+\mathcal E_{\theta,\mu}(g_a)=2(a-\theta)^2
+\ \text{for }g_a(x)=\mathbf1\{x\ge-4a\},\,|a|\le\delta/8.
+\label{eq:boundary-region-risk-identity}
+\end{equation}
+The second identity is the integral of the margin between the two boundaries, which both lie in $[-\delta,\delta]$.
+
+\paragraph{The information.}
+Let $v_0(x)=\eta_0(x)(1-\eta_0(x))=(4-x^2)/16$. At the reference point, the scores are
+\[
+s_T=\frac{Y-\eta_0(X)}{v_0(X)},\qquad s_N=b_\delta(X)s_T .
+\]
+Outside the central region, the two scores are identical. Since $b_\delta^2=b_\delta$, we have $J_{TN}=J_{NN}>0$, so that the coefficient of the projection is one and $s_T^{\mathrm{eff}}=\mathbf1\{|X|\le\delta\}s_T$. Only the central region contributes to what remains,
+\begin{equation}
+J_{TT}=\int_{-1}^{1}\frac8{4-x^2}\,dx=4\log3,
+\qquad
+F_\delta=\int_{-\delta}^{\delta}\frac8{4-x^2}\,dx
+=4\log\frac{2+\delta}{2-\delta}.
+\label{eq:boundary-region-information-integrals}
+\end{equation}
+On $[-\delta,\delta]$, $2\le8/(4-x^2)\le32/15$, which gives the bounds on $F_\delta$.
+
+\paragraph{The two conditions of the theorem.}
+For $0<t\le\delta/8$, take $P_{+t}=P_{t,-t}$ and $P_{-t}=P_{-t,t}$. The nuisance then cancels the effect of the task outside the central region, and the two probabilities are $\eta_0\pm t\,\mathbf1\{|x|\le\delta\}$. The best answers differ on $(-4t,4t)$, and the identity for the excess error gives exactly
+\begin{equation}
+\inf_g\{\mathcal E_{+t}(g)+\mathcal E_{-t}(g)\}
+=\frac12\int_{-4t}^{4t}\left(2t-\frac{|x|}{2}\right)dx
+=4t^2.
+\label{eq:boundary-region-separation}
+\end{equation}
+For Bernoulli distributions, $\KL(\operatorname{Ber}(p)\Vert\operatorname{Ber}(q))\le(p-q)^2/[q(1-q)]$. In the central region, $p-q=2t$ and $q\in[5/16,11/16]$, while outside the two possibilities agree. Since $P(|X|\le\delta)=\delta$ and $F_\delta\ge4\delta$,
+\begin{equation}
+\KL(P_{+t}\Vert P_{-t})
+\le\frac{1024}{55}\delta t^2
+\le\frac{256}{55}F_\delta t^2
+<5F_\delta t^2.
+\label{eq:boundary-region-kl}
+\end{equation}
+Theorem~\ref{thm:local-classification-difficulty} therefore applies with $q=2$, $c_e=4$, $K_e=5$, $t_{0,e}=\delta/8$ and $\lambda_e=F_\delta$, and its proof gives
+\[
+\mathfrak R_\delta(n)\ge\frac1{2e}
+\min\left\{\frac{\delta^2}{64},\frac1{5nF_\delta}\right\}
+\ge\frac1{128e}\min\{\delta^2,(n\delta)^{-1}\},
+\]
+where the last step uses $F_\delta\le64\delta/15$.
+
+\paragraph{A method that reaches the bound.}
+Let $I_i=\mathbf1\{|X_i|\le\delta\}$, and let $N=\sum_i I_i\sim\operatorname{Bin}(n,\delta)$ be the number of examples in the central region. The method estimates $\theta$ from these examples only,
+\begin{equation}
+\widehat\theta=\operatorname{clip}_{[-\delta/8,\delta/8]}
+\left(\frac{\sum_{i=1}^nI_i(Y_i-1/2-X_i/4)}{N+1}\right).
+\label{eq:boundary-region-estimator}
+\end{equation}
+It then answers with the boundary $-4\widehat\theta$. The estimate is zero when $N=0$. Given the inputs, every term from the central region has mean $\theta$, variance at most $1/4$ and independent noise. Before it is limited to the allowed range, the mean squared error is therefore at most $(N/4+\theta^2)/(N+1)^2\le1/[4(N+1)]$, and limiting it cannot increase the error, because the range contains $\theta$. With
+\[
+\mathbb E\frac1{N+1}
+=\frac{1-(1-\delta)^{n+1}}{(n+1)\delta}
+\]
+and Equation~\eqref{eq:boundary-region-risk-identity}, this gives the second upper bound in Equation~\eqref{eq:boundary-region-finite-bounds}. The rule $g_0$, which learns nothing, gives the first, since $2\theta^2\le\delta^2/32$. Since $n$ and $\delta$ are known, one can choose the method with the smaller bound, which proves the upper bound.
+\end{proof}
+
+The two possibilities that are hardest to distinguish differ only in the central region, where on average $n\delta$ examples lie. The error falls with this number as soon as $n\delta^3$ is large enough. Before that, it is limited by $\delta^2$, because the boundary cannot leave the central region. The nuisance in this family changes the frequency of the labels outside the central region and never the best answer. The family thus describes a mechanism of learning, and is not meant as a model of photographs whose background is exchanged.
+
+\paragraph{Figure~\ref{fig:learning}b,c.}
+The figure shows the error of the better of the two methods above, for $\delta=0.5$, $0.1$ and $0.02$. To make the three cases comparable, $\theta$ and $\mu$ have the same range in all of them, $|\theta|,|\mu|\le1/400$, which is allowed by $\delta/8$ in each case, and the estimate is limited to this range. For every $n$, we simulated 4,000 data sets for each of five values of $\theta$ between 0 and $1/400$ and took the largest average error. For more than 400 examples in the central region, the sum in Equation~\eqref{eq:boundary-region-estimator} was drawn from the normal distribution with the same mean and variance.
+
+\subsection{What the Certificate Guarantees}
+\label{app:theory-certificate}
+
+\paragraph{Conditional value at risk.}
+For $0<\alpha<1$ and $Z\ge0$, $\CVaR_\alpha(Z)$ can be written as a minimum, which is shown for integrable $Z$ in \citep[Theorem~10]{rockafellar2002conditional}, or as a maximum over weights,
+\begin{equation}
+\begin{aligned}
+\operatorname{CVaR}_\alpha(Z)
+&=\inf_{\tau\in\mathbb R}\left\{\tau+\frac{\mathbb E[(Z-\tau)_+]}{1-\alpha}\right\}
+=\sup_{\xi\in\mathcal W_\alpha}\mathbb E[\xi Z],\\
+\mathcal W_\alpha&=\{\xi:0\le\xi\le(1-\alpha)^{-1},\ \mathbb E\xi=1\}.
+\end{aligned}
+\label{eq:app-cvar-dual}
+\end{equation}
+Both are $+\infty$ if $\mathbb EZ=+\infty$. The maximum is reached by weights that are $(1-\alpha)^{-1}$ above the quantile $v_\alpha=\inf\{v:\Pr(Z\le v)\ge\alpha\}$, zero below it, and share the rest at the quantile itself. This is possible because $\Pr(Z>v_\alpha)\le1-\alpha\le\Pr(Z\ge v_\alpha)$. The second form shows that $\CVaR_\alpha$ is monotone, that it scales with $Z$, and that $v_\alpha\le\operatorname{CVaR}_\alpha(Z)$. For finitely many groups with weights $\pi_g=\Pi_G(\{g\})\ge0$, $\sum_g\pi_g=1$,
+\begin{equation}
+\operatorname{CVaR}_{\alpha,\pi}(Z_g)
+=\max_{\substack{\sum_g\omega_g=1\\0\le\omega_g\le\pi_g/(1-\alpha)}}\sum_g\omega_gZ_g.
+\label{eq:app-finite-cvar}
+\end{equation}
+The same weights appear in Appendix~\ref{app:tail-transverse-influence}, where we ask which new examples raise the certificate.
+
+\begin{proof}[Proof of Proposition~\ref{prop:information-coverage}]
+Let $\varepsilon>0$ and $\lambda_e\in[0,\infty)$ be finite almost surely. Write $L_e^{(\varepsilon)}=(\lambda_e+\varepsilon)^{-1}$ and $I_\alpha^{\FG}(\varepsilon)$ for the certificate in Equation~\eqref{eq:fisher-glass-certificate}. If $I_\alpha^{\FG}(\varepsilon)\ge\rho>\varepsilon$, then
+\begin{equation}
+\begin{aligned}
+v_\alpha(L^{(\varepsilon)})&\le\operatorname{CVaR}_\alpha(L^{(\varepsilon)})
+=[I_\alpha^{\FG}(\varepsilon)]^{-1}\le\rho^{-1},\\
+\Pr_{e\sim\Pi}(\lambda_e\ge\rho-\varepsilon)
+&=\Pr_{e\sim\Pi}(L_e^{(\varepsilon)}\le\rho^{-1})\ge\alpha.
+\end{aligned}
+\label{eq:app-information-coverage}
+\end{equation}
+The last step is the quantile definition and includes equality at the information threshold.
+\end{proof}
+Since $0<L^{(\varepsilon)}\le\varepsilon^{-1}$, the certificate is never below $\varepsilon$, so that only a value above $\varepsilon$ guarantees something. For four groups with equal weights and $\alpha=0.95$, a single group already fills the whole tail. The certificate is then the information of the weakest group plus $\varepsilon$,
+\begin{equation}
+\operatorname{CVaR}_{0.95}(L^{(\varepsilon)})=\max_gL_g^{(\varepsilon)},
+\qquad I_{0.95}^{\FG}(\varepsilon)=\min_g\lambda_g+\varepsilon.
+\label{eq:app-four-group-certificate}
+\end{equation}
+
+\paragraph{The limit without stabilization.}
+What happens when $\varepsilon$ goes to zero? Let $L^{(0)}=\lambda^{-1}$, with $1/0=+\infty$. As $\varepsilon\downarrow0$, $L^{(\varepsilon)}$ increases to $L^{(0)}$, and monotone convergence applies to $\mathbb E[\xi L^{(\varepsilon)}]$ for all allowed weights $\xi$. The maximum over $\xi$ and the increasing limit along a sequence $\varepsilon_k\downarrow0$ can be exchanged, which gives
+\begin{equation}
+\begin{aligned}
+\operatorname{CVaR}_\alpha(L^{(\varepsilon)})&\uparrow\operatorname{CVaR}_\alpha(\lambda^{-1}),\\
+I_\alpha^{\FG}(\varepsilon)&\downarrow I_\alpha^{\FG}(0)
+:=\bigl[\operatorname{CVaR}_\alpha(\lambda^{-1})\bigr]^{-1},\qquad 1/(+\infty)=0.
+\end{aligned}
+\label{eq:app-exact-limit}
+\end{equation}
+For $Z\ge0$, the choices $\xi=1$ and $\tau=0$ show that
+\begin{equation}
+\mathbb EZ\le\operatorname{CVaR}_\alpha(Z)\le\frac{\mathbb EZ}{1-\alpha},
+\qquad I_\alpha^{\FG}(0)>0\ \Longleftrightarrow\ \mathbb E[\lambda^{-1}]<\infty.
+\label{eq:app-cvar-mean-bounds}
+\end{equation}
+Under the assumptions of Theorem~\ref{thm:inverse-information-geometry}, the certificate without stabilization is therefore positive exactly when $\beta=(c+\nu)/(2m)>1$, and it vanishes for $\beta\le1$. The guarantee of Proposition~\ref{prop:information-coverage} concerns the share of the population that is covered. It is not the confidence of an estimate, which is the subject of the next appendix.

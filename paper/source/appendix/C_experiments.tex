@@ -1,0 +1,183 @@
+This appendix describes the experiments in the order of the main text. All certificates use $\alpha=0.95$, all audits of real data a ridge of $10^{-3}$ and a stabilization of $10^{-8}$, and the simulations use $\varepsilon=10^{-12}$. For known groups, $z$ and $b$ are standardized with the moments of the training data, unless stated otherwise. Unless a result is marked as a single run, the experiments were repeated with five seeds. They show how much a result depends on the training, on the division of the data or on a random comparison, but they all use the same public data sets. Nominal 95\% intervals are $\pm1.96s/\sqrt5$, where $s$ is the standard deviation over the seeds. The settings of all programs, the values for single seeds where they exist, and further results are in the repository (Appendix~\ref{sec:artifact-availability}).
+
+\subsection{Simulated Classifiers and Populations}
+\label{app:synthetic-checks}
+
+These simulations check the small model of Section~\ref{sec:geometry}, the law of Theorem~\ref{thm:inverse-information-geometry} and the effect of an additional source.
+
+\paragraph{The small model.}
+For each group, we draw $U_e\sim\mathrm{Uniform}(0,1)$ and set $\delta_e=0.35U_e^{1/\gamma}$. The background $b$ and the object $v$ are independent standard normal numbers, the label is $Y=\mathbf1\{z>0\}$ with $z=b+\delta_ev$, and the classifier has the logit $4b$ and thus sees only the background. The information follows exactly from the moments of $z$ and $b$, and the accuracy is measured with 256 observations per group. For $\gamma=1$, $\delta_e$ is spread uniformly. With 300,000 groups, the classifier is then right in 94.54\% of all cases, while the certificate is $(1.22\pm0.53)\times10^{-8}$.
+
+\paragraph{The exponents.}
+We estimate the exponent as minus the slope of the logarithm of the share of groups above a value against the logarithm of this value, over the largest 5\% of the inverse information. If the density of $\delta_e$ near zero is varied through $\gamma$, the theory predicts $\gamma/2$. For $K$ independent sources with the information $K^{-1}\sum_j\delta_{e,j}^2$ and $\gamma=1$, it predicts $K/2$. Table~\ref{tab:d-synthetic-summary} compares both predictions with the simulations. Figure~\ref{fig:geometry-tails}a shows one newly simulated population for each number of sources, together with the leading term of the law.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Predicted and measured exponents $\beta$ of the inverse information. The columns for $\gamma$ are single runs, and those for the number of sources $K$ are means over five seeds with nominal 95\% intervals.}
+\label{tab:d-synthetic-summary}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+ & $\gamma=1$ & $\gamma=2$ & $\gamma=4$ & $K=1$ & $K=2$ & $K=3$\\
+\midrule
+Predicted & 0.5 & 1 & 2 & 0.5 & 1 & 1.5\\
+Measured & 0.509 & 0.985 & 2.001 & $0.499\pm0.003$ & $1.000\pm0.009$ & $1.508\pm0.015$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{The additional source.}
+An additional source with $\delta_0=0.5$ has the information $\delta_0^2=0.25$. If it provides a share of $0.05$ of the examples, each group has the information $0.95\delta_e^2+0.0125$. The measured certificate is $0.01260\pm0.000001$ (Figure~\ref{fig:geometry-tails}b, Appendix~\ref{app:information-reserves}).
+
+\subsection{Exchanging the Backgrounds}
+\label{app:prospective-intervention}
+
+\paragraph{Networks and selection of the group.}
+We trained MobileNetV3-small networks~\citep{russakovsky2015imagenet,howard2019searching}, which start from weights for ImageNet, on Waterbirds~\citep{sagawa2019distributionally}. All layers were trained for 50 epochs, with the seeds 22--26. The validation data served to calibrate the network with a temperature~\citep{guo2017calibration} and to train the classifier of the background, a logistic regression on the features of the network. It was trained in five folds, so that it is never evaluated on its own training examples. Its output is the number $b$, which is standardized with its own moments on the validation data and on the test data, whereas the output of the network is standardized with the moments of the training data. A group qualifies for the selection if its validation accuracy is at least the average and its loss at most the median of the four groups. Among the groups that qualify, the rule takes the one with the smallest remaining share. We first tried a rule with the amount of information on the seeds 17--21, and then fixed the rule with the share for the newly trained seeds. The networks, the classifiers of the background, the selected group and all constants were frozen before the exchanged images were evaluated. For all five seeds, landbirds on land and waterbirds on water qualify, and the waterbirds on water are selected (Table~\ref{tab:d-validation-performance}).
+
+\begin{table}[htbp]
+\centering\small
+\setlength{\tabcolsep}{3.2pt}
+\caption{The four groups in the validation data. Means over the seeds 22--26 with nominal 95\% intervals, where $n$ is the number of images. A star marks the groups that qualify for the selection.}
+\label{tab:d-validation-performance}
+\begin{tabular}{@{}lrccccc@{}}
+\toprule
+Group & $n$ & Accuracy & Loss & \shortstack{Raw\\information} & \shortstack{Remaining\\information} & \shortstack{Remaining\\share} \\
+\midrule
+Landbirds on land$^\star$ & 467 & $0.990\pm0.005$ & $0.038\pm0.016$ & $0.737\pm0.046$ & $0.436\pm0.045$ & $0.590\pm0.027$ \\
+Landbirds on water & 466 & $0.703\pm0.019$ & $1.670\pm0.156$ & $0.794\pm0.032$ & $0.289\pm0.014$ & $0.365\pm0.026$ \\
+Waterbirds on land & 133 & $0.389\pm0.021$ & $7.717\pm0.800$ & $0.973\pm0.033$ & $0.764\pm0.031$ & $0.786\pm0.036$ \\
+Waterbirds on water$^\star$ & 133 & $0.920\pm0.013$ & $0.638\pm0.038$ & $2.063\pm0.054$ & $0.511\pm0.021$ & $0.248\pm0.015$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{How the backgrounds were exchanged.}
+Waterbirds combines birds from CUB~\citep{wah2011cub} with backgrounds from Places~\citep{zhou2018places}. For each new background, we took another training image, removed its bird by filling the covered region from the surrounding pixels~\citep{telea2004image}, and placed the bird of the test image in front of it. The background was either of the same type or of the opposite one. Both kinds of images go through exactly the same steps, with the same bird, mask and label, so that the images with a background of the same type show the effect of the procedure itself. With two new backgrounds of each type for each of the 5,794 birds, this gives 23,176 images. The accuracy is first averaged over the two backgrounds of each bird and then over the birds.
+
+\begin{table}[htbp]
+\centering\small
+\setlength{\tabcolsep}{3.5pt}
+\caption{Accuracy on test images in percent, with the original and with exchanged backgrounds, and the fall from the same to the opposite type in percentage points with nominal 95\% intervals. The last two columns give the share of the originally correct images that are misclassified in front of the opposite type, for all of them and for the confident half. All values are means over the seeds.}
+\label{tab:d-intervention-outcomes}
+\begin{tabular}{@{}lrcccccc@{}}
+\toprule
+ & & & \multicolumn{2}{c}{New background} & & \multicolumn{2}{c}{Misclassified} \\
+\cmidrule(lr){4-5}\cmidrule(l){7-8}
+Group & Birds & Original & Same type & Opposite & Fall & All & \shortstack{Confident\\half} \\
+\midrule
+Landbirds on land & 2,255 & 98.9 & 99.3 & 72.6 & $26.7\pm1.8$ & 26.8 & 14.8 \\
+Landbirds on water & 2,255 & 71.3 & 72.3 & 99.2 & $-26.9\pm2.0$ & 0.2 & 0.1 \\
+Waterbirds on land & 642 & 42.3 & 40.6 & 92.3 & $-51.7\pm2.0$ & 1.1 & 0.3 \\
+\textbf{Waterbirds on water} & 642 & \textbf{92.0} & \textbf{93.2} & \textbf{40.6} & $\mathbf{52.6\pm1.4}$ & 56.4 & 41.8 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Results.}
+Table~\ref{tab:d-intervention-outcomes} shows the results for all groups. Even birds that a network had recognized with confidence were affected. The confident half contains, within each group, the correctly classified birds with the higher predicted probability of the true label. Of these waterbirds on water, $41.8\%$ were misclassified in front of land, compared with $0.7\%$ in front of other water.
+
+\paragraph{Would other rules have selected another group?}
+Among the two groups that qualify, the lowest accuracy and the highest loss lead to the same choice as the smallest remaining share, for all five seeds. The smallest amount of raw or remaining information would have selected the landbirds on land. Among all four groups, the lowest accuracy and the highest loss select the waterbirds on land, whose accuracy rises when the background is exchanged.
+
+The choice also depends on how the information is calculated. The matrix $J_g$ contains the averages of $z$ and $b$ in a group as well as their variation. If the averages are removed, a share of $0.779$ remains for the landbirds on land and $0.855$ for the waterbirds on water, so that the landbirds are selected for all five seeds. If the factor $p(1-p)$ is included, the shares are $0.987$ and $0.273$, and the waterbirds are selected as before. The averages thus contribute to the original choice. This fits what they stand for. The outputs for the waterbirds on water lie close together and far above the average of the training data, and all of these images show water. Whether this common position is counted as something that the background explains, or removed beforehand, is a decision about the question that the audit asks.
+
+We also asked whether a single number for a whole network says how much it depends on the background. For 20 networks, trained with and without the penalty of Section~\ref{sec:improving-information} in the two sets of seeds, we compared the average raw information, the average remaining information, the inverse of the average inverse information, and the certificate with the largest fall in accuracy of any group. Within each set, all rank correlations lie between $-0.15$ and $0.26$. The comparison thus does not show that the certificate of a network predicts its largest fall better than the simpler summaries do.
+
+\paragraph{Predicting which birds will be misclassified.}
+For every bird that a network had classified correctly, we predicted from the original image alone whether it would be misclassified in front of a background of the opposite type. The prediction is a logistic regression on four numbers that describe how certain the network is. We then added two numbers from the audit, the part $\beta_gb$ of the output that the background explains and the size $|z-\beta_gb|$ of the rest, where $\beta_g=\widehat J_{TN,g}/(\widehat J_{NN,g}+10^{-3})$ is fixed on the validation data. The predictions are always made for species of birds that were not used for fitting. Among the waterbirds on water, the two numbers improved the prediction for all five seeds. The area under the precision-recall curve rises by $0.0257$, with a nominal 95\% interval of $[0.0211,0.0302]$, the area under the receiver operating characteristic curve by $0.0150$, and the mean log-likelihood by $0.0128$. The prediction over all four groups improves as well, by $0.035$ in the first of these measures. If it is also told to which group a bird belongs, adding the two numbers lowers this measure slightly, by $0.007$. The test shows what the two numbers add together, not what each of them contributes.
+
+\subsection{Audits of Known Groups}
+\label{app:predefined-diagnostics}
+
+\paragraph{Classifiers.}
+The task in CivilComments-WILDS~\citep{borkan2019nuanced,koh2021wilds} is to predict whether an online comment is toxic, and the nuisance is whether it mentions any identity. The classifier and the predictor of the nuisance are logistic regressions on the frequencies of single words and pairs of words. A group is a combination of an identity and a label. For Waterbirds, we used the features of a MobileNetV3-small that was trained on ImageNet and kept fixed, and logistic regressions for the birds and for the backgrounds. Over five seeds, the average accuracy is 86.1\% for CivilComments and 77.1\% for Waterbirds, and the certificate is $0.500\pm0.001$ and $0.165$.
+
+\paragraph{The weakest groups.}
+The following values are from one run for each data set. For CivilComments, the group with the least information consists of nontoxic comments that mention Muslims, of which 60.1\% are classified correctly. The group with the lowest accuracy consists of nontoxic comments that mention Black people, with 44.0\%. For Waterbirds, the landbirds on land have the least information, although 97.3\% of them are classified correctly, and the waterbirds on land have the lowest accuracy, with 56.5\%. These are amounts of information for fixed features, whereas Section~\ref{sec:experiments} compares the shares in networks of which all layers were trained.
+
+\paragraph{How the result depends on the nuisance.}
+An audit is only as good as its nuisance. Table~\ref{tab:d-nuisance-sensitivity} shows the certificate of the same two classifiers for different descriptions of it. The true labels of the nuisance and the predictor that was fitted to them on the training data were fixed in advance. The other columns are controls. The random nuisance is drawn from a normal distribution, and without projection the nuisance is zero. In the column with too much projection, it is the output itself with a little noise, which removes the information about the task on purpose. In the last column, it is the loss of the classifier on the test data. For CivilComments, the true labels and a random nuisance give nearly the same certificate. For Waterbirds, the learned predictor and a random nuisance give very different ones. The certificate thus depends on which nuisance is declared, and this dependence is stronger in some data sets than in others.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Certificate of the same two classifiers for different descriptions of the nuisance, from one run for each data set.}
+\label{tab:d-nuisance-sensitivity}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+ & \multicolumn{2}{c}{Fixed in advance} & \multicolumn{4}{c}{Controls} \\
+\cmidrule(lr){2-3}\cmidrule(l){4-7}
+Data & \shortstack{True\\labels} & \shortstack{Learned\\predictor} & Random & \shortstack{No\\projection} & \shortstack{Too much\\projection} & \shortstack{Loss on\\test data} \\
+\midrule
+CivilComments & 0.587 & 0.499 & 0.588 & 0.588 & 0.001 & 0.060 \\
+Waterbirds & 0.266 & 0.165 & 0.482 & 0.482 & 0.012 & 0.177 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The Group That the Search Found}
+\label{app:discovery-results}
+
+The search of Appendix~\ref{app:hidden-slice-discovery} was carried out with the seeds 17--21. All groups are compared for the same classifiers, whose average accuracy is $76.3\pm0.7\%$ and whose accuracy in the worst group, determined afterwards, is $57.3\pm1.3\%$. The group found with the CLIP direction is classified correctly in $98.8\%$ of the cases. Table~\ref{tab:d-hidden-selectors} compares it with the other groups. It has less information left than the group with a high loss, a random group and the whole class. For a search with a random direction, the interval of the difference contains zero. The same holds for the comparison with the group with a high loss if the information of the two groups is calculated without the factor $p(1-p)$. This factor matters because the classifier is almost certain of its answers in the group that was found, as its low loss shows, and confident predictions carry little information.
+
+\begin{table}[htbp]
+\centering\small
+\caption{The group found by the search and the groups for comparison, on test data. Means over five seeds with 95\% Student-$t$ intervals. The information is calculated with $p(1-p)$ and with a share of $0.10$ of the whole class. The last column gives the information of the group that was found minus that of the other group, for the same seeds.}
+\label{tab:d-hidden-selectors}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Group & \shortstack{Remaining\\information} & Average loss & \shortstack{Difference between the found\\group and this one} \\
+\midrule
+Least information, CLIP direction & $0.005\pm0.001$ & $0.031\pm0.017$ & \\
+High loss, same size & $0.019\pm0.006$ & $5.779\pm0.496$ & $-0.014\;[-0.020,-0.008]$ \\
+Random, same size & $0.013\pm0.001$ & $1.025\pm0.059$ & $-0.008\;[-0.009,-0.007]$ \\
+Whole class & $0.013\pm0.001$ & $1.027\pm0.049$ & $-0.008\;[-0.009,-0.007]$ \\
+Least information, random direction & $0.006\pm0.001$ & $0.031\pm0.015$ & $-0.0004\;[-0.0015,0.0007]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{What the group consists of, and how stable it is.}
+For all five seeds, the group consists of landbirds, and after the labels of the backgrounds had been opened, $97.0\%$ of them turned out to be landbirds on land. The group with a high loss consists of landbirds for three seeds and of waterbirds for two, and its overlap with the group of least information is $0.001$ on average. The group that was found has less information left than the weakest of the four known groups for all five seeds, by $0.0029$ on average, with a 95\% Student-$t$ interval of $[0.0024,0.0034]$. It contains a share of $0.083$ of its class, where $0.10$ was intended. Searches in different folds agree only in part, with an average overlap of $0.258$. In these folds, the information of the group that is found stays between $0.004$ and $0.006$ when the intended size or the share of the whole class is changed to $0.05$ or $0.20$.
+
+\subsection{Training on Fixed Features}
+\label{app:information-interventions}
+
+This section gives the results of all methods for the experiment of Table~\ref{tab:frozen-training}. A linear classifier is trained on the fixed features of MobileNetV3-small with the objective of Equation~\eqref{eq:fg-training-compact}. The information is calculated without the factor $p(1-p)$, and the numbers for the background come from a classifier that stays fixed. The training uses $\alpha=0.75$ and the audit $\alpha=0.95$. For four groups with equal weights, both give the largest inverse information of any group. Group DRO minimizes the largest mean loss of a group, and Loss-CVaR the mean of the largest 10\% of all losses. JTT trains a second time with a weight of 20 for the examples that a first ordinary classifier misclassified.
+
+The strength of the penalty was chosen from $\{0.01,0.03,0.1,0.3\}$ for each seed. Among the strengths whose accuracy in the worst group of the validation data is within two percentage points of the best, we took the one with the largest certificate on the validation data. This choice uses the group labels of the validation data. The penalty doubles the certificate of ordinary training. Added to Group DRO, it raises both the certificate and the accuracy in the worst group (Table~\ref{tab:e-frozen-performance}).
+
+\begin{table}[htbp]
+\centering\small
+\caption{Training on fixed features with six methods. Means over the seeds 17--21 with nominal 95\% intervals.}
+\label{tab:e-frozen-performance}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Method & \shortstack{Average\\accuracy (\%)} & \shortstack{Accuracy of the\\worst group (\%)} & \shortstack{Largest loss\\of a group} & Certificate\\
+\midrule
+Ordinary & $77.2\pm0.1$ & $55.7\pm0.3$ & $1.969\pm0.007$ & $0.198\pm0.001$\\
+JTT & $77.4\pm0.1$ & $54.1\pm0.2$ & $2.167\pm0.004$ & $0.234\pm0.001$\\
+Loss-CVaR & $78.2\pm0.1$ & $52.1\pm0.3$ & $2.427\pm0.041$ & $0.233\pm0.002$\\
+Group DRO & $80.9\pm0.3$ & $67.3\pm0.3$ & $1.143\pm0.021$ & $0.233\pm0.003$\\
+Ordinary + Fisher-Glass & $80.4\pm0.2$ & $56.3\pm0.3$ & $1.866\pm0.025$ & $0.399\pm0.006$\\
+Group DRO + Fisher-Glass & $80.6\pm0.9$ & $69.4\pm1.3$ & $0.855\pm0.082$ & $0.614\pm0.059$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Training of All Layers, and Further Experiments}
+\label{app:extended-training}
+
+\paragraph{How strong the penalty may be.}
+We trained all layers of MobileNetV3-small on Waterbirds with Group DRO and different strengths of the penalty. On average, a weak penalty raises both the certificate and the accuracy in the worst group, while the results scatter widely between the seeds and the average accuracy falls. With $\lambda_{\FG}=10^{-4}$, the certificate rises from $0.259$ to $0.502$ and the accuracy of the worst group from $53.2\%$ to $57.7\%$, while the average accuracy falls from $85.4\%$ to $79.5\%$. A strong penalty raises the certificate at the expense of the accuracy, which in the worst group is only $22.7\%$ for $\lambda_{\FG}=10^{-2}$.
+
+\paragraph{Does the penalty remove the dependence on the background?}
+We also trained networks with the penalty in the experiment of Appendix~\ref{app:prospective-intervention}. Among the networks whose validation accuracy is at least that of ordinary training minus one percentage point, we took the one with the largest certificate. For two of the five seeds, none qualified, and we took the largest certificate of all. The penalty raises the certificate on the validation data from $0.289$, the information of the landbirds on water in Table~\ref{tab:d-validation-performance}, to $0.330$. For the waterbirds on water, however, the accuracy falls by $52.9$ percentage points from the same to the opposite type of background, compared with $52.6$ after ordinary training. The networks still depend on the background.
+
+\paragraph{Repairing the group that the search found.}
+Can a classifier be repaired without any group label? For the group of Appendix~\ref{app:discovery-results}, we compared training that lowers its loss, training that raises its information, and both together. Each of them chose among classifiers whose accuracy on the validation data stayed within two percentage points, and the original classifier was always one of them. With the penalty for the information, the original classifier was kept for all five seeds. None of the three raised the accuracy of the worst group. Group DRO, which knows the group labels, reached $64.8\%$ instead of $57.3\%$, but the information of the group that a new search finds stayed at $0.005$.
+
+\paragraph{Choosing the strength without group labels.}
+In an analysis that we designed after we had seen earlier results, the strength was chosen without group labels. Among all strengths whose validation loss is within one standard error of the lowest, the rule takes the one with the largest cautious estimate of the information in the group that the search finds. It chose the strength with the lowest loss for every seed, so that the information never changed the choice. Compared with training without a penalty, the average accuracy rises by $2.1$ percentage points, with a 95\% Student-$t$ interval of $[0.2,4.0]$, but the accuracy of the worst group falls by $12.6$ points, with an interval of $[3.7,21.6]$. Whoever wants to raise the accuracy of the worst group needs group labels or a good substitute for them. For new applications, we propose to fix in advance how much information is required and how much the loss may rise, and to take the smallest strength that satisfies both. If there is none, the requirement should be reported as not met. If neither such a requirement nor a data set with group labels exists, the penalty should not be used. This proposal still has to be tested.
+
+\paragraph{Choosing examples.}
+Does the score $G_\alpha$ of Appendix~\ref{app:tail-transverse-influence} help to choose examples? We shifted the fixed features of the 1,199 validation images from their own background towards the other one, added new examples that amount to 1\%, 2\% or 5\% of the training data, and trained the classifier again. The examples were chosen by a simplified form of the score, the squared part of the output that the background does not explain, by their loss, or by the product of the two. All rules raised both the accuracy of the worst group and the certificate. When the features were shifted by the full difference between the averages for the two backgrounds, the product gave a higher accuracy in the worst group than the loss alone, for example a gain of $4.5$ instead of $3.3$ percentage points with 1\% of new examples, while the loss alone raised the certificate more. For smaller and larger shifts, the loss alone was mostly better. The examples that raise the information most are thus not always the ones that raise the accuracy most.

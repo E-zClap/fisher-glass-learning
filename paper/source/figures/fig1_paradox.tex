@@ -1,0 +1,53 @@
+\documentclass[tikz,border=0pt]{standalone}
+\input{figure_style}
+\usetikzlibrary{fadings}
+% --- objects: spheres and cubes seen from slightly above (24 degrees), light from the upper left
+\definecolor{bluea}{HTML}{A9D6EE}\definecolor{blueb}{HTML}{3F9BCF}\definecolor{bluec}{HTML}{0072B2}\definecolor{blued}{HTML}{004F7E}\definecolor{bluee}{HTML}{003C61}
+\definecolor{orangea}{HTML}{FBD0AE}\definecolor{orangeb}{HTML}{EE8A45}\definecolor{orangec}{HTML}{D9650E}\definecolor{oranged}{HTML}{A84900}\definecolor{orangee}{HTML}{883B00}
+\pgfdeclareradialshading{blueball}{\pgfpoint{-8bp}{10.5bp}}{color(0bp)=(bluea); color(4bp)=(bluea!55!blueb); color(11bp)=(blueb!80!bluec); color(21bp)=(bluec); color(31bp)=(blued); color(38bp)=(bluee); color(50bp)=(bluee)}
+\pgfdeclareradialshading{orangeball}{\pgfpoint{-8bp}{10.5bp}}{color(0bp)=(orangea); color(4bp)=(orangea!55!orangeb); color(11bp)=(orangeb!80!orangec); color(21bp)=(orangec); color(31bp)=(oranged); color(38bp)=(orangee); color(50bp)=(orangee)}
+\tikzfading[name=spot,inner color=transparent!0,outer color=transparent!100]
+\newcommand{\ContactShadow}[2]{\fill[fgdark,opacity=.42,path fading=spot] (0,0) ellipse [x radius=#1,y radius=#2];}
+% \Ball{x}{y}{radius}{colour}: (x,y) is the point on the floor
+\newcommand{\Ball}[4]{\begin{scope}[shift={(#1,#2)}]
+ \ContactShadow{1.30*#3}{.44*#3}
+ \begin{scope}[shift={(0,.86*#3)}]
+  \shade[shading=#4ball] (0,0) circle [radius=#3];
+  \begin{scope}\clip (0,0) circle [radius=#3]; \fill[white,opacity=.20,path fading=spot] (.22*#3,-.98*#3) ellipse [x radius=.95*#3,y radius=.50*#3]; \end{scope}
+  \fill[white,opacity=.80,path fading=spot] (-.33*#3,.44*#3) ellipse [x radius=.34*#3,y radius=.25*#3];
+ \end{scope}\end{scope}}
+% \Cube{x}{y}{side}{turn}{colour}: turn moves the front edge to the right (positive) or to the left
+\newcommand{\Cube}[5]{\begin{scope}[shift={(#1,#2)}]
+ \pgfmathsetmacro{\cubeD}{#3*.70711}\pgfmathsetmacro{\cubeS}{sin(24)}\pgfmathsetmacro{\cubeH}{#3*cos(24)}
+ \coordinate (F) at ({\cubeD*cos(270+#4)},{\cubeD*\cubeS*sin(270+#4)});\coordinate (R) at ({\cubeD*cos(#4)},{\cubeD*\cubeS*sin(#4)});
+ \coordinate (B) at ({\cubeD*cos(90+#4)},{\cubeD*\cubeS*sin(90+#4)});\coordinate (L) at ({\cubeD*cos(180+#4)},{\cubeD*\cubeS*sin(180+#4)});
+ \foreach \p in {F,R,B,L} \coordinate (\p t) at ($(\p)+(0,\cubeH)$);
+ \ContactShadow{1.02*#3}{.43*#3}
+ \shade[left color=#5b!62!#5c,right color=#5c,draw=#5c!92!#5d,line width=.35pt,line join=round] (L)--(F)--(Ft)--(Lt)--cycle;
+ \shade[left color=#5c!45!#5d,right color=#5d,draw=#5d,line width=.35pt,line join=round] (F)--(R)--(Rt)--(Ft)--cycle;
+ \shade[top color=#5a!78!#5b,bottom color=#5a!38!#5b,draw=#5a!45!#5b,line width=.35pt,line join=round] (Lt)--(Ft)--(Rt)--(Bt)--cycle;
+ \draw[#5a!70!white,line width=.45pt,line cap=round,line join=round,opacity=.9] (Lt)--(Ft)--(Rt);
+ \draw[#5a!70!#5b,line width=.4pt,line cap=round,opacity=.75] ($(F)!.04!(Ft)$)--(Ft);
+\end{scope}}
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm]
+\path[use as bounding box] (0,0) rectangle (140,31);
+\node[panel label] at (0,31) {a};
+\node[panel label] at (76,31) {b};
+\tikzset{word/.style={font=\fontsize{9}{11}\selectfont,anchor=west,inner sep=0pt},rule/.style={word,text=fgslate!70!black}}
+% a: six examples with their labels
+\node[word] at (6,22.3) {sphere};
+\node[word] at (6,7.0) {cube};
+\Ball{27.5}{18.5}{4.6}{blue}\Ball{42.2}{17.4}{5.8}{blue}\Ball{56.2}{18.7}{4.2}{blue}
+\Cube{27.5}{4.5}{6.6}{17}{orange}\Cube{42.2}{4.1}{8.2}{-9}{orange}\Cube{56.2}{4.6}{6.0}{-24}{orange}
+% b: a new object, and the answers of two classifiers
+\Ball{94}{7.6}{8.2}{orange}
+\draw[light arrow] (106.2,14.6)--(109.6,14.6) to[out=0,in=180] (120.5,22.3);
+\draw[light arrow] (106.2,14.6)--(109.6,14.6) to[out=0,in=180] (120.5,7.0);
+\fill[fgdark] (109.6,14.6) circle (.6);
+\node[rule] at (123,24.6) {by shape};
+\node[word,font=\bfseries\fontsize{9.5}{11}\selectfont] at (123,20.2) {sphere};
+\node[rule] at (123,9.3) {by color};
+\node[word,font=\bfseries\fontsize{9.5}{11}\selectfont] at (123,4.9) {cube};
+\end{tikzpicture}
+\end{document}

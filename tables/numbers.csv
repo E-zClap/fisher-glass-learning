@@ -1,0 +1,326 @@
+place,what,paper,calculated,agrees,from,source
+Table C.2,"Landbirds on land, number of images",467,467,yes,single runs,artifacts/prospective_v2/runs/erm_lam0_seed22/selection.json
+"Table C.2, Figure 5a","Landbirds on land, accuracy",0.990 0.005,0.989722 0.0050364,yes,single runs,artifacts/prospective_v2/runs/erm_lam0_seed*/selection.json
+"Table C.2, Figure 5a","Landbirds on land, loss",0.038 0.016,0.0382869 0.0158757,yes,single runs,artifacts/prospective_v2/runs/erm_lam0_seed*/selection.json
+"Table C.2, Figure 5a","Landbirds on land, raw information",0.737 0.046,0.736857 0.0457964,yes,single runs,artifacts/prospective_v2/runs/erm_lam0_seed*/selection.json
+"Table C.2, Figure 5a","Landbirds on land, remaining information",0.436 0.045,0.435749 0.0453404,yes,single runs,artifacts/prospective_v2/runs/erm_lam0_seed*/selection.json
+"Table C.2, Figure 5a","Landbirds on land, remaining share",0.590 0.027,0.589887 0.0270894,yes,single runs,artifacts/prospective_v2/runs/erm_lam0_seed*/selection.json
+Table C.2,"Landbirds on water, number of images",466,466,yes,single runs,artifacts/prospective_v2/runs/erm_lam0_seed22/selection.json
+"Table C.2, Figure 5a","Landbirds on water, accuracy",0.703 0.019,0.703004 0.0189317,yes,single runs,artifacts/prospective_v2/runs/erm_lam0_seed*/selection.json
+"Table C.2, Figure 5a","Landbirds on water, loss",1.670 0.156,1.66994 0.156066,yes,single runs,artifacts/prospective_v2/runs/erm_lam0_seed*/selection.json
+"Table C.2, Figure 5a","Landbirds on water, raw information",0.794 0.032,0.794242 0.0320085,yes,single runs,artifacts/prospective_v2/runs/erm_lam0_seed*/selection.json
+"Table C.2, Figure 5a","Landbirds on water, remaining information",0.289 0.014,0.288917 0.0136552,yes,single runs,artifacts/prospective_v2/runs/erm_lam0_seed*/selection.json
+"Table C.2, Figure 5a","Landbirds on water, remaining share",0.365 0.026,0.364566 0.0256481,yes,single runs,artifacts/prospective_v2/runs/erm_lam0_seed*/selection.json
+Table C.2,"Waterbirds on land, number of images",133,133,yes,single runs,artifacts/prospective_v2/runs/erm_lam0_seed22/selection.json
+"Table C.2, Figure 5a","Waterbirds on land, accuracy",0.389 0.021,0.389474 0.020526,yes,single runs,artifacts/prospective_v2/runs/erm_lam0_seed*/selection.json
+"Table C.2, Figure 5a","Waterbirds on land, loss",7.717 0.800,7.71745 0.800325,yes,single runs,artifacts/prospective_v2/runs/erm_lam0_seed*/selection.json
+"Table C.2, Figure 5a","Waterbirds on land, raw information",0.973 0.033,0.972626 0.0325134,yes,single runs,artifacts/prospective_v2/runs/erm_lam0_seed*/selection.json
+"Table C.2, Figure 5a","Waterbirds on land, remaining information",0.764 0.031,0.763729 0.0313871,yes,single runs,artifacts/prospective_v2/runs/erm_lam0_seed*/selection.json
+"Table C.2, Figure 5a","Waterbirds on land, remaining share",0.786 0.036,0.785859 0.036012,yes,single runs,artifacts/prospective_v2/runs/erm_lam0_seed*/selection.json
+Table C.2,"Waterbirds on water, number of images",133,133,yes,single runs,artifacts/prospective_v2/runs/erm_lam0_seed22/selection.json
+"Table C.2, Figure 5a","Waterbirds on water, accuracy",0.920 0.013,0.920301 0.0128473,yes,single runs,artifacts/prospective_v2/runs/erm_lam0_seed*/selection.json
+"Table C.2, Figure 5a","Waterbirds on water, loss",0.638 0.038,0.637718 0.03817,yes,single runs,artifacts/prospective_v2/runs/erm_lam0_seed*/selection.json
+"Table C.2, Figure 5a","Waterbirds on water, raw information",2.063 0.054,2.06325 0.0543677,yes,single runs,artifacts/prospective_v2/runs/erm_lam0_seed*/selection.json
+"Table C.2, Figure 5a","Waterbirds on water, remaining information",0.511 0.021,0.510657 0.0206932,yes,single runs,artifacts/prospective_v2/runs/erm_lam0_seed*/selection.json
+"Table C.2, Figure 5a","Waterbirds on water, remaining share",0.248 0.015,0.247854 0.0151659,yes,single runs,artifacts/prospective_v2/runs/erm_lam0_seed*/selection.json
+Table C.3,"Landbirds on land, birds","2,255",2255,yes,single runs,artifacts/prospective_v2/runs/erm_lam0_seed22/shift_results.json
+"Table C.3, Figure 5b","Landbirds on land, accuracy, original (%)",98.9,98.8736,yes,single runs,artifacts/prospective_v2/runs/erm_lam0_seed*/shift_results.json
+"Table C.3, Figure 5b","Landbirds on land, accuracy, same type (%)",99.3,99.3392,yes,single runs,artifacts/prospective_v2/runs/erm_lam0_seed*/shift_results.json
+"Table C.3, Figure 5b","Landbirds on land, accuracy, opposite type (%)",72.6,72.643,yes,single runs,artifacts/prospective_v2/runs/erm_lam0_seed*/shift_results.json
+"Table C.3, Figure 5b","Landbirds on land, fall (%)",26.7 1.8,26.6962 1.76537,yes,single runs,artifacts/prospective_v2/runs/erm_lam0_seed*/shift_results.json
+"Table C.3, Figure 5b","Landbirds on land, misclassified, all (%)",26.8,26.7915,yes,single runs,artifacts/prospective_v2/runs/erm_lam0_seed*/shift_results.json
+"Table C.3, Figure 5b","Landbirds on land, misclassified, confident half (%)",14.8,14.7539,yes,single runs,artifacts/prospective_v2/runs/erm_lam0_seed*/shift_results.json
+Table C.3,"Landbirds on water, birds","2,255",2255,yes,single runs,artifacts/prospective_v2/runs/erm_lam0_seed22/shift_results.json
+"Table C.3, Figure 5b","Landbirds on water, accuracy, original (%)",71.3,71.255,yes,single runs,artifacts/prospective_v2/runs/erm_lam0_seed*/shift_results.json
+"Table C.3, Figure 5b","Landbirds on water, accuracy, same type (%)",72.3,72.2794,yes,single runs,artifacts/prospective_v2/runs/erm_lam0_seed*/shift_results.json
+"Table C.3, Figure 5b","Landbirds on water, accuracy, opposite type (%)",99.2,99.1752,yes,single runs,artifacts/prospective_v2/runs/erm_lam0_seed*/shift_results.json
+"Table C.3, Figure 5b","Landbirds on water, fall (%)",-26.9 2.0,-26.8958 1.99453,yes,single runs,artifacts/prospective_v2/runs/erm_lam0_seed*/shift_results.json
+"Table C.3, Figure 5b","Landbirds on water, misclassified, all (%)",0.2,0.16818,yes,single runs,artifacts/prospective_v2/runs/erm_lam0_seed*/shift_results.json
+"Table C.3, Figure 5b","Landbirds on water, misclassified, confident half (%)",0.1,0.0757373,yes,single runs,artifacts/prospective_v2/runs/erm_lam0_seed*/shift_results.json
+Table C.3,"Waterbirds on land, birds",642,642,yes,single runs,artifacts/prospective_v2/runs/erm_lam0_seed22/shift_results.json
+"Table C.3, Figure 5b","Waterbirds on land, accuracy, original (%)",42.3,42.3364,yes,single runs,artifacts/prospective_v2/runs/erm_lam0_seed*/shift_results.json
+"Table C.3, Figure 5b","Waterbirds on land, accuracy, same type (%)",40.6,40.5763,yes,single runs,artifacts/prospective_v2/runs/erm_lam0_seed*/shift_results.json
+"Table C.3, Figure 5b","Waterbirds on land, accuracy, opposite type (%)",92.3,92.2897,yes,single runs,artifacts/prospective_v2/runs/erm_lam0_seed*/shift_results.json
+"Table C.3, Figure 5b","Waterbirds on land, fall (%)",-51.7 2.0,-51.7134 2.02107,yes,single runs,artifacts/prospective_v2/runs/erm_lam0_seed*/shift_results.json
+"Table C.3, Figure 5b","Waterbirds on land, misclassified, all (%)",1.1,1.14696,yes,single runs,artifacts/prospective_v2/runs/erm_lam0_seed*/shift_results.json
+"Table C.3, Figure 5b","Waterbirds on land, misclassified, confident half (%)",0.3,0.276899,yes,single runs,artifacts/prospective_v2/runs/erm_lam0_seed*/shift_results.json
+Table C.3,"Waterbirds on water, birds",642,642,yes,single runs,artifacts/prospective_v2/runs/erm_lam0_seed22/shift_results.json
+"Table C.3, Figure 5b","Waterbirds on water, accuracy, original (%)",92.0,91.9938,yes,single runs,artifacts/prospective_v2/runs/erm_lam0_seed*/shift_results.json
+"Table C.3, Figure 5b","Waterbirds on water, accuracy, same type (%)",93.2,93.2087,yes,single runs,artifacts/prospective_v2/runs/erm_lam0_seed*/shift_results.json
+"Table C.3, Figure 5b","Waterbirds on water, accuracy, opposite type (%)",40.6,40.6231,yes,single runs,artifacts/prospective_v2/runs/erm_lam0_seed*/shift_results.json
+"Table C.3, Figure 5b","Waterbirds on water, fall (%)",52.6 1.4,52.5857 1.39019,yes,single runs,artifacts/prospective_v2/runs/erm_lam0_seed*/shift_results.json
+"Table C.3, Figure 5b","Waterbirds on water, misclassified, all (%)",56.4,56.4179,yes,single runs,artifacts/prospective_v2/runs/erm_lam0_seed*/shift_results.json
+"Table C.3, Figure 5b","Waterbirds on water, misclassified, confident half (%)",41.8,41.7572,yes,single runs,artifacts/prospective_v2/runs/erm_lam0_seed*/shift_results.json
+Appendix C.2,"Waterbirds on water, confident half misclassified in front of other water (%)",0.7,0.700125,yes,single runs,artifacts/prospective_v2/runs/erm_lam0_seed*/shift_results.json
+Appendix C.2,"smallest remaining share, among qualified: Waterbirds on water (seeds)",5,5,yes,single runs,artifacts/prospective_v2/runs/erm_lam0_seed*/selection.json
+Appendix C.2,"lowest accuracy, among qualified: Waterbirds on water (seeds)",5,5,yes,single runs,artifacts/prospective_v2/runs/erm_lam0_seed*/selection.json
+Appendix C.2,"highest loss, among qualified: Waterbirds on water (seeds)",5,5,yes,single runs,artifacts/prospective_v2/runs/erm_lam0_seed*/selection.json
+Appendix C.2,"smallest raw information, among qualified: Landbirds on land (seeds)",5,5,yes,single runs,artifacts/prospective_v2/runs/erm_lam0_seed*/selection.json
+Appendix C.2,"smallest remaining information, among qualified: Landbirds on land (seeds)",5,5,yes,single runs,artifacts/prospective_v2/runs/erm_lam0_seed*/selection.json
+Appendix C.2,"lowest accuracy, among all four: Waterbirds on land (seeds)",5,5,yes,single runs,artifacts/prospective_v2/runs/erm_lam0_seed*/selection.json
+Appendix C.2,"highest loss, among all four: Waterbirds on land (seeds)",5,5,yes,single runs,artifacts/prospective_v2/runs/erm_lam0_seed*/selection.json
+Appendix C.2,"Landbirds on land, remaining share without the averages",0.779,0.779062,yes,single runs,reanalysis/matrix_constructions/per_seed_moments_and_fractions.csv
+Appendix C.2,"Waterbirds on water, remaining share without the averages",0.855,0.854523,yes,single runs,reanalysis/matrix_constructions/per_seed_moments_and_fractions.csv
+Appendix C.2,"Landbirds on land, remaining share with p(1-p)",0.987,0.987071,yes,single runs,reanalysis/matrix_constructions/per_seed_moments_and_fractions.csv
+Appendix C.2,"Waterbirds on water, remaining share with p(1-p)",0.273,0.273017,yes,single runs,reanalysis/matrix_constructions/per_seed_moments_and_fractions.csv
+Appendix C.2,"Rank correlations with the largest fall, smallest and largest",-0.15 0.26,-0.145897 0.260606,yes,single runs,reanalysis/four_way_swap/panel_c.csv
+Appendix C.2,"Selected group, gain in the area under the precision-recall curve",0.0257 0.0211 0.0302,0.025668 0.0210896 0.0302465,yes,single runs,reanalysis/flip_prediction/paired_per_seed.csv
+Appendix C.2,"Selected group, gain in the area under the ROC curve",0.0150,0.014975,yes,single runs,reanalysis/flip_prediction/paired_per_seed.csv
+Appendix C.2,"Selected group, gain in log-likelihood",0.0128,0.0128338,yes,single runs,reanalysis/flip_prediction/paired_per_seed.csv
+Appendix C.2,"All groups, gain in the area under the precision-recall curve",0.035,0.0354359,yes,single runs,reanalysis/flip_prediction/paired_per_seed.csv
+Appendix C.2,"All groups with the group known, change of the same area",-0.007,-0.00667431,yes,single runs,reanalysis/flip_prediction/paired_per_seed.csv
+Section 6,Seeds for which the prediction became better,5,5,yes,single runs,reanalysis/flip_prediction/paired_per_seed.csv
+"Table C.5, Figure 5c","Least information, CLIP direction, remaining information",0.005 0.001,0.00517383 0.00112755,yes,single runs,artifacts/hidden_slice_corrected_v2/aggregate.json
+"Table C.5, Figure 5c","Least information, CLIP direction, average loss",0.031 0.017,0.0306309 0.0169422,yes,single runs,artifacts/hidden_slice_corrected_v2/aggregate.json
+"Table C.5, Figure 5c","High loss, same size, remaining information",0.019 0.006,0.0189557 0.00576101,yes,single runs,artifacts/hidden_slice_corrected_v2/aggregate.json
+"Table C.5, Figure 5c","High loss, same size, average loss",5.779 0.496,5.77871 0.496274,yes,single runs,artifacts/hidden_slice_corrected_v2/aggregate.json
+Table C.5,"Found group minus High loss, same size",-0.014 -0.020 -0.008,-0.0137819 -0.0197001 -0.00786367,yes,single runs,artifacts/hidden_slice_corrected_v2/aggregate.json
+"Table C.5, Figure 5c","Random, same size, remaining information",0.013 0.001,0.0131633 0.00129836,yes,single runs,artifacts/hidden_slice_corrected_v2/aggregate.json
+"Table C.5, Figure 5c","Random, same size, average loss",1.025 0.059,1.02515 0.058632,yes,single runs,artifacts/hidden_slice_corrected_v2/aggregate.json
+Table C.5,"Found group minus Random, same size",-0.008 -0.009 -0.007,-0.00798951 -0.00857602 -0.007403,yes,single runs,artifacts/hidden_slice_corrected_v2/aggregate.json
+"Table C.5, Figure 5c","Whole class, remaining information",0.013 0.001,0.0131621 0.00134455,yes,single runs,artifacts/hidden_slice_corrected_v2/aggregate.json
+"Table C.5, Figure 5c","Whole class, average loss",1.027 0.049,1.02731 0.0487032,yes,single runs,artifacts/hidden_slice_corrected_v2/aggregate.json
+Table C.5,Found group minus Whole class,-0.008 -0.009 -0.007,-0.00798831 -0.00853879 -0.00743782,yes,single runs,artifacts/hidden_slice_corrected_v2/aggregate.json
+"Table C.5, Figure 5c","Least information, random direction, remaining information",0.006 0.001,0.00557426 0.00119169,yes,single runs,artifacts/hidden_slice_corrected_v2/aggregate.json
+"Table C.5, Figure 5c","Least information, random direction, average loss",0.031 0.015,0.0309917 0.0154845,yes,single runs,artifacts/hidden_slice_corrected_v2/aggregate.json
+Table C.5,"Found group minus Least information, random direction",-0.0004 -0.0015 0.0007,-0.000400431 -0.00147137 0.000670509,yes,single runs,artifacts/hidden_slice_corrected_v2/aggregate.json
+Appendix C.4,Average accuracy of the classifiers (%),76.3 0.7,76.2962 0.724929,yes,single runs,artifacts/hidden_slice_corrected_v2/aggregate.json
+Appendix C.4,Accuracy of the worst group (%),57.3 1.3,57.2761 1.34787,yes,single runs,artifacts/hidden_slice_corrected_v2/aggregate.json
+Section 6,Accuracy of the group that was found (%),98.8,98.7802,yes,single runs,artifacts/hidden_slice_corrected_v2/aggregate.json
+Appendix C.4,Share of the class in the group,0.083,0.0828851,yes,single runs,artifacts/hidden_slice_corrected_v2/aggregate.json
+Appendix C.4,Landbirds on land in the group (%),97.0,97.0344,yes,single runs,artifacts/hidden_slice_corrected_v2/aggregate.json
+Appendix C.4,Overlap between searches in different folds,0.258,0.257933,yes,single runs,artifacts/hidden_slice_corrected_v2/aggregate.json
+Appendix C.4,Overlap with the group with a high loss,0.001,0.00066642,yes,single runs,artifacts/hidden_slice_corrected_v2/aggregate.json
+Appendix C.4,Seeds in which the group with a high loss consists of landbirds,3,3,yes,single runs,artifacts/hidden_slice_corrected_v2/aggregate.json
+Appendix C.4,Found group minus the weakest known group,-0.0029 -0.0034 -0.0024,-0.00290944 -0.00339884 -0.00242005,yes,single runs,artifacts/hidden_slice_corrected_v2/aggregate.json
+Appendix C.4,"Information for other sizes and shares, smallest and largest",0.004 0.006,0.00394979 0.00562929,yes,single runs,artifacts/hidden_slice_corrected_v2/sensitivity.csv
+Appendix C.6,Repair with the penalty for the information: seeds in which the original classifier was kept,5,5,yes,single runs,artifacts/hidden_slice_corrected_v2/main_table.csv
+Appendix C.6,"Group DRO, accuracy of the worst group (%)",64.8,64.7969,yes,single runs,artifacts/hidden_slice_corrected_v2/aggregate.json
+Appendix C.6,"Group DRO, information of the group that a new search finds",0.005,0.00507994,yes,single runs,artifacts/hidden_slice_corrected_v2/aggregate.json
+Table B.1,Number of audits,75,75,yes,single runs,artifacts/w2_audit/report/ridge_exact_audit.csv
+Table B.1,"CivilComments, known groups, audits",5,5,yes,single runs,artifacts/w2_audit/report/ridge_exact_audit.csv
+Table B.1,"CivilComments, known groups, weakest",1.456,1.45594,yes,single runs,artifacts/w2_audit/report/ridge_exact_audit.csv
+Table B.1,"CivilComments, known groups, gap",0.00116,0.00115951,yes,single runs,artifacts/w2_audit/report/ridge_exact_audit.csv
+Table B.1,"CivilComments, known groups, certificate",0.4970,0.497034,yes,single runs,artifacts/w2_audit/report/ridge_exact_audit.csv
+Table B.1,"CivilComments, known groups, lower",0.4618,0.461847,yes,single runs,artifacts/w2_audit/report/ridge_exact_audit.csv
+Table B.1,"Waterbirds, known groups, audits",5,5,yes,single runs,artifacts/w2_audit/report/ridge_exact_audit.csv
+Table B.1,"Waterbirds, known groups, weakest",0.211,0.211349,yes,single runs,artifacts/w2_audit/report/ridge_exact_audit.csv
+Table B.1,"Waterbirds, known groups, gap",0.00125,0.00125011,yes,single runs,artifacts/w2_audit/report/ridge_exact_audit.csv
+Table B.1,"Waterbirds, known groups, certificate",0.1639,0.163919,yes,single runs,artifacts/w2_audit/report/ridge_exact_audit.csv
+Table B.1,"Waterbirds, known groups, lower",0.1504,0.15041,yes,single runs,artifacts/w2_audit/report/ridge_exact_audit.csv
+Table B.1,"Training on fixed features, audits",30,30,yes,single runs,artifacts/w2_audit/report/ridge_exact_audit.csv
+Table B.1,"Training on fixed features, weakest",0.227,0.227201,yes,single runs,artifacts/w2_audit/report/ridge_exact_audit.csv
+Table B.1,"Training on fixed features, gap",0.00144,0.0014374,yes,single runs,artifacts/w2_audit/report/ridge_exact_audit.csv
+Table B.1,"Training on fixed features, certificate",0.1972,0.197157,yes,single runs,artifacts/w2_audit/report/ridge_exact_audit.csv
+Table B.1,"Training on fixed features, lower",0.1814,0.181409,yes,single runs,artifacts/w2_audit/report/ridge_exact_audit.csv
+Table B.1,"Training of all layers, audits",35,35,yes,single runs,artifacts/w2_audit/report/ridge_exact_audit.csv
+Table B.1,"Training of all layers, weakest",0.349,0.349184,yes,single runs,artifacts/w2_audit/report/ridge_exact_audit.csv
+Table B.1,"Training of all layers, gap",0.00252,0.00252044,yes,single runs,artifacts/w2_audit/report/ridge_exact_audit.csv
+Table B.1,"Training of all layers, certificate",0.2185,0.218458,yes,single runs,artifacts/w2_audit/report/ridge_exact_audit.csv
+Table B.1,"Training of all layers, lower",0.2004,0.200382,yes,single runs,artifacts/w2_audit/report/ridge_exact_audit.csv
+Appendix B.4,"Largest gap in a group, training on fixed features with the ridge 0.0001",0.00014,0.000144309,yes,single runs,artifacts/w2_audit/report/ridge_exact_audit.csv
+Appendix B.4,"Largest gap in a group, training on fixed features with the ridge 0.001",0.0014,0.0014374,yes,single runs,artifacts/w2_audit/report/ridge_exact_audit.csv
+Appendix B.4,"Largest gap in a group, training on fixed features with the ridge 0.01",0.014,0.0138286,yes,single runs,artifacts/w2_audit/report/ridge_exact_audit.csv
+Appendix C.6,"Certificate on the validation data, ordinary training and with the penalty",0.289 0.330,0.288917 0.329829,yes,single runs,artifacts/prospective_v2/runs/*/shift_results.json
+Appendix C.6,Fall for the waterbirds on water with the penalty (percentage points),52.9,52.9283,yes,single runs,artifacts/prospective_v2/runs/*/shift_results.json
+Appendix C.6,Seeds for which no network with the penalty qualified,2,2,yes,single runs,artifacts/prospective_v2/frozen_selection.json
+Appendix C.6,Change of the average accuracy (percentage points),2.1 0.2 4.0,2.08146 0.209259 3.95367,yes,single runs,artifacts/group_free_v2/aggregate.json
+Appendix C.6,Change of the accuracy of the worst group (percentage points),-12.6 -21.6 -3.7,-12.6284 -21.5708 -3.68604,yes,single runs,artifacts/group_free_v2/aggregate.json
+"Section 2, Appendix C.1",Accuracy of the classifier that sees only the background (%),94.54,94.538,yes,average,reports/original_runs.md
+"Section 4, Appendix C.1",Certificate,1.22e-8 0.53e-8,1.22e-08 5.28e-09,yes,average,reports/original_runs.md
+"Section 4, Appendix C.1",Certificate with the additional source,0.01260 0.000001,0.0126 1e-06,yes,average,reports/original_runs.md
+Table C.1,Measured exponent for gamma = 1,0.509,0.509,yes,average,reports/original_runs.md
+Table C.1,Measured exponent for gamma = 2,0.985,0.985,yes,average,reports/original_runs.md
+Table C.1,Measured exponent for gamma = 4,2.001,2.001,yes,average,reports/original_runs.md
+"Table C.1, Section 4",Measured exponent for 1 sources,0.499 0.003,0.499 0.003,yes,average,reports/original_runs.md
+"Table C.1, Section 4",Measured exponent for 2 sources,1.000 0.009,1 0.009,yes,average,reports/original_runs.md
+"Table C.1, Section 4",Measured exponent for 3 sources,1.508 0.015,1.508 0.015,yes,average,reports/original_runs.md
+"Table C.6, Table 1","Ordinary, average accuracy (%)",77.2 0.1,77.2 0,"differs in the last digit, see README.md",average,reports/original_runs.md
+"Table C.6, Table 1","Ordinary, accuracy of the worst group (%)",55.7 0.3,55.7 0.2,"differs in the last digit, see README.md",average,reports/original_runs.md
+"Table C.6, Table 1","Ordinary, largest loss of a group",1.969 0.007,1.968 0.004,"differs in the last digit, see README.md",average,reports/original_runs.md
+"Table C.6, Table 1","Ordinary, certificate",0.198 0.001,0.198 0,"differs in the last digit, see README.md",average,reports/original_runs.md
+"Table C.6, Table 1","JTT, average accuracy (%)",77.4 0.1,77.4 0.1,yes,average,reports/original_runs.md
+"Table C.6, Table 1","JTT, accuracy of the worst group (%)",54.1 0.2,54.1 0.2,yes,average,reports/original_runs.md
+"Table C.6, Table 1","JTT, largest loss of a group",2.167 0.004,2.167 0.004,yes,average,reports/original_runs.md
+"Table C.6, Table 1","JTT, certificate",0.234 0.001,0.234 0.001,yes,average,reports/original_runs.md
+"Table C.6, Table 1","Loss-CVaR, average accuracy (%)",78.2 0.1,78.2 0.1,yes,average,reports/original_runs.md
+"Table C.6, Table 1","Loss-CVaR, accuracy of the worst group (%)",52.1 0.3,52.1 0.3,yes,average,reports/original_runs.md
+"Table C.6, Table 1","Loss-CVaR, largest loss of a group",2.427 0.041,2.427 0.041,yes,average,reports/original_runs.md
+"Table C.6, Table 1","Loss-CVaR, certificate",0.233 0.002,0.233 0.002,yes,average,reports/original_runs.md
+"Table C.6, Table 1","Group DRO, average accuracy (%)",80.9 0.3,80.9 0.3,yes,average,reports/original_runs.md
+"Table C.6, Table 1","Group DRO, accuracy of the worst group (%)",67.3 0.3,67.3 0.3,yes,average,reports/original_runs.md
+"Table C.6, Table 1","Group DRO, largest loss of a group",1.143 0.021,1.143 0.021,yes,average,reports/original_runs.md
+"Table C.6, Table 1","Group DRO, certificate",0.233 0.003,0.233 0.003,yes,average,reports/original_runs.md
+"Table C.6, Table 1","Ordinary + Fisher-Glass, average accuracy (%)",80.4 0.2,80.4 0.2,yes,average,reports/original_runs.md
+"Table C.6, Table 1","Ordinary + Fisher-Glass, accuracy of the worst group (%)",56.3 0.3,56.3 0.3,yes,average,reports/original_runs.md
+"Table C.6, Table 1","Ordinary + Fisher-Glass, largest loss of a group",1.866 0.025,1.866 0.025,yes,average,reports/original_runs.md
+"Table C.6, Table 1","Ordinary + Fisher-Glass, certificate",0.399 0.006,0.399 0.006,yes,average,reports/original_runs.md
+"Table C.6, Table 1","Group DRO + Fisher-Glass, average accuracy (%)",80.6 0.9,80.6 0.9,yes,average,reports/original_runs.md
+"Table C.6, Table 1","Group DRO + Fisher-Glass, accuracy of the worst group (%)",69.4 1.3,69.4 1.3,yes,average,reports/original_runs.md
+"Table C.6, Table 1","Group DRO + Fisher-Glass, largest loss of a group",0.855 0.082,0.855 0.082,yes,average,reports/original_runs.md
+"Table C.6, Table 1","Group DRO + Fisher-Glass, certificate",0.614 0.059,0.614 0.059,yes,average,reports/original_runs.md
+Appendix C.6,Penalty 1e-4: certificate without and with,0.259 0.502,0.259 0.502,yes,average,reports/original_runs.md
+Appendix C.6,Penalty 1e-4: accuracy of the worst group without and with (%),53.2 57.7,53.2 57.7,yes,average,reports/original_runs.md
+Appendix C.6,Penalty 1e-4: average accuracy without and with (%),85.4 79.5,85.4 79.5,yes,average,reports/original_runs.md
+Appendix C.6,Penalty 1e-2: accuracy of the worst group (%),22.7,22.7,yes,average,reports/original_runs.md
+Appendix C.3,"CivilComments, average accuracy (%)",86.1,86.1,yes,average,reports/original_runs.md
+Appendix C.3,"CivilComments, certificate",0.500 0.001,0.4995 0.0011,yes,average,reports/original_runs.md
+Appendix C.3,"Waterbirds, average accuracy (%)",77.1,77.11,yes,average,reports/original_runs.md
+Appendix C.3,"Waterbirds, certificate",0.165,0.165,yes,average,reports/original_runs.md
+Appendix C.3,"Waterbirds, accuracy of the worst group (%)",56.5,56.54,yes,average,reports/original_runs.md
+Appendix C.6,Gain in the worst group with 1% of new examples: product and loss alone (percentage points),4.5 3.3,4.52 3.27,yes,average,reports/original_runs.md
+Section 6,"Waterbirds on land, accuracy (%)",39,38.9474,yes,single runs,artifacts/prospective_v2/runs/erm_lam0_seed*/selection.json
+Section 6,"Waterbirds on land, remaining share (%)",79,78.5859,yes,single runs,artifacts/prospective_v2/runs/erm_lam0_seed*/selection.json
+Section 6,"Waterbirds on water, remaining share (%)",25,24.7854,yes,single runs,artifacts/prospective_v2/runs/erm_lam0_seed*/selection.json
+Section 6,"Waterbirds on water, accuracy (%)",92,92.0301,yes,single runs,artifacts/prospective_v2/runs/erm_lam0_seed*/selection.json
+Section 6,"Landbirds on land, remaining share (%)",59,58.9887,yes,single runs,artifacts/prospective_v2/runs/erm_lam0_seed*/selection.json
+Section 6,"Landbirds on land, accuracy (%)",99,98.9722,yes,single runs,artifacts/prospective_v2/runs/erm_lam0_seed*/selection.json
+Section 5,Lowest certificate of all audits and its lower bound,0.164 0.150,0.163919 0.15041,yes,single runs,artifacts/w2_audit/report/ridge_exact_audit.csv
+Section 5,Audits with a positive lower bound,75,75,yes,single runs,artifacts/w2_audit/report/ridge_exact_audit.csv
+Appendix C.2,Birds and images with new backgrounds,"5,794 23,176",5794 23176,yes,single runs,artifacts/prospective_v2/paired_generation.json
+Appendix C.6,Images in the validation data,"1,199",1199,yes,single runs,artifacts/prospective_v2/runs/erm_lam0_seed22/selection.json
+Appendix C.2,"Training: epochs, first and last seed",50 22 26,50 22 26,yes,single runs,artifacts/prospective_v2/training_index.json
+Appendix B.5,"Search: data for the temperature (%), folds, restarts",15 5 10,15 5 10,yes,single runs,artifacts/hidden_slice_corrected_v2/blind_protocol.json
+Appendix C.3,"Nontoxic comments that mention Muslims, accuracy (%)",60.1,60.1494,yes,single runs,artifacts/w2_audit/diagnostics/civilcomments_seed_13.json
+Appendix C.3,"Nontoxic comments that mention Black people, accuracy (%)",44.0,44.018,yes,single runs,artifacts/w2_audit/diagnostics/civilcomments_seed_13.json
+Appendix C.3,"Landbirds on land, accuracy (%)",97.3,97.3392,yes,single runs,artifacts/w2_audit/diagnostics/waterbirds_seed_17.json
+Appendix C.3,"Waterbirds on land, accuracy (%)",56.5,56.5421,yes,single runs,artifacts/w2_audit/diagnostics/waterbirds_seed_17.json
+Table C.4,"CivilComments, True labels",0.587,0.587418,yes,single runs,artifacts/w2_audit/diagnostics/civilcomments_seed_13.json
+Table C.4,"CivilComments, Learned predictor",0.499,0.499076,yes,single runs,artifacts/w2_audit/diagnostics/civilcomments_seed_13.json
+Table C.4,"CivilComments, Random",0.588,0.58758,yes,single runs,artifacts/w2_audit/diagnostics/civilcomments_seed_13.json
+Table C.4,"CivilComments, No projection",0.588,0.587583,yes,single runs,artifacts/w2_audit/diagnostics/civilcomments_seed_13.json
+Table C.4,"CivilComments, Too much projection",0.001,0.00108596,yes,single runs,artifacts/w2_audit/diagnostics/civilcomments_seed_13.json
+Table C.4,"CivilComments, Loss on test data",0.060,0.0599261,yes,single runs,artifacts/w2_audit/diagnostics/civilcomments_seed_13.json
+Table C.4,"Waterbirds, True labels",0.266,0.264672,"differs in the last digit, see README.md",single runs,artifacts/w2_audit/diagnostics/waterbirds_seed_17.json
+Table C.4,"Waterbirds, Learned predictor",0.165,0.16463,yes,single runs,artifacts/w2_audit/diagnostics/waterbirds_seed_17.json
+Table C.4,"Waterbirds, Random",0.482,0.480977,"differs in the last digit, see README.md",single runs,artifacts/w2_audit/diagnostics/waterbirds_seed_17.json
+Table C.4,"Waterbirds, No projection",0.482,0.480997,"differs in the last digit, see README.md",single runs,artifacts/w2_audit/diagnostics/waterbirds_seed_17.json
+Table C.4,"Waterbirds, Too much projection",0.012,0.0117686,yes,single runs,artifacts/w2_audit/diagnostics/waterbirds_seed_17.json
+Table C.4,"Waterbirds, Loss on test data",0.177,0.177226,yes,single runs,artifacts/w2_audit/diagnostics/waterbirds_seed_17.json
+"Long version, Table D.4","LL, uncentered_fraction",0.590 0.027,0.589887 0.0270894,yes,single runs,reanalysis/matrix_constructions/per_seed_moments_and_fractions.csv
+"Long version, Table D.4","LL, centered_fraction",0.779 0.028,0.779062 0.028325,yes,single runs,reanalysis/matrix_constructions/per_seed_moments_and_fractions.csv
+"Long version, Table D.4","LL, predictive_fisher_fraction",0.987 0.014,0.987071 0.0138977,yes,single runs,reanalysis/matrix_constructions/per_seed_moments_and_fractions.csv
+"Long version, Table D.4","LL, normalized_weight_comparator_fraction",0.987 0.014,0.986668 0.0143449,yes,single runs,reanalysis/matrix_constructions/per_seed_moments_and_fractions.csv
+"Long version, Table D.4","WW, uncentered_fraction",0.248 0.015,0.247854 0.0151659,yes,single runs,reanalysis/matrix_constructions/per_seed_moments_and_fractions.csv
+"Long version, Table D.4","WW, centered_fraction",0.855 0.032,0.854523 0.0321534,yes,single runs,reanalysis/matrix_constructions/per_seed_moments_and_fractions.csv
+"Long version, Table D.4","WW, predictive_fisher_fraction",0.273 0.016,0.273017 0.01623,yes,single runs,reanalysis/matrix_constructions/per_seed_moments_and_fractions.csv
+"Long version, Table D.4","WW, normalized_weight_comparator_fraction",0.269 0.016,0.269464 0.0162356,yes,single runs,reanalysis/matrix_constructions/per_seed_moments_and_fractions.csv
+"Long version, Table D.5","Seed 22, shares of LL and WW in the three forms",0.5570 0.2291 0.7430 0.8542 0.9817 0.2587,0.557005 0.229126 0.743021 0.854169 0.981732 0.258729,yes,single runs,reanalysis/matrix_constructions/per_seed_moments_and_fractions.csv
+"Long version, Table D.5","Seed 23, shares of LL and WW in the three forms",0.6048 0.2494 0.8098 0.8481 0.9920 0.2729,0.604824 0.249372 0.809834 0.848089 0.991969 0.272853,yes,single runs,reanalysis/matrix_constructions/per_seed_moments_and_fractions.csv
+"Long version, Table D.5","Seed 24, shares of LL and WW in the three forms",0.6356 0.2755 0.8132 0.8359 0.9620 0.3032,0.635625 0.275536 0.813186 0.835903 0.962012 0.303222,yes,single runs,reanalysis/matrix_constructions/per_seed_moments_and_fractions.csv
+"Long version, Table D.5","Seed 25, shares of LL and WW in the three forms",0.5803 0.2392 0.7514 0.9156 0.9998 0.2571,0.580349 0.239206 0.751399 0.915556 0.999801 0.257055,yes,single runs,reanalysis/matrix_constructions/per_seed_moments_and_fractions.csv
+"Long version, Table D.5","Seed 26, shares of LL and WW in the three forms",0.5716 0.2460 0.7779 0.8189 0.9998 0.2732,0.571634 0.246029 0.777867 0.818899 0.999839 0.273225,yes,single runs,reanalysis/matrix_constructions/per_seed_moments_and_fractions.csv
+"Long version, Appendix D.2","Seed 22, WW: squared average and variance of z",2.094 0.0636,2.09383 0.0635597,yes,single runs,reanalysis/matrix_constructions/per_seed_moments_and_fractions.csv
+"Long version, Table D.6 (a)","primary, ERM: A, P, H and C with half widths",1.142 0.012 0.500 0.010 0.442 0.011 0.289 0.014,1.14174 0.0121797 0.499763 0.0101393 0.441668 0.0113548 0.288917 0.0136552,yes,single runs,reanalysis/four_way_swap/panel_a.csv
+"Long version, Table D.6 (a)","primary, selected_FG: A, P, H and C with half widths",0.730 0.086 0.484 0.047 0.435 0.043 0.330 0.043,0.730068 0.0862443 0.483918 0.0469438 0.435164 0.0434258 0.329829 0.0433597,yes,single runs,reanalysis/four_way_swap/panel_a.csv
+"Long version, Table D.6 (a)","primary, FG_minus_ERM: A, P, H and C with half widths",-0.412 0.079 -0.016 0.046 -0.007 0.041 0.041 0.046,-0.411676 0.0788007 -0.0158452 0.0458775 -0.00650449 0.0409291 0.0409129 0.0462591,yes,single runs,reanalysis/four_way_swap/panel_a.csv
+"Long version, Table D.6 (a)","development, ERM: A, P, H and C with half widths",1.152 0.005 0.489 0.011 0.413 0.014 0.255 0.018,1.1523 0.00512097 0.488939 0.0110279 0.413185 0.0139617 0.25504 0.0179738,yes,single runs,reanalysis/four_way_swap/panel_a.csv
+"Long version, Table D.6 (a)","development, selected_FG: A, P, H and C with half widths",0.754 0.118 0.519 0.065 0.433 0.057 0.303 0.082,0.75416 0.117852 0.519155 0.0645747 0.433035 0.0569848 0.302659 0.0823953,yes,single runs,reanalysis/four_way_swap/panel_a.csv
+"Long version, Table D.6 (a)","development, FG_minus_ERM: A, P, H and C with half widths",-0.398 0.118 0.030 0.063 0.020 0.066 0.048 0.095,-0.398136 0.118421 0.0302159 0.0633664 0.0198491 0.0660034 0.0476184 0.0953644,yes,single runs,reanalysis/four_way_swap/panel_a.csv
+"Long version, Table D.6 (b)","primary, minimum_raw",15.8 21.3,15.765 21.313,yes,single runs,reanalysis/four_way_swap/panel_b.csv
+"Long version, Table D.6 (b)","development, minimum_raw",16.9 23.2,16.949 23.2068,yes,single runs,reanalysis/four_way_swap/panel_b.csv
+"Long version, Table D.6 (b)","primary, minimum_projected_largest_inverse_cvar_active",-26.9 2.0,-26.8958 1.99453,yes,single runs,reanalysis/four_way_swap/panel_b.csv
+"Long version, Table D.6 (b)","development, minimum_projected_largest_inverse_cvar_active",-29.7 2.2,-29.6718 2.18545,yes,single runs,reanalysis/four_way_swap/panel_b.csv
+"Long version, Table D.6 (b)","primary, largest_inverse_contribution",26.7 1.8,26.6962 1.76537,yes,single runs,reanalysis/four_way_swap/panel_b.csv
+"Long version, Table D.6 (b)","development, largest_inverse_contribution",29.2 2.8,29.1752 2.76433,yes,single runs,reanalysis/four_way_swap/panel_b.csv
+"Long version, Table D.6 (c)",Rank correlations of A,-0.10 0.26 0.26 -0.13,-0.0972649 0.260606 0.260606 -0.133739,yes,single runs,reanalysis/four_way_swap/panel_c.csv
+"Long version, Table D.6 (c)",Rank correlations of P,-0.09 0.21 -0.03 -0.43,-0.0851068 0.212121 -0.030303 -0.431613,yes,single runs,reanalysis/four_way_swap/panel_c.csv
+"Long version, Table D.6 (c)",Rank correlations of H,-0.15 0.21 -0.12 -0.40,-0.145897 0.212121 -0.115152 -0.401218,yes,single runs,reanalysis/four_way_swap/panel_c.csv
+"Long version, Table D.6 (c)",Rank correlations of C,0.15 -0.24 -0.03 -0.48,0.145897 -0.236364 -0.030303 -0.480245,yes,single runs,reanalysis/four_way_swap/panel_c.csv
+"Long version, Appendix D.2","Share of the group with the largest inverse information (%), main and first runs",38.3 40.6,38.2981 40.6198,yes,single runs,reanalysis/four_way_swap/groups.csv
+"Long version, Table D.7","All groups, no group columns","9,398 0.199 0.016 0.035 0.096",9397.6 0.199355 0.0164355 0.0354359 0.0964393,yes,single runs,reanalysis/flip_prediction/paired_per_seed.csv
+"Long version, Table D.7","All groups, with group columns","9,398 0.199 0.001 -0.007 0.003",9397.6 0.199355 0.000913546 -0.00667431 0.00267544,yes,single runs,reanalysis/flip_prediction/paired_per_seed.csv
+"Long version, Table D.7",Selected group,"1,181 0.564 0.013 0.026 0.015",1181.2 0.564179 0.0128338 0.025668 0.014975,yes,single runs,reanalysis/flip_prediction/paired_per_seed.csv
+"Long version, Table D.3 (b)","Landbirds on land, images in the confident half","1,122",1122.2,yes,single runs,artifacts/prospective_v2/runs/erm_lam0_seed*/shift_results.json
+"Long version, Table D.3 (b)","Landbirds on water, images in the confident half",805,805,yes,single runs,artifacts/prospective_v2/runs/erm_lam0_seed*/shift_results.json
+"Long version, Table D.3 (b)","Waterbirds on land, images in the confident half",136,136.4,yes,single runs,artifacts/prospective_v2/runs/erm_lam0_seed*/shift_results.json
+"Long version, Table D.3 (b)","Waterbirds on water, images in the confident half",299,298.8,yes,single runs,artifacts/prospective_v2/runs/erm_lam0_seed*/shift_results.json
+"Long version, Appendix D.2","Filled part of the visible area: average, 95th percentile, largest (%)",4.13 8.45 20.37,4.12908 8.45014 20.3671,yes,single runs,artifacts/prospective_v2/paired_generation.json
+"Long version, Appendix D.2",The same average for the same and the opposite type (%),4.13 4.12,4.13432 4.12384,yes,single runs,artifacts/prospective_v2/paired_generation.json
+"Long version, Table D.9 (b)","Found group minus high loss, without p(1-p), with averages",-0.034 -0.106 0.039,-0.0337425 -0.106347 0.0388619,yes,single runs,artifacts/hidden_slice_corrected_v2/aggregate.json
+"Long version, Table D.9 (b)","Found group minus high loss, without p(1-p), without averages",-0.071 -0.166 0.024,-0.0706509 -0.165505 0.0242027,yes,single runs,artifacts/hidden_slice_corrected_v2/aggregate.json
+"Long version, Appendix D.4",Correlation between folds,0.419 0.353 0.485,0.418729 0.352894 0.484564,yes,single runs,artifacts/hidden_slice_corrected_v2/aggregate.json
+"Long version, Appendix D.4",Overlap between folds,0.258 0.225 0.291,0.257933 0.225346 0.290519,yes,single runs,artifacts/hidden_slice_corrected_v2/aggregate.json
+"Long version, Appendix D.4",Effective number of test examples,414 383 445,413.757 382.653 444.86,yes,single runs,artifacts/hidden_slice_corrected_v2/aggregate.json
+"Long version, Appendix D.4",Share of the class,0.083 0.077 0.089,0.0828851 0.0769926 0.0887776,yes,single runs,artifacts/hidden_slice_corrected_v2/aggregate.json
+"Long version, Appendix D.4","Overlap with the group with a high loss, seeds 17, 18, 21 and average",0.00222 0.00111 0 0.000666,0.00222222 0.00110988 0 0.00066642,yes,single runs,artifacts/hidden_slice_corrected_v2/aggregate.json
+"Long version, Appendix D.4","Group with a high loss, information for the three sizes, smallest and largest",0.012 0.027,0.012113 0.0269732,yes,single runs,artifacts/hidden_slice_corrected_v2/sensitivity.csv
+"Long version, Appendix D.4","Random direction, landbirds on land (%)",94.4,94.3892,yes,single runs,artifacts/hidden_slice_corrected_v2/aggregate.json
+"Long version, Appendix D.4","High loss, landbirds on water (%)",58.4,58.3753,yes,single runs,artifacts/hidden_slice_corrected_v2/aggregate.json
+"Long version, Appendix D.4","Classifier of the true backgrounds, landbirds on land (%)",99.1,99.0586,yes,single runs,artifacts/hidden_slice_corrected_v2/aggregate.json
+"Long version, Appendix D.4",Classifier of the true backgrounds: information and loss,0.003 0.000 0.009 0.004,0.00303792 0.000466859 0.00923808 0.00374649,yes,single runs,artifacts/hidden_slice_corrected_v2/aggregate.json
+"Long version, Table E.3","Ordinary, continued, average accuracy and worst group (%)",76.3 0.7 57.3 1.3,76.2962 0.724929 57.2761 1.34787,yes,single runs,artifacts/hidden_slice_corrected_v2/aggregate.json
+"Long version, Table E.3","Ordinary, continued, loss and information of the group",0.031 0.017 0.005 0.001,0.0306309 0.0169422 0.00517383 0.00112755,yes,single runs,artifacts/hidden_slice_corrected_v2/aggregate.json
+"Long version, Table E.3","Ordinary, continued, landbirds on land (%)",97.0,97.0344,yes,single runs,artifacts/hidden_slice_corrected_v2/aggregate.json
+"Long version, Table E.3","Lower the loss, average accuracy and worst group (%)",76.3 0.6 56.9 1.3,76.2651 0.612993 56.92 1.30044,yes,single runs,artifacts/hidden_slice_corrected_v2/aggregate.json
+"Long version, Table E.3","Lower the loss, loss and information of the group",0.023 0.017 0.005 0.002,0.0230747 0.0174762 0.00487087 0.00154303,yes,single runs,artifacts/hidden_slice_corrected_v2/aggregate.json
+"Long version, Table E.3","Lower the loss, landbirds on land (%)",97.8,97.7929,yes,single runs,artifacts/hidden_slice_corrected_v2/aggregate.json
+"Long version, Table E.3","Lower the loss, seeds in which the original classifier was kept",3,3,yes,single runs,artifacts/hidden_slice_corrected_v2/main_table.csv
+"Long version, Table E.3","Raise the information, average accuracy and worst group (%)",76.3 0.7 57.3 1.3,76.2962 0.724929 57.2761 1.34787,yes,single runs,artifacts/hidden_slice_corrected_v2/aggregate.json
+"Long version, Table E.3","Raise the information, loss and information of the group",0.031 0.017 0.005 0.001,0.0306309 0.0169422 0.00517383 0.00112755,yes,single runs,artifacts/hidden_slice_corrected_v2/aggregate.json
+"Long version, Table E.3","Raise the information, landbirds on land (%)",97.0,97.0344,yes,single runs,artifacts/hidden_slice_corrected_v2/aggregate.json
+"Long version, Table E.3","Raise the information, seeds in which the original classifier was kept",5,5,yes,single runs,artifacts/hidden_slice_corrected_v2/main_table.csv
+"Long version, Table E.3","Both, average accuracy and worst group (%)",76.4 0.9 56.7 1.6,76.3756 0.85404 56.6842 1.62436,yes,single runs,artifacts/hidden_slice_corrected_v2/aggregate.json
+"Long version, Table E.3","Both, loss and information of the group",0.031 0.017 0.005 0.001,0.0305575 0.0170829 0.00524226 0.00101451,yes,single runs,artifacts/hidden_slice_corrected_v2/aggregate.json
+"Long version, Table E.3","Both, landbirds on land (%)",97.2,97.1572,yes,single runs,artifacts/hidden_slice_corrected_v2/aggregate.json
+"Long version, Table E.3","Both, seeds in which the original classifier was kept",4,4,yes,single runs,artifacts/hidden_slice_corrected_v2/main_table.csv
+"Long version, Table E.3","Group DRO, groups known, average accuracy and worst group (%)",80.0 0.3 64.8 0.9,79.9793 0.27818 64.7969 0.871145,yes,single runs,artifacts/hidden_slice_corrected_v2/aggregate.json
+"Long version, Table E.3","Group DRO, groups known, loss and information of the group",0.033 0.018 0.005 0.002,0.0329809 0.0175639 0.00507994 0.00160419,yes,single runs,artifacts/hidden_slice_corrected_v2/aggregate.json
+"Long version, Table E.3","Group DRO, groups known, landbirds on land (%)",95.9,95.869,yes,single runs,artifacts/hidden_slice_corrected_v2/aggregate.json
+"Long version, Appendix E.3",Change of the worst group by the three repairs (percentage points),-0.4 0.0 -0.6,-0.356093 0 -0.5919,yes,single runs,artifacts/hidden_slice_corrected_v2/aggregate.json
+"Long version, Table E.4","Original / no penalty, average accuracy and worst group with intervals (%)",75.5 74.3 76.6 55.7 53.3 58.2,75.4643 74.3395 76.5891 55.7125 53.256 58.169,yes,single runs,artifacts/group_free_v2/aggregate.json
+"Long version, Table E.4","Original / no penalty, information of the group",0.007 0.005 0.009,0.00668989 0.00460719 0.00877259,yes,single runs,artifacts/group_free_v2/aggregate.json
+"Long version, Table E.4","Always 0.03, average accuracy and worst group with intervals (%)",76.6 76.1 77.2 51.5 47.1 55.8,76.6483 76.0692 77.2273 51.4642 47.1037 55.8246,yes,single runs,artifacts/group_free_v2/aggregate.json
+"Long version, Table E.4","Always 0.03, information of the group",0.007 0.004 0.010,0.00699283 0.00432255 0.00966311,yes,single runs,artifacts/group_free_v2/aggregate.json
+"Long version, Table E.4","Lowest loss / without group labels, average accuracy and worst group with intervals (%)",77.5 76.5 78.6 43.1 33.1 53.1,77.5457 76.4616 78.6299 43.0841 33.0992 53.069,yes,single runs,artifacts/group_free_v2/aggregate.json
+"Long version, Table E.4","Lowest loss / without group labels, information of the group",0.012 0.006 0.019,0.01223 0.00581297 0.0186469,yes,single runs,artifacts/group_free_v2/aggregate.json
+"Long version, Table E.4","With group labels, average accuracy and worst group with intervals (%)",77.7 76.6 78.8 44.2 34.2 54.3,77.6769 76.5879 78.7659 44.2368 34.2104 54.2631,yes,single runs,artifacts/group_free_v2/aggregate.json
+"Long version, Table E.4","With group labels, information of the group",0.011 0.005 0.018,0.011255 0.00492011 0.01759,yes,single runs,artifacts/group_free_v2/aggregate.json
+"Long version, Appendix E.3","Without group labels, change of the information",0.006 0.001 0.010,0.00554007 0.000859833 0.0102203,yes,single runs,artifacts/group_free_v2/aggregate.json
+"Long version, Appendix E.3",Strengths chosen for the seeds 22 to 26,0.01 0.03 0.01 0.003 0.01,0.01 0.03 0.01 0.003 0.01,yes,single runs,artifacts/prospective_v2/frozen_selection.json
+"Long version, Appendix E.3","Misclassified in front of the opposite type, with the penalty (%)",57.7,57.7233,yes,single runs,artifacts/prospective_v2/runs/*/shift_results.json
+"Long version, Table B.1","CivilComments, known groups: lower value of the nuisance, upper value of the gap, difference of the certificates",1.417 0.00133 0.00018,1.41696 0.00132552 0.000182431,yes,single runs,artifacts/w2_audit/report/ridge_exact_audit.csv
+"Long version, Table B.1","Waterbirds, known groups: lower value of the nuisance, upper value of the gap, difference of the certificates",0.178 0.00166 0.00071,0.178152 0.00166114 0.000711254,yes,single runs,artifacts/w2_audit/report/ridge_exact_audit.csv
+"Long version, Table B.1","Training on fixed features: lower value of the nuisance, upper value of the gap, difference of the certificates",0.192 0.00199 0.00062,0.191597 0.00198801 0.00061734,yes,single runs,artifacts/w2_audit/report/ridge_exact_audit.csv
+"Long version, Table B.1","Training of all layers: lower value of the nuisance, upper value of the gap, difference of the certificates",0.349 0.00300 0.00140,0.349184 0.00300185 0.00140313,yes,single runs,artifacts/w2_audit/report/ridge_exact_audit.csv
+"Long version, Appendix B.4","Waterbirds, known groups: lower bound, certificate without and with the ridge",0.1504 0.1639 0.1646,0.15041 0.163919 0.16463,yes,single runs,artifacts/w2_audit/report/ridge_exact_audit.csv
+"Long version, Appendix B.4",CivilComments: average certificate with and without the ridge,0.4993 0.4991,0.499276 0.499095,yes,single runs,artifacts/w2_audit/report/ridge_exact_audit.csv
+"Long version, Appendix B.4",Largest gap and its upper value for the ridge 0.0001,0.0001443 0.0001996,0.000144309 0.000199624,yes,single runs,artifacts/w2_audit/report/ridge_exact_audit.csv
+"Long version, Appendix B.4",Largest gap and its upper value for the ridge 0.001,0.0014374 0.0019880,0.0014374 0.00198801,yes,single runs,artifacts/w2_audit/report/ridge_exact_audit.csv
+"Long version, Appendix B.4",Largest gap and its upper value for the ridge 0.01,0.0138286 0.0191165,0.0138286 0.0191165,yes,single runs,artifacts/w2_audit/report/ridge_exact_audit.csv
+"Long version, Table B.2","Fixed features, penalty 0.03: certificate with and without ridge, lower bound",0.4002 0.3999 0.3663,0.400243 0.399875 0.3663,yes,single runs,artifacts/w2_audit/waterbirds_frozen_training.json
+"Long version, Table B.2","Fixed features, Group DRO with a penalty of 0.1 or 0.3: the same three values",0.6254 0.6252 0.5664,0.62539 0.625222 0.566367,yes,single runs,artifacts/w2_audit/waterbirds_frozen_training.json
+"Long version, Appendix B.4",Penalties chosen for the seeds 17 to 21,0.3 0.1 0.3 0.3 0.3,0.3 0.1 0.3 0.3 0.3,yes,single runs,artifacts/w2_audit/waterbirds_frozen_training.json
+"Long version, Table B.2","All layers, Group DRO with a penalty of 0.0001: the same three values",0.5447 0.5442 0.4890,0.544693 0.544152 0.489027,yes,single runs,artifacts/w2_audit/report/ridge_exact_audit.csv
+"Long version, Table D.8 (a)","Accuracy, accuracy at the fifth percentile (%)",94.54 88.67,94.538 88.672,yes,average,reports/original_runs.md
+"Long version, Table D.8 (a)","Loss-CVaR, exponent",0.262 0.498 0.003,0.26188 0.498 0.003,yes,average,reports/original_runs.md
+"Long version, Table D.10","CivilComments: accuracy, worst group, loss, certificate",86.10 0.22 43.75 0.64 0.998 0.012 0.500 0.001,86.1 0.22 43.75 0.64 0.9981 0.0117 0.4995 0.0011,yes,average,reports/original_runs.md
+"Long version, Table D.10","Waterbirds: accuracy, worst group, loss, certificate, 95th percentile of the inverse",77.11 56.54 1.741 0.165 5.90,77.11 56.54 1.7407 0.165 5.9014,yes,average,reports/original_runs.md
+"Long version, Table E.1","ERM, 95th percentile of the inverse information",4.86 0.02,4.865 0.012,"differs in the last digit, see README.md",average,reports/original_runs.md
+"Long version, Table E.1","Group DRO, 95th percentile of the inverse information",4.10 0.06,4.104 0.057,yes,average,reports/original_runs.md
+"Long version, Table E.1","JTT, 95th percentile of the inverse information",4.13 0.01,4.127 0.013,yes,average,reports/original_runs.md
+"Long version, Table E.1","Loss-CVaR, 95th percentile of the inverse information",4.17 0.03,4.172 0.027,yes,average,reports/original_runs.md
+"Long version, Table E.1","Fisher-Glass, 95th percentile of the inverse information",2.46 0.04,2.458 0.035,yes,average,reports/original_runs.md
+"Long version, Table E.1","Group DRO + FG, 95th percentile of the inverse information",1.63 0.17,1.629 0.167,yes,average,reports/original_runs.md
+"Long version, Table E.2","Penalty Group DRO: average and worst group (%), loss, certificate, 95th percentile",85.4 53.2 0.925 0.259 3.68,85.4 53.2 0.925 0.259 3.683,yes,average,reports/original_runs.md
+"Long version, Table E.2","Penalty 0.00005: average and worst group (%), loss, certificate, 95th percentile",79.7 6.2 56.6 5.8 0.733 0.061 0.393 0.059 2.49 0.34,79.7 6.2 56.6 5.8 0.733 0.061 0.393 0.059 2.491 0.34,yes,average,reports/original_runs.md
+"Long version, Table E.2","Penalty 0.0001: average and worst group (%), loss, certificate, 95th percentile",79.5 10.2 57.7 8.3 0.733 0.110 0.502 0.166 2.10 0.58,79.5 10.2 57.7 8.3 0.733 0.11 0.502 0.166 2.1 0.582,yes,average,reports/original_runs.md
+"Long version, Table E.2","Penalty 0.0003: average and worst group (%), loss, certificate, 95th percentile",69.9 9.7 58.8 8.7 0.653 0.064 0.614 0.189 1.71 0.46,69.9 9.7 58.8 8.7 0.653 0.064 0.614 0.189 1.712 0.462,yes,average,reports/original_runs.md
+"Long version, Table E.2","Penalty 0.001: average and worst group (%), loss, certificate, 95th percentile",62.7 7.9 49.9 1.8 0.710 0.012 0.786 0.124 1.29 0.20,62.7 7.9 49.9 1.8 0.71 0.012 0.786 0.124 1.285 0.199,yes,average,reports/original_runs.md
+"Long version, Table E.2","Penalty 0.003: average and worst group (%), loss, certificate, 95th percentile",57.7 4.5 48.6 6.6 0.717 0.036 0.817 0.068 1.22 0.10,57.7 4.5 48.6 6.6 0.717 0.036 0.817 0.068 1.216 0.101,yes,average,reports/original_runs.md
+"Long version, Table E.2","Penalty 0.01: average and worst group (%), loss, certificate, 95th percentile",47.9 16.5 22.7 16.7 1.031 0.416 0.809 0.076 1.23 0.12,47.9 16.5 22.7 16.7 1.031 0.416 0.809 0.076 1.234 0.115,yes,average,reports/original_runs.md
+"Long version, Table E.5 (a)","Shift 0.25, 1%: worst group and certificate, product and loss alone",4.05 0.0308 5.76 0.0411,4.05 0.0308 5.76 0.0411,yes,average,reports/original_runs.md
+"Long version, Table E.5 (a)","Shift 0.25, 2%: worst group and certificate, product and loss alone",7.17 0.0366 7.63 0.0477,7.17 0.0366 7.63 0.0477,yes,average,reports/original_runs.md
+"Long version, Table E.5 (a)","Shift 0.25, 5%: worst group and certificate, product and loss alone",8.88 0.0521 10.12 0.0590,8.88 0.0521 10.12 0.059,yes,average,reports/original_runs.md
+"Long version, Table E.5 (a)","Shift 0.5, 1%: worst group and certificate, product and loss alone",6.39 0.0205 4.36 0.0328,6.39 0.0205 4.36 0.0328,yes,average,reports/original_runs.md
+"Long version, Table E.5 (a)","Shift 0.5, 2%: worst group and certificate, product and loss alone",5.61 0.0300 4.83 0.0446,5.61 0.03 4.83 0.0446,yes,average,reports/original_runs.md
+"Long version, Table E.5 (a)","Shift 0.5, 5%: worst group and certificate, product and loss alone",6.54 0.0417 8.57 0.0437,6.54 0.0417 8.57 0.0437,yes,average,reports/original_runs.md
+"Long version, Table E.5 (a)","Shift 1, 1%: worst group and certificate, product and loss alone",4.52 0.0317 3.27 0.0603,4.52 0.0317 3.27 0.0603,yes,average,reports/original_runs.md
+"Long version, Table E.5 (a)","Shift 1, 2%: worst group and certificate, product and loss alone",6.85 0.0452 5.76 0.0581,6.85 0.0452 5.76 0.0581,yes,average,reports/original_runs.md
+"Long version, Table E.5 (a)","Shift 1, 5%: worst group and certificate, product and loss alone",7.94 0.0606 7.01 0.0630,7.94 0.0606 7.01 0.063,yes,average,reports/original_runs.md
+"Long version, Table E.5 (a)","Shift 1.5, 1%: worst group and certificate, product and loss alone",7.48 0.0662 7.63 0.1018,7.48 0.0662 7.63 0.1018,yes,average,reports/original_runs.md
+"Long version, Table E.5 (a)","Shift 1.5, 2%: worst group and certificate, product and loss alone",8.72 0.0826 9.81 0.1006,8.72 0.0826 9.81 0.1006,yes,average,reports/original_runs.md
+"Long version, Table E.5 (a)","Shift 1.5, 5%: worst group and certificate, product and loss alone",9.97 0.1159 12.31 0.1137,9.97 0.1159 12.31 0.1137,yes,average,reports/original_runs.md
+"Long version, Table E.5 (b)","1%: score alone, rank product, score times p(1-p)",0.62 0.0045 5.45 0.0287 1.56 0.0012,0.62 0.0045 5.45 0.0287 1.56 0.0012,yes,average,reports/original_runs.md
+"Long version, Table E.5 (b)","2%: score alone, rank product, score times p(1-p)",2.80 0.0098 6.54 0.0326 1.71 0.0073,2.8 0.0098 6.54 0.0326 1.71 0.0073,yes,average,reports/original_runs.md
+"Long version, Table E.5 (b)","5%: score alone, rank product, score times p(1-p)",3.58 0.0340 6.07 0.0516 3.12 0.0230,3.58 0.034 6.07 0.0516 3.12 0.023,yes,average,reports/original_runs.md

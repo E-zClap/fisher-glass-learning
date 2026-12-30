@@ -1,0 +1,35 @@
+\section{What Remains Once the Nuisance Is Accounted For}
+\label{sec:geometry}
+\label{sec:task-information}
+
+We consider data from a population of groups, such as hospitals, websites or combinations of an object and its background. The groups are numbered by $e$, and $\Pi$ is their distribution in the population. In each group, the data depend on two kinds of parameters. The task parameters $\theta$ describe how the label depends on the object. The nuisance parameters $\mu$ describe what may vary without changing which answer is right, such as the influence of the background.
+
+To find out how much the data say about $\theta$, we ask how they would react if $\theta$ were slightly different. For a single observation, this reaction is given by the score, which is the derivative of the log-likelihood with respect to the parameter. We write $s_{T,e}$ for the score of the task and $s_{N,e}$ for the score of the nuisance, both at the reference point $\theta=\mu=0$. The mean square of the task score is the Fisher information about the task. We call it the \emph{raw information}, because it does not yet take the nuisance into account. A change of $\mu$ may make the data react in a similar way, and to the extent that it does, the data cannot tell which of the two has changed. We therefore subtract from the task score the combination of nuisance scores that comes closest to it (Figure~\ref{fig:concept}b). The mean square of the difference is the \emph{remaining information},
+\begin{equation}
+F_e=J_{TT,e}-J_{TN,e}J_{NN,e}^{-1}J_{NT,e},
+\qquad J_{AB,e}=\E\bigl[s_{A,e}\,s_{B,e}^{\top}\bigr],
+\label{eq:efficient-score-information}
+\end{equation}
+which statisticians know as the efficient information \citep{bickel1993efficient,tsiatis2006semiparametric,cox1987parameter}. It is never larger than the raw information $J_{TT,e}$, and it is zero when the nuisance can imitate the task completely. If the task has several parameters, we use the smallest eigenvalue $\lambda_e$ of $F_e$, which belongs to the combination of parameters about which the data say least (Appendix~\ref{app:theory-projection} states the assumptions).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig2_idea.pdf}
+\caption[What remains, and what it decides]{\input{figures/caption2.tex}}
+\label{fig:concept}
+\end{figure}
+
+With one parameter on each side, the relation is simple. If the task score and the nuisance score have the correlation $\rho_e$, then
+\begin{equation}
+F_e=(1-\rho_e^2)\,J_{TT,e}.
+\label{eq:surviving-information-fraction}
+\end{equation}
+We call $1-\rho_e^2$ the \emph{remaining share}. A correlation of 0.9 leaves 19\% of the raw information, and a correlation of 0.99 leaves only 2\%. Since the share does not depend on the scale of the scores, it can be compared between groups whose raw information differs.
+
+\label{sec:tangency-separation}
+A small model shows why accuracy does not reveal how much remains. Let the label be given by the sign of $z=b+\delta v$, where $b$ describes the background, $v$ describes the object, and $\delta$ says how much the object contributes. If $\delta$ is small, a classifier that sees only the background is nearly always right, because the object rarely changes the sign. In a simulation in which $\delta$ varies between 0 and 0.35, such a classifier has an average accuracy of 94.5\% (Appendix~\ref{app:synthetic-checks}). How much do the same data say about the object? Here $z$ takes the role of the task score, because it decides the label, and $b$ that of the nuisance score (Appendix~\ref{app:theory-projection}). If $b$ and $v$ are independent and have unit variance, the mean square of $z$ is $1+\delta^2$, so that the raw information is at least one in every group. The part of $z$ that the background explains is $b$ itself. What remains is $\delta v$, and its mean square is only
+\begin{equation}
+F_e=\delta^2 ,
+\label{eq:tangency-identities}
+\end{equation}
+which is 1\% of the raw information for $\delta=0.1$. A classifier can therefore be right almost always, on data whose raw information is large, although these data say almost nothing about the object.

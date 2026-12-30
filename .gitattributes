@@ -1,4 +1,5 @@
-# Preserve the exact bytes checked by ARTIFACT_MANIFEST.json on every platform.
+# Keep all files byte for byte, so that the checksums hold on every computer.
 * -text
 *.pdf binary
 *.npz binary
+*.png binary

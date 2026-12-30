@@ -1,0 +1,11 @@
+\section{Related Work}
+\label{sec:related-work}
+
+\paragraph{Information in the presence of a nuisance.}
+Removing what a nuisance can explain is the central idea of efficient scores \citep{bickel1993efficient,newey1990semiparametric,tsiatis2006semiparametric}. We first used it to describe how the precision of quantum sensors differs between environments, which led to Theorem~\ref{thm:inverse-information-geometry}, to the certificate and to the guarantee for an additional source \citep{mansouri_arai_2026_fisher_glasses}. The present work connects this theory to decisions. Its lower bound reduces learning to a test between two possibilities, as is usual for such bounds \citep{lecam1986asymptotic,tsybakov2009introduction}, and makes explicit that the two have to call for different answers. The lower bounds for certificates that are estimated from data and the treatment of groups that a search has found are developed here as well.
+
+\paragraph{Robust learning.}
+Group DRO minimizes the loss of the worst group \citep{sagawa2019distributionally}, and the conditional value at risk gives most weight to the largest losses \citep{rockafellar2000optimization,rockafellar2002conditional}. Invariant risk minimization searches for a representation on which the same classifier is optimal in every environment \citep{arjovsky2019invariant}, and Fishr aligns the variances of the gradients in different domains \citep{rame2022fishr}. These methods act on losses and gradients. We apply the conditional value at risk to the inverse of the remaining information, which can be large where the loss is small. The two approaches can therefore be combined, as we did with Group DRO.
+
+\paragraph{Finding weak groups.}
+Models for medical images can fail on kinds of patients that the labels do not distinguish \citep{oakdenrayner2020hidden}. To find such groups, GEORGE clusters the representations of a model \citep{sohoni2020no}, and AGRO learns groups with a high loss \citep{paranjape2022agro}, while JTT gives more weight to all examples that a first model misclassified \citep{liu2021just}. Our search looks for groups in which little information remains. It therefore also reaches groups that are classified accurately, which a search for errors leaves out.

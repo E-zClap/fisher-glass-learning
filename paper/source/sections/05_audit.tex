@@ -1,0 +1,44 @@
+\section{The Remaining Information Can Be Certified from Data}
+\label{sec:computing-auditing}
+
+So far we have treated the information as known. For a trained classifier, it has to be estimated from a finite sample, and we want to be sure that the estimate does not promise too much. We first describe how to obtain the information from a classifier, and then what can make it look too large or too small.
+
+\paragraph{From a classifier to its information.}
+\label{sec:operational-scores}
+A trained classifier with two labels turns every input $x$ into a number $z(x)$, its logit, and decides by whether this number is large or small. Everything that it has learned about the label is contained in $z(x)$. For a classifier of birds, it says how strongly an image speaks for a waterbird. A second number, $b(x)$, says how strongly the nuisance is present, for example how much the image looks like water. It can come from a second small classifier that was trained to recognize the background. If $z(x)$ could be predicted completely from $b(x)$, the classifier would have found nothing in the images beyond the water. What remains in a group is therefore the part of the output that cannot be predicted from the nuisance,
+\begin{equation}
+F=\min_a\,\E\bigl[\{z(x)-a\,b(x)\}^2\bigr].
+\label{eq:predictive-confidence-decomposition}
+\end{equation}
+This agrees with Section~\ref{sec:geometry}. If the prediction is shifted slightly along $z$ (the task) or $b$ (the nuisance),
+\begin{equation}
+\operatorname{logit}p_{\theta,\mu}(x)=\operatorname{logit}p(x)+\theta\,z(x)+\mu\,b(x),
+\label{eq:two-directions}
+\end{equation}
+the two scores of an example are proportional to $z(x)$ and to $b(x)$. We scale the output to zero mean and unit variance over the training data, so that the raw information of all training examples together is one. When we search for groups, we use the Fisher information of the predictions themselves. It contains an additional factor $p(x)\{1-p(x)\}$ inside the expectation, where $p(x)$ is the predicted probability of the label 1, and is therefore small wherever the classifier is almost certain of its answer. Its values are much smaller, and we compare them only with each other (Appendix~\ref{app:operational-matrices}).
+
+\paragraph{A lower bound for known groups.}
+\label{sec:stable-estimation}
+For a group $g$ with $n_g$ examples, we replace the expectations by averages $\widehat J_g$ and compute
+\begin{equation}
+\widehat F_g^{\rid}
+=\widehat J_{TT,g}-\widehat J_{TN,g}
+(\widehat J_{NN,g}+\lambda_{\rid}I)^{-1}\widehat J_{NT,g}.
+\label{eq:ridge-estimator}
+\end{equation}
+The small constant $\lambda_{\rid}$, known as a ridge, avoids a division by nearly zero when the nuisance is hardly present in the group. However, it also makes the information look larger than it is. In addition, the averages deviate from the true values by chance. We therefore subtract one allowance for each effect, $a_g$ for chance and $d_g$ for the ridge, and compute the certificate from the values that are left,
+\begin{equation}
+\underline\lambda_g=\bigl[\lambda_{\min}(\widehat F_g^{\rid})-a_g-d_g\bigr]_+,
+\qquad
+\underline I_{\alpha}=
+\Bigl[\CVaR_{\alpha,g\sim\Pi_G}
+\Bigl(\frac{1}{\underline\lambda_g+\varepsilon}\Bigr)\Bigr]^{-1},
+\label{eq:lower-certificate}
+\end{equation}
+where $\Pi_G$ gives the weights of the groups and negative values are set to zero. In Appendix~\ref{app:lower-audit}, we give explicit allowances with which $\underline I_\alpha$ does not exceed the true certificate with probability at least $1-\delta$, for all groups at once. A large lower bound therefore shows reliably that information remains. A small one can also mean that the group has too few examples or that the nuisance is hardly present in it, which the audit checks as well.
+
+The lower bounds that we report use smaller allowances, which are based on the normal distribution at a nominal confidence of 95\%, and they cost little. In 75 audits of image and text classifiers, the lower bound was positive every time and close to the estimate. The lowest certificate of all audits was 0.164, and its lower bound was 0.150 (Appendix~\ref{app:implemented-audit}).
+
+\paragraph{Groups that nobody has named.}
+\label{sec:hidden-slice-method}
+The weakest groups are not always known in advance. To find them, we give every example of a class a weight between 0 and 1 that is calculated from its features, and search for the weights for which the least information remains. Limits on the size of the group and on the weight of a single example make sure that it does not consist of a few unusual cases. Such a search has a side effect. Among very many possible groups, some look weak only by chance. We therefore freeze the weights after the search and measure the information once more on examples that the search has not seen. The lower bound then also has to account for the fact that the size of the group itself is estimated (Appendix~\ref{app:hidden-slice-discovery}). Algorithm~\ref{alg:fisher-glass-audit} in Appendix~\ref{app:implemented-audit} summarizes the audit.

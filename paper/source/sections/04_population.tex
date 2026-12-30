@@ -1,0 +1,51 @@
+\section{A Few Groups Can Decide for the Whole Population}
+\label{sec:collapse-geometry}
+
+Data usually come from many groups, and what remains differs from one to the next. Since the bound on the error grows when $\lambda_e$ becomes small, the groups in which almost nothing remains are the critical ones. How often do they occur?
+
+Almost nothing remains in a group if everything that distinguishes the object from the nuisance fails at the same time. A bird, for example, may be recognized by its bill, by its feet and by its plumage. In a group of photographs, the information about the bird vanishes only if the bill is hidden, the feet are under water and the plumage has the colors of the background. The more such sources of information there are, the less likely it is that all of them fail together. We can thus describe each group by the strengths of its $c$ independent sources. At the point at which all of them are zero, nothing remains, and the further a group is from this point, the more information it has.
+
+\begin{theorem}[How often almost nothing remains {\citep{mansouri_arai_2026_fisher_glasses}}]
+\label{thm:inverse-information-geometry}
+Let $h$ be the distance of a group from the point at which all $c$ sources have the strength zero. Suppose that, for small $h$, the remaining information grows like $h^{2m}$ and the density of the groups changes like $h^{\nu}$. Under the regularity conditions of Appendix~\ref{app:theory-tails}, there is then a constant $C>0$ such that, for large $x$,
+\begin{equation}
+\Pr_{e\sim\Pi}\bigl(1/\lambda_e>x\bigr)\sim C\,x^{-\beta},
+\qquad \beta=\frac{c+\nu}{2m}.
+\label{eq:inverse-information-tail-exponent}
+\end{equation}
+\end{theorem}
+
+The exponent $\beta$ depends on nothing but these three numbers, and the same law holds for sensors and for classifiers. In the simplest case, the strengths of the sources are spread smoothly ($\nu=0$) and add up as squares ($m=1$), as in the small model of Section~\ref{sec:geometry}, where a single source contributed $\delta^2$. The exponent is then half the number of sources. With a single source, $\beta$ is $1/2$, and the average of $1/\lambda_e$ over the population is infinite. However many groups we examine, their average is then determined by the worst few. It takes at least three independent sources until $\beta$ exceeds one and this average becomes finite. We checked the law in simulated populations of 300,000 groups, in which the strength of every source is drawn at random (Figure~\ref{fig:geometry-tails}a). For one, two and three sources, we find exponents of 0.499, 1.000 and 1.508, where the theorem predicts 0.5, 1 and 1.5 (Appendix~\ref{app:synthetic-checks}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.8\linewidth]{figures/fig4_population.pdf}
+\caption[Groups in which almost nothing remains]{\input{figures/caption4.tex}}
+\label{fig:geometry-tails}
+\end{figure}
+
+\label{sec:fg-certificate}
+In such a population, an average says little. What we need is a number that describes its weakest part. We choose a share $\alpha$ of the population, for example 95\%, and average $1/\lambda_e$ over the other $1-\alpha$, in which it is largest. In the theory of risk, this average is called the conditional value at risk, $\CVaR_\alpha$ \citep{rockafellar2000optimization,rockafellar2002conditional}. Its inverse is again an amount of information,
+\begin{equation}
+I_\alpha^{\FG}=\Bigl[\CVaR_{\alpha,e\sim\Pi}\Bigl(\frac{1}{\lambda_e+\varepsilon}\Bigr)\Bigr]^{-1},
+\qquad 0<\alpha<1,
+\label{eq:fisher-glass-certificate}
+\end{equation}
+where a small constant $\varepsilon>0$ keeps the fraction finite. This is the \emph{Fisher-Glass certificate} that we introduced for sensors \citep{mansouri_arai_2026_fisher_glasses}. Its value guarantees a minimum of information.
+
+\begin{proposition}[What the certificate guarantees]
+\label{prop:information-coverage}
+For $\rho>\varepsilon$,
+\begin{equation}
+I_\alpha^{\FG}\ge\rho
+\quad\Longrightarrow\quad
+\Pr_{e\sim\Pi}(\lambda_e\ge\rho-\varepsilon)\ge\alpha .
+\label{eq:information-coverage}
+\end{equation}
+\end{proposition}
+
+A certificate of $\rho$ thus means that at least a share $\alpha$ of all groups has a remaining information of $\rho-\varepsilon$ or more. The certificate also carries the bound of Section~\ref{sec:classification-difficulty} over to the population. Once there are enough examples for the bound to fall with $n$ in every group, the average excess error over the worst share $1-\alpha$ of the groups is at least a constant divided by $n\,I_\alpha^{\FG}$ (Appendix~\ref{app:theory-classification}). The certificate therefore says how much an example is worth in those groups in which it is worth least.
+
+The certificate also shows when a population has too many weak groups. Under the law of Theorem~\ref{thm:inverse-information-geometry}, it stays positive for $\beta>1$ when $\varepsilon$ goes to zero, and it vanishes for $\beta\le1$ (Appendix~\ref{app:theory-certificate}). In the simulated population with a single source, the raw information is at least one in every group, and yet the certificate is only $1.2\times10^{-8}$. A population of this kind, in which the raw information is large and the certificate nevertheless vanishes, is what we call a Fisher glass.
+
+The theory also shows a remedy. Suppose that a share $r$ of the examples in every group comes from an additional source in which the nuisance cannot imitate the task, so that an amount of at least $\rho_0$ remains there, and that we know for each example where it comes from. Then at least $r\rho_0$ remains in every group (Appendix~\ref{app:information-reserves}), however weak it was before. In the simulated population, we took 5\% of the examples from a source with $\rho_0=0.25$. This cut off the groups in which almost nothing had remained (Figure~\ref{fig:geometry-tails}b), and the certificate rose from $1.2\times10^{-8}$ to 0.0126, just above the guaranteed value of $0.05\times0.25=0.0125$. A small share of examples in which object and cue come apart is thus enough to secure a minimum in every group, including those that nobody knew to be weak. Which examples are most suitable can be calculated as well, since the derivative of the certificate tells how strongly each new example would raise it (Appendix~\ref{app:tail-transverse-influence}). This takes up an idea of optimal design, where measurements can be chosen to raise the smallest eigenvalue of the information \citep{pukelsheim2006optimal}, and of BAIT, which selects training examples for neural networks by their Fisher information \citep{ash2021gone}.

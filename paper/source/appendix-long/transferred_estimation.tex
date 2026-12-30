@@ -1,0 +1,187 @@
+Section~\ref{sec:computing-auditing} describes how the remaining information of a trained classifier is estimated and bounded from below. This appendix gives the general form of the calculation, the effect of the ridge, the lower bound with its proof, and the audits that we carried out. The bounds hold for a classifier, for numbers $z$ and $b$, for a calibration and for groups that were fixed independently of the evaluation data. If the evaluation data are also used to scale $z$ and $b$, this adds an error that the bounds do not contain.
+
+\subsection{The Information of a Trained Classifier}
+\label{app:operational-matrices}
+
+\paragraph{General form.}
+Let $P_g$ be the distribution of the examples on which group $g$ is evaluated, and let $\ell_w(x)$ be the calibrated logits of a classifier with $K$ labels. Two maps $\Phi_T(x)\in\mathbb R^{K\times d_T}$ and $\Phi_N(x)\in\mathbb R^{K\times d_N}$ say how the logits change with the task parameters and with the nuisance parameters,
+\begin{equation}
+\ell_{\theta,\mu}(x)=\ell_w(x)+\Phi_T(x)\theta+\Phi_N(x)\mu,
+\qquad D=(\Phi_T\ \Phi_N),\quad d=d_T+d_N.
+\label{eq:operational-perturbations}
+\end{equation}
+Let $p=\operatorname{softmax}(\ell_w)$ and $H=\diag(p)-pp^\top$, let $\mathbf e_Y$ be the vector with a one at the label and zeros elsewhere, and let $v=(v_T^\top\ v_N^\top)^\top$ contain the standardized numbers that describe task and nuisance. Three matrices can then be averaged over the group,
+\begin{equation}
+\begin{aligned}
+M^{\mathrm{pred}}&=D^\top HD,\qquad M^{\mathrm{obs}}=ss^\top,
+\quad s=D^\top(\mathbf e_Y-p),\\
+M^{\mathrm{feat}}&=vv^\top,\qquad J_g=\E_{P_g}[M].
+\end{aligned}
+\label{eq:appB-matrix-targets}
+\end{equation}
+In the main text, there are two labels and one number each for task and nuisance, $\ell_{\theta,\mu}=\ell_w+\theta z+\mu b$ and $v=(z,b)^\top$. The first matrix then becomes $M^{\mathrm{pred}}=p(1-p)vv^\top$ with $p=\sigma(\ell_w)$, and the last one is $M^{\mathrm{feat}}=vv^\top$. These are the two forms of the main text. With $M^{\mathrm{feat}}$, the remaining information of a group is given by Equation~\eqref{eq:predictive-confidence-decomposition}, and with $M^{\mathrm{pred}}$, the factor $p(1-p)$ is added inside the expectation.
+
+\paragraph{What the three matrices mean.}
+The weighted form $M^{\mathrm{pred}}$ is the Fisher information of the classifier's own predictions. It assumes that the labels are distributed as the classifier predicts. Its scores then have mean zero for every input, even if $z$ and $b$ do not, and what remains is exactly the efficient information of this model. The matrix $M^{\mathrm{obs}}$ uses the observed labels instead. The averages of the two agree if the predictions are correct in the sense that $P_g(Y=\cdot\mid X)=p(X)$. Otherwise, $\E[s]\E[s]^\top$ has to be subtracted from the second moment to obtain the covariance of the scores. The unweighted form $M^{\mathrm{feat}}$ describes how $z$ and $b$ are arranged in the group, and it contains their averages as well as their variation, $J_g=\Sigma_g+\mu_g\mu_g^\top$ with $\mu_g=\E[v]$ and $\Sigma_g=\operatorname{Cov}(v)$. Appendix~\ref{app:prospective-intervention} shows what changes when the averages are removed. There, $\Sigma_g$ is calculated with the divisor $n_g$ and with the same scales as $J_g$.
+
+\paragraph{Which form is used where.}
+For groups that are known in advance, we use the unweighted form, with the averages of $z$ and $b$ included. The search for groups uses the weighted form and mixes the matrix of the group with that of its whole class, which receives a share of $\eta=0.10$. If the ridge is removed, this mixture stays. One could also divide the weights $p(1-p)$ by their average in the group. This changes how strongly the ridge acts and therefore gives a different result, which Appendix~\ref{app:prospective-intervention} reports separately. How the numbers are standardized and how the nuisances were checked is described in Appendices~\ref{app:experimental-details} and~\ref{app:predefined-diagnostics}.
+
+\paragraph{Other models.}
+The calculation is not restricted to image classifiers. The task numbers say which decision is audited, and the nuisance numbers say which variation should leave this decision unchanged. For a language model, the task could be the difference between the logits of two answers, and the nuisance a controlled change in the wording of the prompt. For segmentation, one could compare two classes within a region while its appearance changes in a validated way, and for a diffusion model the scores of the denoising step under two conditions. The numbers can come from logits, from probes, from inner representations or from low-rank changes of the weights. With $d=d_T+d_N$ numbers in total, the matrix of a group takes $O(d^2)$ memory, and its factorization or its eigenvalues take $O(d^3)$ operations. For larger $d$, the matrices can be accumulated in batches and the eigenvalues can be found iteratively. How long it takes to obtain the numbers depends on the network and on the size of the input. We have not yet tried these extensions.
+
+\paragraph{How a new nuisance can be admitted.}
+For a new nuisance, we propose to fix four independent checks before the audit. The nuisance has to matter in the data, changing it has to preserve the task, its numbers have to agree between different parts of the data, and its block $J_{NN}$ has to be well conditioned. One should draw conclusions about the remaining information only if all four are passed. Otherwise the nuisance is reported as not validated. If a finite family of nuisances is admitted, the smallest of their certificates is reported, with an uncertainty that accounts for the size of the family. In the present experiments, the nuisances were fixed in advance, and the checks that we made are described in Appendices~\ref{app:implemented-audit}, \ref{app:hidden-slice-discovery} and~\ref{app:predefined-diagnostics}. The general procedure itself still has to be tested.
+
+\subsection{What the Ridge Changes}
+\label{app:ridge-unregularized}
+
+The ridge makes the calculation stable, but it also makes the information look larger. By how much? For $J=\begin{psmallmatrix}A&B\\B^\top&C\end{psmallmatrix}\succeq0$ with $A=J_{TT}$, $B=J_{TN}$, $C=J_{NN}\succ0$ and $\lambda_{\rid}>0$, the remaining information without and with the ridge is
+\begin{equation}
+S_0(J)=A-BC^{-1}B^\top,\qquad
+S_{\rid}(J)=A-B(C+\lambda_{\rid}I)^{-1}B^\top.
+\label{eq:appB-schur-operators}
+\end{equation}
+Both are positive semidefinite. Since the two inverses commute, their difference is
+\begin{equation}
+\begin{aligned}
+\Delta_{\rid}(J)&:=S_{\rid}(J)-S_0(J)
+=\lambda_{\rid}BC^{-1}(C+\lambda_{\rid}I)^{-1}B^\top\succeq0,\\
+\lVert\Delta_{\rid}(J)\rVert_{\op}
+&\le\frac{\lambda_{\rid}M^2}{\kappa(\kappa+\lambda_{\rid})}
+\quad\text{if }C\succeq\kappa I,\ \kappa>0,\ \lVert B\rVert_{\op}\le M.
+\end{aligned}
+\label{eq:ridge-exact-gap}
+\end{equation}
+The gap is small as long as the nuisance is clearly present, that is, as long as $C$ is not too small compared with the ridge. This condition is essential. For the scalar blocks $A=1$, $B=\sqrt c$ and $C=c>0$, nothing remains without the ridge, $S_0=0$, whereas $S_{\rid}=\lambda_{\rid}/(c+\lambda_{\rid})$ goes to one as $c/\lambda_{\rid}\downarrow0$. We therefore always compare values with the same standardized nuisance and the same ridge.
+
+\subsection{A Lower Bound for All Groups at Once}
+\label{app:lower-audit}
+
+\begin{appendixproposition}[Lower bound for the certificate]
+\label{prop:appB-lower-certificate}
+Fix $G$ groups and weights $\pi_g>0$ that sum to one. Within each group, let $M_{gi}$ be i.i.d.\ with mean $J_g$ and $0\preceq M_{gi}\preceq R_gI_d$ for a given finite $R_g$, and let $\widehat J_g=n_g^{-1}\sum_iM_{gi}$. For $0<\delta<1$, set
+\begin{equation}
+\begin{aligned}
+u_\delta&=\log(2dG/\delta),\qquad
+ t_g=R_g\left(\sqrt{2u_\delta/n_g}+2u_\delta/(3n_g)\right),\\
+\mathcal E_\delta&=\bigcap_g\{\lVert\widehat J_g-J_g\rVert_{\op}\le t_g\},
+\qquad \Pr(\mathcal E_\delta)\ge1-\delta.
+\end{aligned}
+\label{eq:appB-matrix-event}
+\end{equation}
+Assume that each $C_g\succ0$, and define
+\begin{equation}
+\begin{aligned}
+\overline M_g&=\lVert\widehat B_g\rVert_{\op}+t_g,
+&\underline\kappa_g&=\lambda_{\min}(\widehat C_g)-t_g,\\
+h_{\rid}(t,M)&=t+(2Mt+t^2)/\lambda_{\rid}+M^2t/\lambda_{\rid}^2,
+&a_g&=h_{\rid}(t_g,\overline M_g),\\
+d_g&=\frac{\lambda_{\rid}\overline M_g^2}
+{\underline\kappa_g(\underline\kappa_g+\lambda_{\rid})}
+&&\text{when all }\underline\kappa_g>0.
+\end{aligned}
+\label{eq:appB-allowances}
+\end{equation}
+Report the lower bound of Equation~\eqref{eq:lower-certificate} with the weights $\pi$ only if all $\underline\kappa_g$ are positive, and otherwise report that this check has failed. Then the probability that it exceeds the true certificate without ridge is at most $\delta$. On the event $\mathcal E_\delta$, a reported value $\underline I_{\alpha,\pi}\ge\rho>\varepsilon$ also implies $\sum_{g:\lambda_{\min}(S_0(J_g))\ge\rho-\varepsilon}\pi_g\ge\alpha$.
+\end{appendixproposition}
+
+The proof follows the error through the calculation, from the averages to the information and from there to the certificate.
+
+\begin{proof}
+For $X_{gi}=M_{gi}-J_g$, we have $\lVert X_{gi}\rVert_{\op}\le R_g$ and $\E[X_{gi}^2]=\E[M_{gi}^2]-J_g^2\preceq R_g^2I$. The matrix Bernstein inequality~\citep[Theorem~1.4]{tropp2012user} with the given $t_g$ fails with probability at most $\delta/G$ for each group. The union bound covers all groups and allows their estimates to depend on each other. On this event, Weyl's inequality for the blocks gives $\lVert B_g\rVert_{\op}\le\overline M_g$ and $C_g\succeq\underline\kappa_gI$, so that~\eqref{eq:ridge-exact-gap} bounds the effect of the ridge by $d_g$.
+
+For the error of the averages, write $Q=(C+\lambda_{\rid}I)^{-1}$, $\widehat Q=(\widehat C+\lambda_{\rid}I)^{-1}$ and $\Delta B=\widehat B-B$. Since $C$ and $\widehat C$ are positive semidefinite, $\lVert Q\rVert,\lVert\widehat Q\rVert\le\lambda_{\rid}^{-1}$, and the resolvent identity gives $\lVert\widehat Q-Q\rVert\le t/\lambda_{\rid}^2$. The difference of the quadratic terms is $\Delta B\widehat Q\widehat B^\top+B\widehat Q\Delta B^\top+B(\widehat Q-Q)B^\top$. If $\lVert B\rVert\le M$, the three parts are at most $t(M+t)/\lambda_{\rid}$, $Mt/\lambda_{\rid}$ and $M^2t/\lambda_{\rid}^2$. Together with the error $t$ of the task block, this is $h_{\rid}(t,M)$ and therefore $a_g$.
+
+With $\lambda_g^0=\lambda_{\min}(S_0(J_g))$, Weyl's inequality now yields
+\begin{equation}
+\lambda_g^0\ge\lambda_{\min}(S_{\rid}(J_g))-d_g
+\ge\lambda_{\min}(S_{\rid}(\widehat J_g))-a_g-d_g.
+\label{eq:appB-weyl}
+\end{equation}
+Since $S_0(J_g)\succeq0$, setting negative values to zero keeps $\underline\lambda_g\le\lambda_g^0$. The conditional value at risk is monotone, so that taking the inverse gives
+\begin{equation}
+\underline I_{\alpha,\pi}\le
+I^0_{\alpha,\pi}:=\left[\CVaR_{\alpha,g\sim\pi}
+((\lambda_g^0+\varepsilon)^{-1})\right]^{-1}.
+\label{eq:appB-certificate-guarantee}
+\end{equation}
+The statement about the share of the groups follows from Appendix~\ref{app:theory-certificate}.
+\end{proof}
+
+Two numbers should be kept apart. The confidence $1-\delta$ is a probability over the examples that are drawn for the evaluation, while $\alpha$ is a share of the groups with their fixed weights $\pi$. A finite family of nuisances that is fixed in advance can be included in the union bound over groups and nuisances, and the smallest certificate then holds for each of them. For groups that a search has found and that were frozen before the evaluation, Appendix~\ref{app:heldout-ratio} gives the corresponding error of the matrix, to which the same argument applies.
+
+\subsection{The Audits in Practice}
+\label{app:implemented-audit}
+
+Algorithm~\ref{alg:fisher-glass-audit} lists the steps of an audit.
+
+\begin{algorithm}[htbp]
+\caption{Fisher-Glass audit of a trained classifier}
+\label{alg:fisher-glass-audit}
+\begin{algorithmic}[1]
+\State \textbf{Declare} the task, the nuisance, the numbers $z$ and $b$ that describe them, and the weights of the groups.
+\State \textbf{Fix the groups.} Use known groups, or search for a group on one part of the data and freeze it.
+\State \textbf{Measure on new data.} For each group, check its size and the presence of the nuisance, estimate the remaining information, and subtract the allowances.
+\State \textbf{Report} for each group the raw information, the remaining information and its lower bound, and for the population the certificate.
+\end{algorithmic}
+\end{algorithm}
+
+\paragraph{How the allowances were calculated.}
+The allowances of the proposition hold for every distribution that satisfies its assumptions and are therefore cautious. In our audits, we used a second method that is based on the normal distribution. Tables~\ref{tab:appB-conditioning} and~\ref{tab:appB-training} report audits with the unweighted form for one task number $z_i$ and one nuisance number $b_i$, in which all examples of a group have the same weight. For every group, we drew $10^5$ random versions of the averages, and we call the resulting confidence of 95\% \emph{nominal}, because it is not proven for finite samples. In general, for normalized weights $w_i$ and $u_i=(z_i^2,z_ib_i,b_i^2)^\top$, we draw $m^*=(A^*,B^*,C^*)^\top\sim N(\widehat m,\widehat\Sigma_{\widehat m})$ with
+\begin{equation}
+\widehat m=\sum_iw_iu_i,\qquad
+\widehat\Sigma_{\widehat m}=
+\frac{\sum_iw_i^2(u_i-\widehat m)(u_i-\widehat m)^\top}{1-\sum_iw_i^2}.
+\label{eq:appB-wald-covariance}
+\end{equation}
+For equal weights, this is the sample covariance divided by $n$. The scales of $z$ and $b$ and the weights are kept fixed, so that the error of scales that are estimated from the evaluation data is not included. In every run, a tail of $\delta_{\mathrm W}=0.05/(3G)$ is used for each of three quantities, namely the strength of the nuisance, the lower value of the information with ridge, and the upper value of the gap that the ridge causes. Here $G$ is $4$ for Waterbirds and $18$ for CivilComments.
+
+Let $J^*$ have the blocks $(A^*,B^*,C^*)$, and write $\widehat F_g^0=S_0(\widehat J_g)$ and $\widehat F_g^{\rid}=S_{\rid}(\widehat J_g)$. The $\delta_{\mathrm W}$-quantiles of $C^*$, $[S_{\rid}(J^*)]_+$ and $[S_0(J^*)]_+$ are called $C_g^L$, $L_g^{\rid}$ and $L_g^0$, and are limited to $[0,\widehat C_g]$, $[0,\widehat F_g^{\rid}]$ and $[0,\widehat F_g^0]$. The $(1-\delta_{\mathrm W})$-quantile $U_g^\Delta$ of the gap is raised to at least its estimated value. Lower quantiles use the lower and upper quantiles the higher of two neighboring order statistics. The lower value of the information is then
+\begin{equation}
+\underline\lambda_g^{\mathrm{nom}}
+=\min\{[L_g^{\rid}-U_g^\Delta]_+,L_g^0,\widehat F_g^0\}.
+\label{eq:appB-wald-lower}
+\end{equation}
+If a denominator $C^*$ or $C^*+\lambda_{\rid}$ is at most $10^{-12}$, the corresponding information is set to zero and the gap to infinity. In all other cases, Equation~\eqref{eq:ridge-exact-gap} is used, even if a random draw is not positive semidefinite. An infinite upper gap or $C_g^L\le10^{-12}$ gives the value zero and the result that nothing can be certified. Checks of the size of the group, of the positive semidefiniteness of the estimates and of the numerical identities can prevent a certificate as well. With $\lambda_{\rid}=10^{-3}$, the certificates with the superscripts $0$, $\rid$ and $\mathrm W$ combine $\widehat F_g^0$, $\widehat F_g^{\rid}$ and $\underline\lambda_g^{\mathrm{nom}}$, with equal weights for all groups, $\alpha=0.95$, $\varepsilon=10^{-8}$, and a fractional weight for the group at the threshold.
+
+\begin{table}[H]
+\centering\small
+\caption{Summary of 75 audits with a ridge of $10^{-3}$ on data that were not used for training. The two columns under ``Nuisance and ridge'' give the weakest nuisance and the largest effect of the ridge in any group, with the nominal lower and upper values in parentheses. The last three give the largest difference between the certificates with and without the ridge, the smallest certificate without the ridge, and its smallest nominal lower bound. All entries are extreme values over the runs and not joint confidence statements about them.}
+\label{tab:appB-conditioning}
+\label{tab:appB-certificates}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{.27\linewidth}rccccc@{}}
+\toprule
+& & \multicolumn{2}{c}{Nuisance and ridge} & \multicolumn{3}{c}{Certificates}\\
+Scope & Audits & \shortstack{Minimum\\$J_{NN}$} & \shortstack{Maximum\\group gap} & \shortstack{Maximum\\difference} & \shortstack{Minimum\\without ridge} & \shortstack{Minimum\\lower bound}\\
+\midrule
+CivilComments, known groups & 5 & \shortstack{1.456\\(1.417)} & \shortstack{0.00116\\(0.00133)} & 0.00018 & 0.4970 & 0.4618\\
+Waterbirds, known groups & 5 & \shortstack{0.211\\(0.178)} & \shortstack{0.00125\\(0.00166)} & 0.00071 & 0.1639 & 0.1504\\
+Training on fixed features & 30 & \shortstack{0.227\\(0.192)} & \shortstack{0.00144\\(0.00199)} & 0.00062 & 0.1972 & 0.1814\\
+Training of all layers & 35 & \shortstack{0.349\\(0.349)} & \shortstack{0.00252\\(0.00300)} & 0.00140 & 0.2185 & 0.2004\\
+\midrule
+All audits & 75 & \shortstack{0.211\\(0.178)} & \shortstack{0.00252\\(0.00300)} & 0.00140 & 0.1639 & 0.1504\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Results.}
+In every run, the nuisance was strong enough, and the three certificates were ordered as they should be, $\underline I_{0.95}^{\mathrm{nom}}\le\widehat I_{0.95}^{0}\le\widehat I_{0.95}^{\rid}$. For the audits of the predefined groups in Waterbirds, their values are $0.1504$, $0.1639$ and $0.1646$. For the five runs with CivilComments, the average certificate is $0.4993$ with and $0.4991$ without the ridge. The first inequality is built into the calculation and does not show that the nominal confidence is reached. The audits of trained models use models that were trained again, because the original runs had not kept the data that an audit of their checkpoints needs.
+
+Table~\ref{tab:appB-training} shows separate audits for three ways of training. For fixed features with Group DRO and the Fisher-Glass penalty, the strength of the penalty was chosen from $\{0.1,0.3\}$ as the one with the largest certificate on the validation data among those whose accuracy in the worst group of the validation data is within two percentage points of the best. For the seeds 17--21, this gave $(0.3,0.1,0.3,0.3,0.3)$. To see how the ridge matters, we repeated training and audit on fixed features with ridges of $10^{-4}$, $10^{-3}$ and $10^{-2}$. The largest gaps in a group were $0.0001443$, $0.0014374$ and $0.0138286$, with nominal upper values of $0.0001996$, $0.0019880$ and $0.0191165$. The gap thus grows roughly in proportion to the ridge.
+
+\begin{table}[H]
+\centering\small
+\caption{Certificates of newly trained models with their nominal lower bounds, means over five seeds. Table~\ref{tab:appB-conditioning} instead includes models on fixed features whose penalty was chosen from the full grid $\{0.01,0.03,0.1,0.3\}$.}
+\label{tab:appB-training}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.49\linewidth}ccc@{}}
+\toprule
+Training & With ridge & Without ridge & Lower bound\\
+\midrule
+Fixed features, Fisher-Glass, $\lambda_{\FG}=0.03$ & 0.4002 & 0.3999 & 0.3663\\
+Fixed features, Group DRO + Fisher-Glass, $\lambda_{\FG}$ from $\{0.1,0.3\}$ & 0.6254 & 0.6252 & 0.5664\\
+All layers, Group DRO + Fisher-Glass, $\lambda_{\FG}=10^{-4}$ & 0.5447 & 0.5442 & 0.4890\\
+\bottomrule
+\end{tabular}
+\end{table}

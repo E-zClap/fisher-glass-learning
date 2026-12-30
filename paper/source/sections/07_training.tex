@@ -1,0 +1,30 @@
+\section{Training Can Raise What Remains}
+\label{sec:improving-information}
+
+Suitable examples cannot always be collected. Can the training itself raise what remains? Since the certificate is calculated from the output of a classifier, it can become a part of the training objective,
+\begin{equation}
+\min_w\;\widehat R(w)
++\lambda_{\FG}\CVaR_{\alpha,g}
+\!\left[\frac{1}{\lambda_{\min}(\widehat F_g^{\rid}(w))+\varepsilon}\right],
+\label{eq:fg-training-compact}
+\end{equation}
+where $w$ are the weights of the classifier and $\lambda_{\FG}$ is the strength of the penalty. $\widehat R$ is either the average loss, as in ordinary training, or the loss of the worst group, as in group distributionally robust optimization (Group DRO) \citep{sagawa2019distributionally}. We first trained only the last layer of a network, on image features that were kept fixed. On Waterbirds, the penalty doubled the certificate of ordinary training. Combined with Group DRO, it raised the certificate from 0.233 to 0.614 and the accuracy of the worst group from 67.3\% to 69.4\%, the highest value in our comparison (Table~\ref{tab:frozen-training}, Appendix~\ref{app:information-interventions}).
+
+\begin{table}[t]
+\centering
+\caption{Training with the certificate on Waterbirds with fixed image features. Means over five runs with nominal 95\% intervals. The certificate is calculated with $\alpha=0.95$, for which it equals the remaining information of the weakest of the four groups.}
+\label{tab:frozen-training}
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Training & \shortstack{Average\\accuracy (\%)} & \shortstack{Accuracy of the\\worst group (\%)} & Certificate \\
+\midrule
+Ordinary & $77.2\pm0.1$ & $55.7\pm0.3$ & $0.198\pm0.001$ \\
+Ordinary + Fisher-Glass & $80.4\pm0.2$ & $56.3\pm0.3$ & $0.399\pm0.006$ \\
+Group DRO & $80.9\pm0.3$ & $67.3\pm0.3$ & $0.233\pm0.003$ \\
+Group DRO + Fisher-Glass & $80.6\pm0.9$ & $69.4\pm1.3$ & $0.614\pm0.059$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A higher certificate alone does not make a classifier independent of the background, however. When we trained all layers of the network with the penalty, the certificate rose on average, but exchanging the background cost the waterbirds on water as much accuracy as before (Appendix~\ref{app:extended-training}). This is no contradiction. The certificate is determined by the smallest amount of remaining information and not by the smallest share. Here, this is the amount for the landbirds on water, so that it can rise without any change for the waterbirds on water. The penalty can therefore help the weakest group, but whether a classifier has become independent of the background has to be tested by exchanging the background itself.
