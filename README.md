@@ -1,7 +1,7 @@
 # Fisher-Glass Learning
 
 **Classification Bounds and Subpopulation Audits**
-El Mustapha Mansouri, Institute of Science Tokyo. Accepted at NeurIPS 2026.
+El Mustapha Mansouri, Institute of Science Tokyo. Accepted and presented at NeurIPS 2026 (Main Track).
 
 [Paper](paper/fisher-glass-learning.pdf) · [arXiv](https://arxiv.org/abs/2611.12702) · [Long version with all details](paper/fisher-glass-learning-long.pdf) · [Numbers behind the tables](tables) · [Run the experiments](experiments)
 
